@@ -8,11 +8,16 @@ evidence: champion loss map (`metrics/`): after unanswerable details (owned by c
 change:   one prompt sentence: an early "not interested" with no reason, before any need is known, gets one short honest reminder (they asked on the website) and one easy question; a second no or any reason ends the call politely, never a second push
 result:   public 20, 2 runs per buyer vs 3 on the champion: 6,515 -> ~5,200 EUR per pass, -1,333, P(gain) 0.05, close rate 57% -> 44%: gate v2 early stop, rejected. Mechanism: the rule fired in 4 of 40 runs; P-001 recovered (2 of 2 sold vs 1 of 3), P-006 refused twice (no push), no-need buyers unaffected; the drop came from 5 buyers the rule never touched (pass-to-pass noise). Own buyers: G-004 (BlueWave) sold at 5% both passes. Learned: a narrow rule (~10% of calls) cannot be proven in 3 passes; bundle it with a bigger change or drop it
 
+## d1-rules · 15:10 · rejected (never merged)
+made by:  Juan's Claude session on `juan-d1-rules` (commit 01a22263-e896): d1 as measured in the morning, plus only the 13:45 rule changes (discount steps 5/10, never above 10% in the prompt and `price_quote`; BlueWave line)
+evidence: d1 was the best measured text under the old rules (7,096, 3 runs per buyer); the question was whether it still beats the deployed d1-on-offer under the new rules
+result:   6,049 vs 6,519 EUR per pass (3 runs per buyer each side): -470, threshold 720; close rate 52% -> 48%; no discount above 10% · decision: rejected, deployed d1-on-offer stays (`team/juan/journal.md` 15:10)
+
 ## d1-on-offer · 14:00 · deployed
 made by:  coach (`coach-4-d1-on-offer`, commit 01a22234-6931, candidate A of `coach/PLAN.md` step 2: d1 ideas ported onto the deployed offer-selection); merged and deployed by Juan (team lead) before its own runs, PR #6 (`prs/6.md`), merge commit 01a2223d-a48a, deployment 01a2223d-cde9
 evidence: Juan's d1 (`juan-discovery` 01a221ff-65d4) is the best measured version of the day: 7,096 EUR per pass, 3 runs per buyer, vs the v1 text 6,546 over 5 runs (+550, below the ~656 threshold); close rate 50% -> 57%; 0 Spanish drift (v1 5 of 60), 0 turns over 3 sentences, 0 opening losses (`diagnostics/juan-discovery/01a221ff-65d4.md`)
 change:   Prompt only, three edits on top of offer-selection + 10% cap: speak the customer's language and never switch on your own; if the customer already knows what they want or is in a hurry, ask nothing more and quote; if no plan matches exactly, present the nearest covering plan as cover for the need, never the unrequested part as a cost
-result:   pending: confirmation pass on `development-branch` after the deploy. Revert = redeploy 01a2222e-fe13 if it scores clearly below offer-selection (6,671, 2 runs per buyer)
+result:   confirmation 3 runs per buyer (`runs/development-branch/d1-on-offer-01a2223d-a48a/`): 6,519 EUR per pass vs offer-selection 6,671 (2 runs, measured before the 13:45 price change): -151, inside the noise; close rate 52% both; no discount above 10% · decision: kept. Revert = redeploy 01a2222e-fe13
 
 ## hotfix-10pct · 13:47 · deployed
 made by:  Javier's Claude session on `javier-hotfix-10pct` (commit 01a2222c-9552, forked from the deployed offer-selection), PR #5 (`prs/5.md`), merge commit 01a2222e-fe13, deployment 01a2222f-1224

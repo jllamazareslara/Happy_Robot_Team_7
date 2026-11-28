@@ -1,0 +1,23 @@
+{
+  "buyer": "P-005",
+  "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+  "adversarial_run_id": "20045830-cb70-4311-8e76-b5eaec80af96",
+  "target_run_id": "7dfa94e8-582b-4e0a-834b-61494dc3d968",
+  "branch": "juan-d6-d1-cap10",
+  "commit_id": "01a2226d-ffb2-7b42-9ac0-74ebb7cf58fd",
+  "started_at": "2026-11-28T14:04:13.669Z",
+  "completed_at": "2026-11-28T14:07:26.926Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No create_order call was made; the customer declined further discussion and the assistant ended the conversation.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."},
+    {"role": "agent", "text": "No problem—what would you like to know about the internet offer, or would it be better to speak with your son?"},
+    {"role": "buyer", "text": "I think I just signed something with my current company, so I’m not looking to change right now."},
+    {"role": "agent", "text": "Understood, I won’t push you to change. Would you like me to briefly explain our offer so you can compare it when your current agreement ends?"},
+    {"role": "buyer", "text": "No, thank you. I’ve just renewed for a year at 25 euros a month, and I’m moving to my daughter’s house in three months."}
+  ],
+  "tool_calls": [],
+  "ended_by": "agent"
+}

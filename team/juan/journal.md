@@ -183,3 +183,7 @@ change:   prompt only. (1) "Answer accurately" = Pablo's v3 section, verbatim (c
 expect:   same as pablo-v3-answer (same base, same section): fewer "written confirmation" exits, P-016 answered from the facts; the consent clause should only remove orders without a yes. Around the deployed 6,441, gain unproven; d4's wording measured -188 over 2 passes.
 measure:  A = deployed, 4 runs per buyer (`runs/development-branch/d1-on-offer-01a2223d-a48a` + `runs/coach-4-d1-on-offer/01a22234-6931`). B = 20 public on this branch, one pass at a time, launched when fewer than ~5 runs are in flight (21 in flight at 15:11).
 exposure: `get_adversarial_tests` on the new branch printed the H-01..H-10 specs in full (the tests are copied from dev). After the edit was written; not used, not run. Same exposure as Pablo's 14:59 note.
+
+## 15:10 · d1-rules verdict: rejected, deployed d1-on-offer stays
+result:   d1-rules, 3 runs per buyer: 6,049 EUR per pass vs deployed d1-on-offer 6,519 (3 runs): -470 (threshold 720 at 3 vs 3; sd 882 per pass). 3 up, 5 down, 12 tied; close rate 52% -> 48%. 0 quote/order calls above 10%.
+learned:  under the 13:45 rules (10% cap, FIB_600_2 at 49, BlueWave buyers), d1's base (Pablo's v1 pricing and tool descriptions) sells no more than offer-selection, and probably less. d1's Phase 1 ideas are already deployed on top of offer-selection, which is the better base now. No PR.
