@@ -177,3 +177,6 @@ From the test definitions. The budget is only revealed if the agent asks. "Ask" 
 - 20 baseline runs were started on `development-branch` at about 09:25 (one per test).
 - The `orders` table had 19 rows: 10 created 09:15–09:16 and 9 created at 09:26.
 - In those rows: setup waived on most 1 Gb orders, 10% discounts on FIB_1G_2 and FIB_600_2 orders, and only one order with extras (FIB_600_2 + LINE_30 + MESH).
+
+## Platform gotcha: runs use the branch's working tree [found 2026-11-28 11:44]
+- Adversarial runs on a branch execute the branch's **working tree** (uncommitted edits included) and record the branch's *pending* commit id. Runs started before an edit and the commit that seals the edit carry the **same commit id**. So: never edit a branch while its runs are in flight, and split runs by `created_at` vs the commit's `committed_at` when a batch straddles a commit.

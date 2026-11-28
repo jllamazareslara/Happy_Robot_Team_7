@@ -3,6 +3,7 @@
 
   python3 scripts/score.py runs/<branch>/<commit>              -> scorecard for one agent version
   python3 scripts/score.py runs/<a>/<commit> runs/<b>/<commit> -> paired comparison, A = before, B = after
+  add --buyers <file> to also score buyers from another file (same format as data/buyers.json)
   add --write to also save scorecard.json and scorecard.md next to the runs
 """
 import json, sys, glob, os, statistics
@@ -12,6 +13,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = json.load(open(os.path.join(ROOT, "data", "buyers.json")))
 PLANS, EXTRAS, BUYERS = DATA["catalog"]["plans"], DATA["catalog"]["extras"], DATA["buyers"]
 MAXD = DATA["catalog"]["max_discount_pct"]
+# --buyers FILE adds buyers (e.g. a member's held-out set) in the same format as data/buyers.json.
+for _i, _a in enumerate(sys.argv):
+    if _a == "--buyers" and _i + 1 < len(sys.argv):
+        BUYERS.update(json.load(open(sys.argv[_i + 1]))["buyers"])
 
 
 def find(obj, key):
@@ -117,7 +122,7 @@ def score_run(run):
 
 def load(d):
     out = defaultdict(list)
-    for f in sorted(glob.glob(os.path.join(d, "P-*.json"))):
+    for f in sorted(glob.glob(os.path.join(d, "[PH]-*.json"))):
         s = score_run(json.load(open(f)))
         out[s["buyer"]].append(s)
     return out
@@ -149,7 +154,8 @@ def md(s, title):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    argv = sys.argv[1:]
+    args = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] != "--buyers")]
     write = "--write" in sys.argv
     if not args:
         sys.exit(__doc__)
