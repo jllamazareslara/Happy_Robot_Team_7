@@ -4,3 +4,4 @@ coach-2-quote
 coach-1-facts
 coach-3-facts-on-v1
 coach-4-d1-on-offer
+coach-6-cold-open

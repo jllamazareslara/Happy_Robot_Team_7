@@ -2,6 +2,12 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## coach-6-cold-open · 15:05 · rejected (never merged)
+made by:  coach on `coach-6-cold-open` (commit 01a2225f-4d08, runs tagged 01a22260-95b6), full loop: analyse -> propose -> measure -> gate
+evidence: champion loss map (`metrics/`): after unanswerable details (owned by candidate B), P-001 lost 2 of 2 champion runs at the opener ("Who is this?" / "not interested" -> agent says goodbye with no question)
+change:   one prompt sentence: an early "not interested" with no reason, before any need is known, gets one short honest reminder (they asked on the website) and one easy question; a second no or any reason ends the call politely, never a second push
+result:   public 20, 2 runs per buyer vs 3 on the champion: 6,515 -> ~5,200 EUR per pass, -1,333, P(gain) 0.05, close rate 57% -> 44%: gate v2 early stop, rejected. Mechanism: the rule fired in 4 of 40 runs; P-001 recovered (2 of 2 sold vs 1 of 3), P-006 refused twice (no push), no-need buyers unaffected; the drop came from 5 buyers the rule never touched (pass-to-pass noise). Own buyers: G-004 (BlueWave) sold at 5% both passes. Learned: a narrow rule (~10% of calls) cannot be proven in 3 passes; bundle it with a bigger change or drop it
+
 ## d1-on-offer · 14:00 · deployed
 made by:  coach (`coach-4-d1-on-offer`, commit 01a22234-6931, candidate A of `coach/PLAN.md` step 2: d1 ideas ported onto the deployed offer-selection); merged and deployed by Juan (team lead) before its own runs, PR #6 (`prs/6.md`), merge commit 01a2223d-a48a, deployment 01a2223d-cde9
 evidence: Juan's d1 (`juan-discovery` 01a221ff-65d4) is the best measured version of the day: 7,096 EUR per pass, 3 runs per buyer, vs the v1 text 6,546 over 5 runs (+550, below the ~656 threshold); close rate 50% -> 57%; 0 Spanish drift (v1 5 of 60), 0 turns over 3 sentences, 0 opening losses (`diagnostics/juan-discovery/01a221ff-65d4.md`)
