@@ -10,7 +10,7 @@ Do these before anything else, without waiting to be asked:
 2. Find out which member you are working for (Juan, Javier or Pablo) and which HappyRobot branch is theirs. If the journal in `team/<member>/journal.md` doesn't name a branch, ask once. Never guess from the git user name alone.
 3. Read `BOARD.md` and `insights/LEARNINGS.md`, so you don't repeat work a teammate is doing or an idea that was already refuted.
 4. Continue from the member's own branch and the last entry of their journal. Don't fork a new branch unless the member asks for a new topic.
-5. The coach (one session, run by Juan) collects every branch's tests every 10 minutes. `/watch <member> <branch>` is optional, for results in the repo sooner.
+5. The coach (one session, run by Juan) collects every branch's tests every 20 minutes. `/watch <member> <branch>` is optional, for results in the repo sooner.
 
 ## Team branches in HappyRobot
 | Member | Branch | Topic |
@@ -52,7 +52,7 @@ The HappyRobot MCP tools are named `mcp__happyrobot__*` or `mcp__claude_ai_Happy
 - Never mention other private projects or personal data in this repo.
 
 ## Commands
-- `/coach`: one cycle of the orchestrator (intake of every branch, rank, integrate, measure, open PR, merge approved PRs). Loop it in one session: `/loop 10m /coach`.
+- `/coach`: one cycle of the orchestrator (intake of every branch, rank, integrate, measure, open PR, merge approved PRs). Loop it in one session: `/loop 20m /coach`.
 - `/watch <member> <branch>`: collect, score, diagnose and push what's new on a branch. Loop it: `/loop 5m /watch juan juan-discovery`.
 - `/steward`: run the repo steward once, locally.
 - `python3 scripts/score.py runs/<branch>/<commit> [runs/<other>/<commit>] [--write]`: scorecard, or paired comparison.
