@@ -2,6 +2,12 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## hotfix-10pct · 13:47 · deployed
+made by:  Javier's Claude session on `javier-hotfix-10pct` (commit 01a2222c-9552, forked from the deployed offer-selection), PR #5 (`prs/5.md`), merge commit 01a2222e-fe13, deployment 01a2222f-1224
+evidence: market update 13:45: `discount_policy` max_pct 15 -> 10 (steps 5,10), FIB_600_2 55 -> 49, competitor BlueWave (Fiber 600 + 2 lines at 45). The deployed prompt and `price_quote` description still offered 15%, and `price_quote` applies any value, so a 15% sale would now break policy
+change:   prompt discount ladder "5% or 10%" plus "Never offer more than 10%"; one line for BlueWave or any competitor price: ask need and target price, quote the plan that fits, use the same ladder, claim nothing about the competitor beyond what the customer said. `price_quote` description: steps 5 or 10, never more than 10. Tool names and parameters unchanged
+result:   compliance fix, no EUR claim. Merged before the 4 smoke runs (P-003, P-009, P-011, P-020) finished because every minute on the old text risked a violation; those runs are checked for any discount above 10 after deploy. Scorer now applies the rules in force at each run's start (`scripts/score.py`, 12:45Z cutover). Revert: redeploy 01a22220-ccd0 (only if the cap is lifted again)
+
 ## offer-selection · 12:30 · deployed
 made by:  Javier's Claude session on `javier` (commit 01a221ed-661a), rebased as `javier-deploy` (01a22220-a8f7), PR #4, merge commit 01a22220-ccd0; deployed by Javier's request after the team asked for his best version
 evidence: `team/javier/journal.md` 13:05 table: lost sales came from quoting before comparing eligible plans and extras
