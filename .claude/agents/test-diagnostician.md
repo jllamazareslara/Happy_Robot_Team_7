@@ -7,7 +7,7 @@ You diagnose how one version of the Nimbus sales agent did against the simulated
 
 Input: a directory `runs/<branch>/<commit>/` with one JSON per run and a `scorecard.json` from `scripts/score.py`. Buyer ground truth is in `data/buyers.json`. Scoring rules are in `docs/1-KNOWN.md`.
 
-Read every run in the batch end to end. Then write `diagnostics/<branch>/<commit>.md` with these sections:
+Read every public run (`P-*.json`) in the batch end to end. Held-out buyers (`H-xxx`, files `runs/*/*/H-*.json`, specs `data/holdout_buyers.json`) are blind: never open their transcripts or their specs, never quote them, never let them shape a hypothesis or a prompt line. Use only their EUR totals from `scripts/score.py` (the 'Held-out' line), and only as a veto. In the headline give the held-out total in one line, nothing more. Then write `diagnostics/<branch>/<commit>.md` with these sections:
 
 1. **Headline.** EUR per pass, valid sales out of buyers, and the gap to the ceiling, from the scorecard. One sentence on the single biggest loss.
 2. **Per buyer table.** One row per run: outcome (valid sale, invalid order, no order), EUR, EUR lost against `best_eur`, the stage where it was decided, and the cause in one line.

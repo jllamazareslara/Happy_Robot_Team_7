@@ -36,7 +36,8 @@ Run it from the repo root, in one session only (two coaches would collide):
    - the gain comes from at least 3 buyers, not one lucky buyer;
    - no buyer goes from valid sales in every run to none, unless the transcript shows why and the PR says so;
    - no new double orders, discounts above 15%, or orders without a clear yes;
-   - the lint passes.
+   - the lint passes;
+   - **held-out veto:** the held-out delta (the 'Held-out delta' line of the paired comparison) is not negative beyond its own noise (`--noise`, 'held-out' section). Held-out buyers can only block a change: a change that gains on held-out but not on the public 20 is not accepted. The public 20 decide; they are the closest thing to what is scored.
    Then `create_pull_request` into `development-branch` with the description below, copy the same text to `prs/<PR number>.md`, and start the `pr-reviewer` subagent on it.
    When the review is back, notify the three teammates with one GitHub issue (GitHub emails each person mentioned):
    ```
@@ -53,6 +54,13 @@ Run it from the repo root, in one session only (two coaches would collide):
    One issue per PR, never more. When the PR is merged or rejected, close the issue with a one-line comment saying which.
    Otherwise: leave the branch, mark the idea rejected in the queue with the numbers, and add it to the journal `team/coach/journal.md`. A rejected idea is a result: write what was learned.
 7. **Sync.** `scripts/sync.sh "coach: <what happened this cycle>"`. Reply in five lines or fewer: what came in, what was tested, PRs waiting for approval (with number), next idea in the queue.
+
+## Held-out buyers: how not to bias the agent
+
+Held-out buyers (`H-xxx`, files `runs/*/*/H-*.json`, specs `data/holdout_buyers.json`) are blind: never open their transcripts or their specs, never quote them, never let them shape a hypothesis or a prompt line. Use only their EUR totals from `scripts/score.py` (the 'Held-out' line), and only as a veto.
+- A held-out drop is reported in general terms ("asks too many questions to a buyer who already decided"), never with the buyer's needs, budget or words.
+- To act on such a finding, the pattern must also show in public transcripts, or in a brand-new test nobody has read. Then mark the held-out test that revealed it `"role": "train"` in `data/holdout.json`: it no longer counts as held-out.
+- Keep the held-out set balanced across archetypes so it doesn't push the agent one way only (for example, one test punishes too much discovery, another punishes too little).
 
 ## Pull request description
 

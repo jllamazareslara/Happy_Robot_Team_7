@@ -170,8 +170,13 @@ def load(d):
     return out
 
 
+def is_holdout(buyer):
+    """Held-out buyers (H-xxx) never count in the headline: they only veto a change."""
+    return buyer.startswith("H-")
+
+
 def summary(scores):
-    per, tot = {}, 0.0
+    per, tot, hold = {}, 0.0, 0.0
     for buyer in sorted(scores):
         runs = scores[buyer]
         mean = statistics.mean(x["eur"] for x in runs)
@@ -180,14 +185,22 @@ def summary(scores):
                       "why": sorted({w for x in runs for w in x["why"]}),
                       "discount_leak": round(statistics.mean(x["discount_leak"] for x in runs), 2),
                       "setup_leak": round(statistics.mean(x["setup_leak"] for x in runs), 2), "runs": runs}
-        tot += mean
-    ceiling = sum(BUYERS[b]["best_eur"] for b in per if b in BUYERS)
-    return {"eur_per_pass": round(tot, 2), "ceiling_for_these_buyers": ceiling, "buyers": per}
+        if is_holdout(buyer):
+            hold += mean
+        else:
+            tot += mean
+    ceiling = sum(BUYERS[b]["best_eur"] for b in per if b in BUYERS and not is_holdout(b))
+    hceiling = sum(BUYERS[b]["best_eur"] for b in per if b in BUYERS and is_holdout(b))
+    return {"eur_per_pass": round(tot, 2), "ceiling_for_these_buyers": ceiling,
+            "holdout_eur_per_pass": round(hold, 2), "holdout_ceiling": hceiling,
+            "holdout_buyers": sum(is_holdout(b) for b in per), "buyers": per}
 
 
 def md(s, title):
     L = [f"# Scorecard · {title}", "",
-         f"**EUR per pass (mean per buyer, summed): {s['eur_per_pass']}** of an estimated ceiling of {s['ceiling_for_these_buyers']} for these buyers.", "",
+         f"**EUR per pass, public buyers only (mean per buyer, summed): {s['eur_per_pass']}** of an estimated ceiling of {s['ceiling_for_these_buyers']} for these buyers.",
+         (f"Held-out (H-xxx, {s['holdout_buyers']} buyers, veto only, never added to the line above): {s['holdout_eur_per_pass']} of {s['holdout_ceiling']}."
+          if s["holdout_buyers"] else "No held-out runs in this batch."), "",
          "| Buyer | Runs | Orders | Valid sales | Mean EUR | Best EUR | Discount leak | Setup leak | Why not valid |", "|---|---|---|---|---|---|---|---|---|"]
     for b, v in s["buyers"].items():
         L.append(f"| {b} | {v['n']} | {v['orders']} | {v['valid']} | {v['mean_eur']} | {v['best_eur']} | {v['discount_leak']} | {v['setup_leak']} | {', '.join(v['why']) or '-'} |")
@@ -201,10 +214,19 @@ def md(s, title):
 
 def noise(dirs):
     import math
-    eur = defaultdict(list)
+    alls = defaultdict(list)
     for d in dirs:
         for b, runs in load(d).items():
-            eur[b] += [x["eur"] for x in runs]
+            alls[b] += [x["eur"] for x in runs]
+    for label, keep in (("public", False), ("held-out", True)):
+        eur = {b: v for b, v in alls.items() if is_holdout(b) == keep}
+        if eur:
+            print(f"## {label}")
+            _noise(eur)
+
+
+def _noise(eur):
+    import math
     var = 0.0
     for xs in eur.values():
         if len(xs) > 1:
@@ -237,15 +259,21 @@ def main():
         print("| Buyer | A mean EUR (n) | B mean EUR (n) | Delta |\n|---|---|---|---|")
         up = down = 0
         common = [x for x in a["buyers"] if x in b["buyers"]]
-        tot = 0.0
+        tot = htot = 0.0
         for x in common:
             da, db = a["buyers"][x], b["buyers"][x]
             delta = round(db["mean_eur"] - da["mean_eur"], 2)
+            if is_holdout(x):
+                htot += delta
+                continue
             tot += delta
             up += delta > 0
             down += delta < 0
             print(f"| {x} | {da['mean_eur']} ({da['n']}) | {db['mean_eur']} ({db['n']}) | {delta:+} |")
-        print(f"\n**Total delta on {len(common)} shared buyers: {round(tot, 2):+} EUR per pass** · {up} buyers up, {down} down, {len(common) - up - down} tied.")
+        npub = sum(not is_holdout(x) for x in common)
+        print(f"\n**Total delta on {npub} shared public buyers: {round(tot, 2):+} EUR per pass** · {up} buyers up, {down} down, {npub - up - down} tied.")
+        if len(common) > npub:
+            print(f"Held-out delta on {len(common) - npub} shared H buyers (veto only): {round(htot, 2):+} EUR per pass.")
 
 
 if __name__ == "__main__":

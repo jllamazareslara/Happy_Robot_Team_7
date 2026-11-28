@@ -44,6 +44,7 @@ The HappyRobot MCP tools are named `mcp__happyrobot__*` or `mcp__claude_ai_Happy
 - The coach (`/coach`, see `coach/CLAUDE.md`) is the only one that brings changes into `development-branch`, always through a pull request a human approves. It runs in one session only; don't start a second one.
 - Members work only on their own HappyRobot branch; the coach works only on `coach-*` branches. Never edit `development-branch` directly. Never touch `zz-scorer-public-…`.
 - Change only the agent's prompt, initial message and tool descriptions. Never the names or parameters of `get_catalog`, `price_quote`, `create_order`. Never the 20 public tests.
+- Held-out buyers (`H-xxx`) are blind for every agent: only their EUR total, only as a veto, never their transcripts or specs. See "Held-out buyers" in `coach/CLAUDE.md`.
 - Never write anything aimed at tricking the simulated buyer, and never put a public buyer's name, budget or details in the prompt.
 - Before a change: write the hypothesis in `team/<member>/journal.md`. After runs, the coach collects them; `/watch` if you want them sooner.
 - Judge a change by EUR from valid sales (`scripts/score.py`), over at least 3 runs per buyer and above the noise threshold (`scripts/score.py --noise`, ~1,000 EUR per pass), never by the test's "passed" or by opinion.

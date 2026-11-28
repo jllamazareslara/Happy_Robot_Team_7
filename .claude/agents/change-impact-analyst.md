@@ -25,3 +25,4 @@ Rules:
 - A delta on one run per side is noise until repeated. Say how many runs each number rests on.
 - Count only EUR from valid sales (scorecard), never the test's "passed".
 - If the branch changed several things at once, say which deltas can't be attributed.
+- Held-out buyers (`H-xxx`, files `runs/*/*/H-*.json`, specs `data/holdout_buyers.json`) are blind: never open their transcripts or their specs, never quote them, never let them shape a hypothesis or a prompt line. Use only their EUR totals from `scripts/score.py` (the 'Held-out' line), and only as a veto. The paired table lists public buyers only; add one line with the held-out delta and whether it vetoes.

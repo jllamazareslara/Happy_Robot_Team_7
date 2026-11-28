@@ -38,5 +38,15 @@ class GradeCrossCheck(unittest.TestCase):
         self.assertIn("order_not_last_quote", r["why"])
 
 
+class HoldoutSeparation(unittest.TestCase):
+    def test_holdout_buyers_never_enter_the_public_total(self):
+        good = score.score_run(run([QUOTE, ORDER], reason="create_order used final_monthly_fee 42."))
+        hold = dict(good, buyer="H-999")
+        s = score.summary({"P-010": [good], "H-999": [hold]})
+        self.assertEqual(s["eur_per_pass"], good["eur"])
+        self.assertEqual(s["holdout_eur_per_pass"], good["eur"])
+        self.assertEqual(s["holdout_buyers"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
