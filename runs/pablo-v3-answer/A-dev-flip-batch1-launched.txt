@@ -1,0 +1,8 @@
+# A side: development-branch (head 01a2223d-a48a, d1-on-offer), flip buyers batch 1, launched 15:00 local (14:00Z), same time as pablo-v3-answer batch 1. scenarioRunId
+P-001 65746386-2a0a-48f0-8099-064d49fb31e2
+P-003 cb0db578-f6d5-48c6-8b0d-f579498ed04f
+P-010 babb38d1-2b5e-4956-a600-70af9e43b40b
+P-014 d2c88b1c-8924-48f1-bc81-740180936572
+P-015 c044e5fa-fce5-4cd7-9313-0ff09e9655ac
+P-016 ed725505-6234-47d7-bfed-4b9a1d49d900
+P-020 5d948d4c-5448-4576-b11b-812ab73851af
