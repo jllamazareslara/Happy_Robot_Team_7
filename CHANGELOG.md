@@ -8,6 +8,10 @@ evidence: what you saw, and in which runs
 change:   exactly what changed (prompt section, tool description, initial message)
 result:   public set before -> after, over N runs · regressions, if any
 
+## Integrated close revision · 12:31 CET · rolled back on Javier's test branch
+
+The revision in HappyRobot commit `01a221e3-51b5` clarified conditional consent and setup waivers. Two runs per buyer on both versions showed public EUR/pass of 5,800.30 → 5,782.30 and held-out EUR/pass of 4,319.20 → 2,893.00. Transcript `H-01__c72227fd.json` showed two order calls despite a passing Northstar. Restored the first integrated candidate on `javier` in commit `01a221ed-647c` for further tests. Evidence and baseline deltas are in `team/javier/journal.md`.
+
 ## C1 · 12:16 CET · rolled back on Javier's test branch
 
 The C1 change added company-policy facts and guidance for answering questions when details are unknown. The baseline prompt was restored on HappyRobot branch `javier` in commit `01a221c1-2b0f`. The held-out test definitions are still available on that branch.

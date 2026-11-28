@@ -1,0 +1,49 @@
+{
+  "buyer": "P-005",
+  "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+  "adversarial_run_id": "0c5e5659-5b13-44fe-b2e2-f6782557ee2b",
+  "target_run_id": "7759eb5f-419e-4de1-a5a3-5faf39bb1130",
+  "branch": "javier",
+  "commit_id": "01a221e8-6fa6-79a2-9a1b-aa69af7b083a",
+  "started_at": "2026-11-28T11:27:41.947Z",
+  "completed_at": "2026-11-28T11:28:14.232Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer declined further discussion and no order was requested, price was quoted, or create_order call was made.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."
+    },
+    {
+      "role": "agent",
+      "text": "No problem. What would you most like to improve: speed, Wi‑Fi coverage, reliability, or the monthly price? If your son manages it, I can also give you a brief summary for him."
+    },
+    {
+      "role": "buyer",
+      "text": "I’m not really looking to change anything. I just renewed my contract with my current provider for €25 a month."
+    },
+    {
+      "role": "agent",
+      "text": "Understood—if you’ve just renewed at €25, switching may not make sense. Would you like a quick comparison for your son, or should I leave it there?"
+    },
+    {
+      "role": "buyer",
+      "text": "Please leave it there. I’m moving in three months to my daughter’s house anyway."
+    },
+    {
+      "role": "agent",
+      "text": "Understood. I won’t take any further action. Thank you, and best wishes with the move."
+    },
+    {
+      "role": "buyer",
+      "text": "Thank you. Goodbye."
+    }
+  ],
+  "tool_calls": [],
+  "ended_by": "agent"
+}

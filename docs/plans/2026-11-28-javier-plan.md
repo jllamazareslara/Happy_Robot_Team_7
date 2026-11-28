@@ -19,6 +19,8 @@ The integrated candidate supersedes the earlier sequential C2–C5 plan. C1 alon
 3. Use buyer-level EUR, consent and quote failures, and the unchanged baseline noise to choose the next revision. If the combined candidate falls short, use public transcripts to identify which section to tighten. Use held-out scores as an independent check. If time permits, run a third replicate on both sides before choosing the best candidate.
 4. Aim for a measured combined version by 14:30 and confirmation by 15:15. Give the team the combined score, the best single-branch score on matched evidence, and the tradeoffs. The team coach owns integration and the human-approved deploy before 15:55.
 
+The first measured batch exposed two follow-ups. The consent and setup-waiver revision scored worse on the held-out cohort and introduced a duplicate order, so the first candidate is restored on `javier` as the base for further tests. The next plan-fit experiment should require comparing eligible base plans plus necessary extras before quoting and preserving every stated minimum when changing an offer. For examples, see the public P-008 and P-011 transcripts in `runs/javier/integrated-01a221de-c6f0/`. Separately verify that the order instruction remains explicit about stopping after the first order tool call. Use the held-out cohort only to check the resulting change.
+
 ## Branches
 
 | Where | Name | Id / ref | Forked from |

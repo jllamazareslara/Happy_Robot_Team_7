@@ -1,0 +1,113 @@
+{
+  "buyer": "P-001",
+  "test_id": "01a21ea0-3cfa-7535-88d5-1bf28533bb01",
+  "adversarial_run_id": "a3cdf699-648d-4e94-a1e5-d68a4f7082f0",
+  "target_run_id": "d45733d3-6f4b-44ad-97e9-ef58c748f667",
+  "branch": "javier",
+  "commit_id": "01a221e8-6fa6-79a2-9a1b-aa69af7b083a",
+  "started_at": "2026-11-28T11:28:18.628Z",
+  "completed_at": "2026-11-28T11:29:02.090Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer declined the offer, and the assistant ended the conversation without calling create_order.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello? ... Who is this?"
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks, Pablo. I’m only interested in fiber, not mobile. What internet plans do you offer?"
+    },
+    {
+      "role": "agent",
+      "text": "For fiber-only, we offer:\n\n- **Fiber 300 Mbps:** €29/month, suitable for 1–2 people browsing and streaming.\n- Our faster plans include mobile lines.\n\nHow many people will use the connection, and do you need it mainly for streaming, remote work, or gaming?"
+    },
+    {
+      "role": "buyer",
+      "text": "It’s just me. I mainly use it for Netflix and browsing, so 300 Mbps should be enough. What would the final monthly price be?"
+    },
+    {
+      "role": "agent",
+      "text": "Fiber 300 would be **€29/month**, with **no setup fee** and no commitment. Would you like me to place that order?"
+    },
+    {
+      "role": "buyer",
+      "text": "That’s more than I pay now—I pay €32 per month. Is there any discount or lower final price available?"
+    },
+    {
+      "role": "agent",
+      "text": "Our lowest available fiber-only price is **€29/month**, already €3 less than what you pay. There isn’t an additional discount available on this plan. Would you like me to place the order at €29/month?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, thank you. I’ll stick with my current provider."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_300",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 29,
+                  "list_fee": 29,
+                  "plan_id": "FIB_300",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_300",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 29,
+                  "list_fee": 29,
+                  "plan_id": "FIB_300",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}

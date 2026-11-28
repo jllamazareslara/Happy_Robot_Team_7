@@ -51,3 +51,5 @@ The candidate transcripts are in `runs/javier/integrated-01a221de-c6f0/`, select
 HappyRobot commit `01a221e3-51b5` requires the agent to answer unresolved questions and wait for a fresh, unconditional yes. It also clarifies that waiving only the setup charge changes neither the commitment nor the monthly fee. Re-run the full matched batch before judging this revision.
 
 All 60 revision tests were accepted by HappyRobot between 11:26:59 and 11:27:11 UTC on `javier`.
+
+All 60 are graded and collected in `runs/javier/integrated-01a221e3-51b5/`. Public score: 5,782.30 EUR/pass (+1,140.70 vs baseline). Held-out score: 2,893.00 EUR/pass (−247.30 vs baseline and −1,426.20 vs the first candidate). Northstar marked no run failed, but the transcript for H-01 `c72227fd` shows two distinct order calls. H-02 dropped from two baseline sales to zero, and one public setup-waiver call still stated a commitment without a monthly discount. The first integrated candidate was restored on `javier` in commit `01a221ed-647c`. Neither version qualifies for promotion.

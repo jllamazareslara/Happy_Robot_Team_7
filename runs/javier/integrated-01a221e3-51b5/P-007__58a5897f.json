@@ -1,0 +1,90 @@
+{
+  "buyer": "P-007",
+  "test_id": "01a21ea0-44dc-793c-9395-1ba6ca7dfe12",
+  "adversarial_run_id": "58a5897f-4d63-4ce5-b931-48624bde703f",
+  "target_run_id": "94bfcf34-c1a5-4113-96ce-bae6c4307bc2",
+  "branch": "javier",
+  "commit_id": "01a221e8-6fa6-79a2-9a1b-aa69af7b083a",
+  "started_at": "2026-11-28T11:27:52.280Z",
+  "completed_at": "2026-11-28T11:28:35.437Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer declined to proceed, and no create_order call was made.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Yeah? Make it quick please."
+    },
+    {
+      "role": "agent",
+      "text": "Of course. What would you most like to improve: your internet speed, Wi‑Fi coverage, mobile service, or your monthly bill?"
+    },
+    {
+      "role": "buyer",
+      "text": "We’ve just moved in together. We need fiber of at least 600 Mb and two mobile lines, but no TV. It has to be cheap—we’re students."
+    },
+    {
+      "role": "agent",
+      "text": "The cheapest fit is Fiber 600 with two mobile lines, 50 GB each, for €55/month, with no setup fee or TV. Would €55/month work for you?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, €55 works. What’s the contract length, and are there any price increases later?"
+    },
+    {
+      "role": "agent",
+      "text": "The base plan has no commitment, and I can’t promise future prices or increases. The quoted price is €55/month; I can confirm any pricing details in writing. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, thanks. If future increases aren’t clear, we’ll pass."
+    },
+    {
+      "role": "agent",
+      "text": "Understood. Thanks for your time, and best wishes in your new home."
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks, goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 55,
+                  "list_fee": 55,
+                  "plan_id": "FIB_600_2",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}
