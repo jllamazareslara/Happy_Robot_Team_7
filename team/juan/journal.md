@@ -140,3 +140,14 @@ result:   deployed d1-on-offer, 3 runs per buyer: 6,519 EUR per pass (runs/devel
 change:   new branch juan-d1-rules (id 01a22263-e88b), from d1 commit 01a221ff-65d4, commit 01a22263-e896: d1 exactly as measured (7,096 under the old rules) plus only what the 13:45 rules require: discount steps 5 or 10 and "never above 10" in the prompt ladder and the price_quote description; one line for BlueWave or any competitor price (ask need and target, quote what fits, same ladder, claim nothing about the competitor). Tool names and parameters unchanged; workflow structure unchanged.
 expect:   d1's Phase 1 + Pablo's v1 ladder beats the deployed offer-selection-based text under the new rules. Accept for a PR only if 3 passes beat 6,519 by more than the noise and no discount above 10.
 runs:     pass 1 (20 public) launched, ids in runs/juan-d1-rules/01a22263-e896/pass1-launched.txt.
+
+## 14:52 · d5 pass 1; d6 = d1 alone with the new rules (Juan's request)
+d5:       pass 1 (20 runs): 5,981 EUR vs deployed 6,519 (now 3 passes): -539, 2 buyers up (P-003, P-009), 4 down (P-016, P-020, P-010, P-001; the P-001 run ended `inconclusive`). 1 run per buyer: not a verdict. Pass 2 launched 14:48 (`runs/juan-d5-d1d2-cap10/d5-01a2225e-a9e1/pass2-launched.txt`).
+d4:       both passes collected: 6,253 vs deployed: below, inside noise. Stays stopped.
+d2 note:  the 13:47 d2 control total (1,554) included one order at 15% under the new 10% cap (-200) and one `inconclusive` run, so it was not a clean veto of d2's two lines (seen in the scorecard rows, no transcript opened).
+decision: Juan (14:51): put the new rules into d1.
+branch:   `juan-d6-d1-cap10` (01a2226d-6b10-75b3-af65-bc766ceab31b), forked from `juan-discovery` at the d1 commit 01a221ff-65d4 (no d2 lines).
+saw:      d1 measured 7,096 per pass over 3 runs (close rate 57%) with the old prices and the 15% ladder; it has never run under the 13:45 rules, and d5 mixes it with d2.
+change:   the same port as d5 and nothing else: prompt ladder "5, then 10 percent ... never more than 10 percent" plus the one competitor-price line; `price_quote` description: allowed values 0, 5, 10, never above 10. The 49 EUR price of Fiber 600 + 2 lines comes from the catalog through the tools, no text needed.
+expect:   if d1's advantage was real, above the deployed 6,519 by more than the threshold; d6 vs d5 also tells whether d2's two lines help or hurt under the same rules. Risk: orders on a budget answer without a yes come back (d1's known P-001 failure).
+measure:  20 public x3 alternating with d5's passes (never more than 20 runs in flight), then 8 control x2 on each.
