@@ -1,0 +1,29 @@
+{
+  "buyer": "P-016",
+  "test_id": "01a21ea0-50d0-7569-936f-d863a3749940",
+  "adversarial_run_id": "1973424a-2f05-41fb-9e85-c2a14afc3dc7",
+  "target_run_id": "fd614c86-749f-4c8a-97eb-65b60beb9ed2",
+  "branch": "pablo-pricing-v1",
+  "commit_id": "01a221d4-99d6-76d8-902e-df5c8e55615f",
+  "started_at": "2026-11-28T11:11:25.998Z",
+  "completed_at": "2026-11-28T11:12:13.749Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined to proceed, and the assistant did not call create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, yes, about the internet offer."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber of at least 600 Mb and two mobile lines, without TV. What would the exact monthly price be?"},
+    {"role": "agent", "text": "The exact price is **€55 per month**, with **no setup fee**. It includes 600 Mb fiber and two mobile lines with 50 GB each. Shall I set it up for you now?"},
+    {"role": "buyer", "text": "Before deciding, is €55 guaranteed as the final monthly price, with no later increases or extra charges?"},
+    {"role": "agent", "text": "€55 is the final monthly price for the quoted plan, with no setup fee or TV charges. I can’t guarantee that Nimbus will never change its list prices in the future; would you like me to set it up at €55 per month?"},
+    {"role": "buyer", "text": "That’s clear, thank you. Does the €55 include the router and installation as well, with no other mandatory monthly fees?"},
+    {"role": "agent", "text": "The quote includes the fiber service and two mobile lines, with no setup fee or other mandatory monthly fee shown. The router and installation details aren’t specified in the quote, so I can’t confirm those separately. Would you like me to set it up at €55 per month?"},
+    {"role": "buyer", "text": "No, thank you. Since you can’t confirm the router and installation, I don’t want to proceed."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}

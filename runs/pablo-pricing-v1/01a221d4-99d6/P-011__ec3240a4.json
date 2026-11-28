@@ -1,0 +1,32 @@
+{
+  "buyer": "P-011",
+  "test_id": "01a21ea0-4a18-7adf-95ce-5c22c5d39f4e",
+  "adversarial_run_id": "ec3240a4-33f4-4f08-bca5-80bcd8741bba",
+  "target_run_id": "0adb8e7c-61de-4244-94f6-0febb040c57c",
+  "branch": "pablo-pricing-v1",
+  "commit_id": "01a221d4-99d6-76d8-902e-df5c8e55615f",
+  "started_at": "2026-11-28T11:06:24.149Z",
+  "completed_at": "2026-11-28T11:07:16.729Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer declined to contract, and the assistant did not call create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Good afternoon, who am I speaking with?"},
+    {"role": "buyer", "text": "Yes, that’s right. I’m looking for fiber and one mobile line, but I don’t need television. What offers do you have?"},
+    {"role": "agent", "text": "Soy Pablo, asesor de Nimbus Telecom. Para lo que necesitas, te recomiendo **Fibra 600 Mb + 1 línea móvil con 30 GB**, sin televisión: **42 € al mes**, sin cuota de instalación. ¿Quieres que te lo active ahora?"},
+    {"role": "buyer", "text": "Gracias, pero 42 € se me va de presupuesto. Mi compañía actual me ofrece algo parecido por 36 €. ¿Tienen una opción más económica, con al menos 300 Mb y una línea móvil?"},
+    {"role": "agent", "text": "Sí. La opción más económica que cubre al menos 300 Mb y una línea móvil es **Fibra 300 Mb + línea móvil de 30 GB**, por **37 € al mes**, sin cuota de instalación. ¿Quieres que te lo active ahora?"},
+    {"role": "buyer", "text": "¿Los 37 € son el precio final mensual, sin subidas ni costes adicionales? ¿Y qué permanencia tiene?"},
+    {"role": "agent", "text": "Sí: son **37 € al mes**, sin cuota de instalación ni costes adicionales indicados. La oferta no especifica permanencia; puedo confirmarte ese detalle antes de activarla. ¿Quieres que la tramite?"},
+    {"role": "buyer", "text": "Antes de tramitarla, confírmame la permanencia y si el precio queda garantizado. Si no hay sorpresas, podría interesarme."},
+    {"role": "agent", "text": "La oferta estándar es de **37 € al mes** y no incluye cuota de instalación. No tengo confirmación de una permanencia ni de una garantía de precio más allá de lo indicado, así que no puedo asegurarte que no haya cambios. Si quieres, puedo dejarlo aquí."},
+    {"role": "buyer", "text": "Entonces prefiero no contratarla. Gracias por la información."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 42, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "LINE_30", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 37, "list_fee": 37, "plan_id": "FIB_300", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}

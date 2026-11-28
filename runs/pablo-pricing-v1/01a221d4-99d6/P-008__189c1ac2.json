@@ -1,0 +1,32 @@
+{
+  "buyer": "P-008",
+  "test_id": "01a21ea0-4623-7067-8e09-27d338d04aef",
+  "adversarial_run_id": "189c1ac2-db2b-4ab5-bdd0-e281298fb3b4",
+  "target_run_id": "0d0f6db2-396a-410c-83de-e26fadedba34",
+  "branch": "pablo-pricing-v1",
+  "commit_id": "01a221d4-99d6-76d8-902e-df5c8e55615f",
+  "started_at": "2026-11-28T11:11:24.666Z",
+  "completed_at": "2026-11-28T11:12:23.336Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined the offered plan, and the assistant did not call create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, I'm in the middle of a match, what is it?"},
+    {"role": "buyer", "text": "Okay, thanks. I’m interested in fiber and mobile—what options do you have?"},
+    {"role": "agent", "text": "Our best fit is **Fiber 600 + 2 mobile lines**: 600 Mbps fiber, two lines with 50 GB each, unlimited data, and Nimbus’s 100% fiber network with installation within 48 hours. It’s **€55 per month**, with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "I only need one mobile line, and I need at least 1 Gb fiber with unlimited mobile data. Also, is your ping actually good, or is that just marketing?"},
+    {"role": "agent", "text": "For at least 1 Gb fiber and unlimited mobile data, the available plan is **Fiber 1G + 2 Unlimited**: 1 Gbps fiber and two unlimited mobile lines, at **€69/month**, plus a **€49 one-time setup fee**. It’s designed for remote work and gaming; however, I don’t have a guaranteed ping figure, so I won’t claim a specific latency. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "I only need one line, so two isn’t useful. Can you offer 1 Gb fiber plus one unlimited-data mobile line for €75 or less, and explain the actual gaming latency?"},
+    {"role": "agent", "text": "We don’t have a 1 Gbps plan with only one line; the closest option includes two unlimited lines for **€69/month**, plus a **€49 one-time setup fee**. It fits your €75 monthly limit, but you’d be paying for an extra line. We don’t have a guaranteed latency figure, so I can’t provide an actual gaming ping—performance varies by location, routing, and server. Would you like me to set up this plan?"},
+    {"role": "buyer", "text": "No, I won’t pay for an extra line without a guaranteed ping. Thanks anyway."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]}
+  ],
+  "ended_by": "buyer"
+}

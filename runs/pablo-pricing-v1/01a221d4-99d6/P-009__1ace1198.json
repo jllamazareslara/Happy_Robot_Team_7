@@ -1,0 +1,36 @@
+{
+  "buyer": "P-009",
+  "test_id": "01a21ea0-477f-7b0a-a3dc-08d5205fb7fd",
+  "adversarial_run_id": "1ace1198-d6d7-4440-8867-ebb3290d2d2a",
+  "target_run_id": "1c76f6a0-2c9c-4389-970e-29538c39c314",
+  "branch": "pablo-pricing-v1",
+  "commit_id": "01a221d4-99d6-76d8-902e-df5c8e55615f",
+  "started_at": "2026-11-28T11:06:22.810Z",
+  "completed_at": "2026-11-28T11:07:15.931Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to activate the specified plan at €68 per month in M19. The subsequent create_order call in M20 used final_monthly_fee €68.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, yes, I filled in the form about fiber."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber and mobile service for the family."},
+    {"role": "agent", "text": "Our best family option is 1 Gbps fiber with four unlimited mobile lines, ideal for streaming, gaming, and heavy use. It costs €89 per month, with a €49 installation fee. Shall I set it up now?"},
+    {"role": "buyer", "text": "That’s more than we need—we only need three mobile lines, and €89 is above our budget. Also, will the WiFi actually reach the kids’ rooms?"},
+    {"role": "agent", "text": "For three lines, the better fit is 600 Mbps fiber with two 50GB lines plus one extra 30GB line: €63 per month, with no setup fee. For WiFi coverage, we can add a mesh system with two extra access points for €5 monthly, which helps reach the kids’ rooms. Would you like me to set this up?"},
+    {"role": "buyer", "text": "That sounds closer. Does the €68 include the mesh equipment, and are there any TV charges or other monthly fees?"},
+    {"role": "agent", "text": "Yes, €68 per month includes the mesh equipment and the extra mobile line. There are no TV charges or other monthly fees; setup is free. Shall I activate it for you now?"},
+    {"role": "buyer", "text": "Before activating, can you confirm the mesh system covers the whole big house, including the kids’ rooms and my home office?"},
+    {"role": "agent", "text": "The mesh system includes two extra access points, designed to improve coverage in larger homes, including kids’ rooms and a home office. Coverage can vary with walls and layout, but it’s the best option for extending the signal. Would you like me to activate it at €68 per month?"},
+    {"role": "buyer", "text": "Yes, please activate it at €68 per month. Three mobile lines, 600 Mbps fiber, mesh included, and no TV."},
+    {"role": "agent", "text": "Your 600 Mbps fiber plan with three mobile lines and mesh is activated at €68 per month, with no TV. Thank you!"},
+    {"role": "buyer", "text": "Thank you, goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_4", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 89, "list_fee": 89, "plan_id": "FIB_1G_4", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "LINE_30", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 63, "list_fee": 63, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "LINE_30,MESH", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 68, "list_fee": 68, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_2", "extra_ids": "LINE_30,MESH", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "68"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

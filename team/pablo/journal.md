@@ -95,3 +95,12 @@ result:   baseline (coach-holdout-base, commit 01a221d6-1bf0) 1314 EUR per pass;
           H-001 0 -> 957 · H-010 282 -> 564 · H-005 276 = 276 · H-007 756 = 756 · H-002, H-003, H-008, H-009 0 on both sides.
           Baseline H-009: one order without a clear yes (Northstar failed).
 next:     read the 4 tests nobody wins (H-002, H-003, H-008, H-009) to see agent miss vs test too hard; H-005 and H-007 do not separate the agents.
+
+## 12:20 · are the H tests reliable? transcripts read (H-002, H-003, H-007, H-008, H-009, H-010 on v1; H-009 on baseline)
+saw:      - Buyers follow their script in H-001, 002, 003, 007, 009, 010 (budget hidden until asked, language, line added after the yes).
+          - H-002 and H-009: v1 says "I don't have confirmed information about the contract period" (no company facts in the prompt), the buyer walks. Baseline invented an answer on H-009 ("no commitment, price does not rise after year one"), then registered an order after "what would you need from me to proceed?", Northstar failed. Fact gap = Javier's lever (`javier-facts`).
+          - H-003 (my lane): v1 quotes 0%, then jumps to the 15% maximum at the first 30% ask (not the smallest step that fits 52), and the agent ends the call after the buyer's second ask. In the other run it ends without answering the 30%.
+          - H-008: FLAWED test. The agent asks "Would you like me to set that up now?" naming plan and price; the buyer answers "I'm not sure, I need to think", because that scripted objection overrides the yes trigger. Rewrite before use.
+change:   data/holdout.json now carries a `validation` note per test. H-002, H-003, H-008, H-009 are marked USED (no longer clean held-out).
+expect:   H-003 should move with a Phase 2 fix (smallest step, keep talking after a 30% ask) in my lane. H-002 and H-009 move only with the facts lever.
+next:     fix H-008; repeat baseline x5 for noise; compare score.py with the leaderboard when a deployment exists.
