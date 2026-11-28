@@ -352,3 +352,32 @@ Clean on `javier` (matches `origin/javier`) except untracked `.DS_Store` files. 
 - Juan's newest batch `juan-discovery/d2-01a22200-ae0d` exists only on `origin/main`. It was extracted to `/tmp/hr-d2` with `git archive`, so no rebase was needed on `javier`.
 - One worker opened an `H-*` file through a glob typo and printed only its grading line, which wasn't used. Tell workers to use exact `P-*` filenames.
 - `/tmp/hr-merge` and `/tmp/hr-d2` don't survive a reboot. Rebuild them from this note if they're gone.
+
+## Handoff · 14:28 CET (2026-11-28) · candidate B in flight, variant C ready
+
+**Goal:** raise the close rate of the deployed agent (leaderboard 14:06: Team 07 45% vs Team 06 70%, same average order). User's instruction: test and edit in HappyRobot freely on our own branches to find what works best; public buyers only (no held-out, no time). Decide by 15:10, coach freeze 15:30, last deploy 15:55 (coach/team does the PR).
+
+**Done (verified)**
+- Deployed prompt text is known: `team/javier/browser-dump-1410.md` (exact copy of `development-branch` = d1-on-offer, and `javier-haggle`). The culprit sentence was "For details you cannot verify, such as specific channels, taxes or upload speeds, offer to confirm in writing."
+- Haggle pass 1 scored and dropped (stale base, gain < noise): journal 14:00 entry, `runs/javier-haggle/01a2223b-f38f/`.
+- **Candidate B** on HappyRobot `javier-reassure` (`01a2224f-89d6-7f4f-8865-b763bba822a4`), forked from dev at merge 01a2223d-a48a, commit `01a2224f-89ff`, Prompt only (`compare_commits`). Text: journal entry "14:21 · Candidate B". 20 public runs launched 13:20Z, scenario ids in that entry.
+- **Variant C** on `javier-reassure-c` (`01a22254-33e9-7080-bbb6-4487962fdc0c`), forked from B, commit `01a22254-33f8`, NOT run yet. Adds after "consider a cheaper option that still fits.": "If they want a price that will not go up, quote the cheapest catalog option that fits at list price with no discount first: the base plan has no commitment, while a discount lasts 12 months and then returns to the list price." Targets the discount-with-12-month-term refusals (27 lost runs, ~14.6k; P-011, P-016).
+- A side (deployed d1-on-offer): **6,388.0 EUR/pass, 2 runs per buyer** (`team/javier/a-side-d1.md`, terminal 2, commit 411ec9c). Can't-confirm losses in A: P-002 1/2, P-010 1/2, P-013 2/2, P-016 2/2; fact-exists misses are all taxes/VAT.
+
+**In progress**
+- A background run-collector (in the old session, may die with it) collects B into `runs/javier-reassure/<commit-prefix>/`. If the folder is missing or incomplete, re-launch `run-collector` with the brief: branch `javier-reassure`, ids from the 14:21 journal entry, select by `branch_name`, wait for final grades, no git.
+
+**Next steps**
+1. Org check, new Classic authoring session.
+2. When B's 20 runs are done (check with `list_runs` status running = few), **launch C**: 20 public tests (ids `data/buyers.json` buyers.*.test_id) with `run_adversarial_test` branchId `01a22254-33e9-7080-bbb6-4487962fdc0c`, useCaseId `01a21e9c-59fa-73bc-9070-dd865b291fc8`. Write ids into a journal entry "Variant C".
+3. Score B: rebuild A per `team/javier/a-side-d1.md`, then `python3 scripts/score.py /tmp/hr-aside/A-d1 runs/javier-reassure/<commit>`. Total within ±1,000 is noise at 1 run: read P-002, P-010, P-013, P-016 (and check fast closers P-003, P-009, P-020 didn't drop). Check no agent claim beyond facts (TV pack commitment, invented channels).
+4. If B looks good (target buyers sell, nothing broken), run a 2nd B pass while C runs only if in-flight stays <= 20. Collect C, score the same way.
+5. By 15:10: best of dev / B / C → tell Juan's coach (branch id, commit, scores, run folders) for the PR into development-branch with a pr-reviewer report. Members don't merge.
+6. Fill the `result:` lines in the journal, `git push origin javier`.
+
+**Gotchas found**
+- Times: the shell `date` is CET; HappyRobot is UTC (CET-1). I wrote a wrong 14:35 once; check `date` before writing times.
+- `get_prompt_editing_context` is forbidden for this user; edit with `update_prompt` find_replace on exact sentences from the browser copy (or `agent/javier-haggle/prompt.md`), verify with `compare_commits`.
+- "Never promise future prices" is in the prompt: any new sentence must not claim the list price won't rise.
+- company_docs: only "There are no other fees" on fees; nothing on taxes/VAT or TV channels; "no commitment" covers base plans only, not extras.
+- Max ~20 runs in flight (audit_failed risk); the platform lists only ~25 runs per test across branches, so collect promptly.
