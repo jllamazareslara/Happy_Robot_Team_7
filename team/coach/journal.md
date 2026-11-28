@@ -110,3 +110,6 @@ saw:      Pablo called the agent: prices spoken as written ("29 euros slash mont
 change:   one prompt sentence on `coach-7-voice-close` (from dev head 01a2223d-a48a), commit 01a22278-7218: write numbers as spoken, no symbols/slashes/lists/bold; after the order confirm in one sentence, say the next step (install within 48 h), ask if anything else, lead the end, never a second order. Not a pre-order upsell on purpose: unneeded extras already cost sales (P-008, Juan's d2), and a second create_order would void the sale.
 gate:     pre-registered non-inferiority variant v2-ni (EUR not expected to move); the form metrics decide.
 runs:     pass 1 launched ~15:12; passes 2-3 must start before 15:30.
+
+## 15:1x · coach loop stopped by Pablo
+state:    no cycle scheduled. coach-7-voice-close: pass 1 (20 public, launched ~15:12) is running on HappyRobot and is not collected (ids in runs/coach-7-voice-close/01a22278-7218/pass1-launched.txt); pass 2 was not launched. No PR open by the coach, no branch half-edited. coach-6 rejected and frozen. Ledger row 10 stays `testing` until someone collects pass 1 or the idea is dropped.
