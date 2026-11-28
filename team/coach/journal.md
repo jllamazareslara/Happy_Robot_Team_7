@@ -30,3 +30,8 @@ saw:      Juan merged Pablo's v1 (+1,481 vs baseline, 3 runs vs 1) and deployed 
 change:   `coach-3-facts-on-v1` from the new development-branch, commit 01a221fd-34ea: adds the company facts section; for what is still unknown it says: check get_catalog and the facts first, say it once, restate what is confirmed, ask for the decision, never end the call over a detail. (v1 diagnosis: 2,687 EUR/pass lost to exits after "I can't confirm X"; Pablo's v2 failed by scripting the unknown and stopping lookups, so this one keeps the lookup first.)
 expect:   P-001, P-010, P-016, P-003 (unknowns on commitment/fees) up; no change in order discipline.
 result:   pass 1 of 3 launched 12:5x. A side = new development-branch: confirmation passes still to run. Held-out copies not yet on this branch.
+
+## 13:0x · baseline re-measured: v1's gain is smaller than first reported
+saw:      second full pass of the OLD baseline (development-branch text before PR #1, 12:38-12:47, runs/development-branch/01a21ea0-6f9a): with both passes the baseline is 5,796 EUR per pass (2 runs per buyer; first pass alone was 4,886). Pablo's v1 (3 runs per buyer) 6,367 vs that baseline: +571 per pass, 6 buyers up, 8 down, 6 tied. Noise from the baseline batches (sd of one pass 553; threshold 553 with 2 runs per side, 452 with 3).
+learned:  v1 is above the noise threshold only barely (+571 vs 553), not by the +1,481 in PR #1, because the first baseline pass was low. Wide pass-to-pass spread (4,886 to ~6,700 for the same text) means any claim needs 3+ passes on both sides. v1 is not worse than baseline, so no revert.
+next:     run confirmation passes on the NEW development-branch (v1) as A side for coach-3-facts-on-v1; compare coach-3 against those, not against the old baseline.
