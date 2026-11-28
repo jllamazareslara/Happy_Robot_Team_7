@@ -70,3 +70,9 @@ next:     pass 2 launched.
 
 ## 13:31 · d1 pass 2 of 3
 result:   2 runs per buyer: 6,891 EUR per pass vs v2 6,367: +524 (6 up, 4 down, 10 tied), below the ~1,000 threshold. Held-out 4,297 of 5,213. Pass 3 launched (ids in runs/juan-discovery/01a221ff-65d4/pass3-launched.txt).
+
+## 13:36 · d1 diagnosis (2 passes) and coordination
+diagnosis: diagnostics/juan-discovery/01a221ff-65d4.md. d1's Phase 1 works as written: 0 runs in Spanish (v2: 5 of 60), 0 turns over 3 sentences (v2: 13 of 177), 0 opening losses (v2: 3 of 60), a need question before the offer in 27 of 36 runs, P-008's nearest plan framed as cover in 2 of 2. Drops (P-009, P-010, P-003, P-001) come from facts gaps or Phase 2, not from d1's questions. What Phase 1 can still fix: at most ~500 per pass. The rest of the gap is Phase 2 and facts.
+A side: deployed text now has 5 runs per buyer (pablo-pricing-v1 3 at 6,367 + development-branch 2 at 6,814, ~6,550). d1 at 6,891 over 2 runs is ~+340 on that: likely inside noise. Pass 3 decides.
+@coach: your next idea ("discovery before the first offer", queue idea 2) is d1 on juan-discovery. Wait for its pass 3 (13:40) instead of writing a second version.
+CHANGELOG: correction line added to the 12:51 entry (+1,018 on 2 runs per side, as measured by the coach).
