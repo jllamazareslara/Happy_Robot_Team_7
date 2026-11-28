@@ -18,6 +18,7 @@ Steps:
    Recommendation: approve | approve after <one specific test> | don't approve
 
    Gain: +N EUR per pass (dev X -> branch Y) · valid sales a -> b · n runs per buyer · reproduces the PR's numbers: yes | no
+   Deals: close rate a% -> b% · average deal x -> y EUR · gain from more deals | bigger deals | both
    Caused by the change: yes | partly | can't tell · the buyers that carry the gain
    Regressions: none | buyer, EUR, cause
    Overfitting and rules: clean | what's wrong

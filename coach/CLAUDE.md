@@ -41,6 +41,7 @@ Run it from the repo root, in one session only (two coaches would collide):
    - at least 3 runs per buyer on both sides;
    - total paired delta is above the noise threshold: `python3 scripts/score.py --noise <every batch of the same agent text as development-branch>` (the 'Accept threshold' line for the runs per buyer you used). Recompute it whenever new runs of an unchanged agent arrive. Measured at 12:05 on 2 baseline passes: about 1,200 EUR per pass with 2 runs per buyer per side, about 1,000 with 3;
    - the gain comes from at least 3 buyers, not one lucky buyer;
+   - the close rate (valid sales per run, the `Deals` line of `score.py`) doesn't fall. A gain made only of bigger deals on fewer buyers is upselling the public 20, and it is the least likely to hold on buyers we have never seen;
    - no buyer goes from valid sales in every run to none, unless the transcript shows why and the PR says so;
    - no new double orders, discounts above 15%, or orders without a clear yes;
    - the lint passes;
@@ -80,7 +81,7 @@ The failure pattern it fixes, where it was found (member, branch, run files) and
 
 ## Evidence
 development-branch <commit> vs coach branch <commit> · runs per buyer on each side
-Paired table: buyer, EUR before, EUR after, delta. Total delta per pass. Valid sales before and after.
+Paired table: buyer, EUR before, EUR after, delta. Total delta per pass. Close rate and average deal before and after, and whether the gain comes from more deals or bigger deals.
 
 ## Regressions and side effects
 Every buyer that got worse, with the cause. Changes in discounts given, setups waived, turn length, exits.

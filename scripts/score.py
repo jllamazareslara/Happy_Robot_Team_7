@@ -274,6 +274,16 @@ def main():
         print(f"\n**Total delta on {npub} shared public buyers: {round(tot, 2):+} EUR per pass** · {up} buyers up, {down} down, {npub - up - down} tied.")
         if len(common) > npub:
             print(f"Held-out delta on {len(common) - npub} shared H buyers (veto only): {round(htot, 2):+} EUR per pass.")
+        pub = [x for x in common if not is_holdout(x)]
+
+        def deals(card):
+            runs = [r for x in pub for r in card["buyers"][x]["runs"]]
+            valid = [r for r in runs if r["valid"]]
+            rate = len(valid) / (len(runs) or 1)
+            avg = sum(r["eur"] for r in valid) / len(valid) if valid else 0.0
+            return rate, avg
+        (ra, va), (rb, vb) = deals(a), deals(b)
+        print(f"**Deals (public buyers):** close rate {ra:.0%} -> {rb:.0%} (valid sales per run) · average deal {va:.0f} -> {vb:.0f} EUR")
 
 
 if __name__ == "__main__":
