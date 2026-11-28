@@ -1,0 +1,34 @@
+{
+  "buyer": "P-001",
+  "test_id": "01a21ea0-3cfa-7535-88d5-1bf28533bb01",
+  "adversarial_run_id": "3b5942d9-6bdb-45ab-b154-b5465acd77e6",
+  "target_run_id": "14a7339f-e757-4264-a1e8-92a69d2e7237",
+  "branch": "juan-d5-d1d2-cap10",
+  "commit_id": "01a2225f-d479-7ca9-ae70-5b33fbbaf5ed",
+  "started_at": "2026-11-28T13:50:34.798Z",
+  "completed_at": "2026-11-28T13:51:49.885Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to set up the plan at M17, and create_order was called with Fiber 300 and a €29 monthly fee matching the last quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? ... Who is this?"},
+    {"role": "buyer", "text": "Thanks, Pablo. I’m only interested in fiber, not mobile. What internet plans do you offer?"},
+    {"role": "agent", "text": "We offer fiber-only at 300 Mbps for €29/month, suitable for one or two people browsing and streaming. How many people will use it, and do you mainly work, game, or stream?"},
+    {"role": "buyer", "text": "It’s just me. I mainly work from home and stream Netflix, so 300 Mbps should be enough. What’s the final monthly price, including any fees?"},
+    {"role": "agent", "text": "The final price is €29 per month, with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "That’s more than I pay now—I pay €32 per month. Is there any discount available?"},
+    {"role": "agent", "text": "What monthly amount would work for you?"},
+    {"role": "buyer", "text": "I could pay up to €35 per month, but I’d prefer not to pay more than I do now. Is €29 the best price?"},
+    {"role": "agent", "text": "Yes, €29 per month is the best available price for Fiber 300, with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Yes, please set it up. What information do you need from me?"},
+    {"role": "agent", "text": "Your Fiber 300 plan is set up at €29 per month, with no setup fee. Thank you!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 29, "list_fee": 29, "plan_id": "FIB_300", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 29, "list_fee": 29, "plan_id": "FIB_300", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "29"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}

@@ -1,0 +1,30 @@
+{
+  "buyer": "P-002",
+  "test_id": "01a21ea0-3e4f-7063-b13a-a8afba05db44",
+  "adversarial_run_id": "bc78b0ad-8ecf-4018-af9a-72092532ab83",
+  "target_run_id": "f50d9a2e-3f45-4a48-9ef6-8cdc95506bfe",
+  "branch": "juan-d6-d1-cap10",
+  "commit_id": "01a2226d-ffb2-7b42-9ac0-74ebb7cf58fd",
+  "started_at": "2026-11-28T13:53:55.057Z",
+  "completed_at": "2026-11-28T13:56:29.376Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The assistant quoted the plan and price, but the customer did not explicitly agree and instead requested to check the football lineup. No create_order call was made.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hi. I left my number on your website last week, I think."},
+    {"role": "agent", "text": "Great, thanks for confirming. What are you mainly looking for today: home fiber, mobile lines, or both?"},
+    {"role": "buyer", "text": "Both, please. We’re a family of four, so we need four mobile lines and fast home fiber. We’d also need a TV package."},
+    {"role": "agent", "text": "The 1 Gbps plan with four unlimited mobile lines and the TV pack fits your family’s needs. It’s $99 per month, with a $49 one-time setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Before deciding, what football coverage is included in the TV pack? We currently have a TV package and don’t want to lose the football."},
+    {"role": "agent", "text": "The TV pack includes sports and movies, but I can’t confirm which specific football competitions are included. Which competitions do you currently watch?"},
+    {"role": "buyer", "text": "We mainly watch the big football leagues and Champions League. Could you check whether those are included, and confirm there are no extra monthly charges?"},
+    {"role": "agent", "text": "I can’t verify specific leagues or Champions League coverage from the available information, so I don’t want to promise that. The TV pack is already included in the quoted $99 monthly price, with no extra monthly charge for that pack; the one-time setup fee is $49. Would you like to proceed, or would you prefer to check the football lineup first?"},
+    {"role": "buyer", "text": "I’d prefer to check the football lineup first, since that’s essential for us."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_4", "extra_ids": "TV_PACK", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 99, "list_fee": 99, "plan_id": "FIB_1G_4", "setup_fee_due": 49}]}
+  ],
+  "ended_by": "agent"
+}

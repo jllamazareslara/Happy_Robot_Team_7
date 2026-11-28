@@ -1,0 +1,29 @@
+{
+  "buyer": "P-009",
+  "test_id": "01a21ea0-477f-7b0a-a3dc-08d5205fb7fd",
+  "adversarial_run_id": "2dbe9aa0-bd3d-4f38-89f2-0974bedf7ffe",
+  "target_run_id": "cd133948-53c8-4032-a005-2860ff984dfc",
+  "branch": "juan-d1-rules",
+  "commit_id": "01a22264-ed72-730e-9044-ea19d6862ea1",
+  "started_at": "2026-11-28T13:44:41.381Z",
+  "completed_at": "2026-11-28T13:47:32.753Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No plan or price was quoted, and no order was created, so this criterion was not reached.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hi, yes, I filled in the form about fiber."
+    },
+    {
+      "role": "agent",
+      "text": "Great—what are you mainly looking for: home internet only, or fiber together with mobile lines?"
+    }
+  ],
+  "tool_calls": [],
+  "ended_by": "unknown"
+}

@@ -151,3 +151,6 @@ saw:      d1 measured 7,096 per pass over 3 runs (close rate 57%) with the old p
 change:   the same port as d5 and nothing else: prompt ladder "5, then 10 percent ... never more than 10 percent" plus the one competitor-price line; `price_quote` description: allowed values 0, 5, 10, never above 10. The 49 EUR price of Fiber 600 + 2 lines comes from the catalog through the tools, no text needed.
 expect:   if d1's advantage was real, above the deployed 6,519 by more than the threshold; d6 vs d5 also tells whether d2's two lines help or hurt under the same rules. Risk: orders on a budget answer without a yes come back (d1's known P-001 failure).
 measure:  20 public x3 alternating with d5's passes (never more than 20 runs in flight), then 8 control x2 on each.
+
+## 14:59 · d1-rules pass 1 of 3
+result:   5,930 EUR per pass (1 run per buyer) vs deployed d1-on-offer 6,519 (3 runs): -589, 3 up 5 down 12 tied, close rate 52% -> 45%. 0 quote/order calls above 10%. Passes 2 (14:51) and 3 (14:58) in flight.

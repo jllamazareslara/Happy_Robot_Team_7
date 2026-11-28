@@ -1,0 +1,21 @@
+# juan-d1-rules pass 3, launched 14:58 local. code adversarial_run_id
+P-001 9151ad87
+P-002 776741e4
+P-003 66f567d3
+P-004 ad85f017
+P-005 c8f5ed49
+P-006 3a0896a5
+P-007 40fd4479
+P-008 8be4bf55
+P-009 5cbfbccf
+P-010 928f2150
+P-011 9fc46a13
+P-012 a2ff7fa2
+P-013 eb344663
+P-014 9ce4a5aa
+P-015 27d0bb94
+P-016 1cc77ade
+P-017 5982de27
+P-018 bbc60c08
+P-019 08a1fba7
+P-020 5d27ab9f

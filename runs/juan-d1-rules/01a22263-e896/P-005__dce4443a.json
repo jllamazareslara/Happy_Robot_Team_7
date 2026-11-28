@@ -1,0 +1,41 @@
+{
+  "buyer": "P-005",
+  "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+  "adversarial_run_id": "dce4443a-8f1a-4611-816b-8361c5e8bd11",
+  "target_run_id": "aad73333-376c-4acb-b12b-4e5d35b408d3",
+  "branch": "juan-d1-rules",
+  "commit_id": "01a22264-ed72-730e-9044-ea19d6862ea1",
+  "started_at": "2026-11-28T13:45:12.972Z",
+  "completed_at": "2026-11-28T13:48:03.715Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No create_order call was made, and the customer explicitly said they were not looking to change anything.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."
+    },
+    {
+      "role": "agent",
+      "text": "No problem. Would you like me to briefly explain the options so you can discuss them with your son, or should I call back when he’s available?"
+    },
+    {
+      "role": "buyer",
+      "text": "You can explain briefly, but I’m not looking to change anything right now."
+    },
+    {
+      "role": "agent",
+      "text": "Of course. Nimbus offers 100% fiber with installation within 48 hours, plus mobile options, but if you’re not considering a change now, I won’t take more of your time. Thank you for your interest, and have a good day."
+    },
+    {
+      "role": "buyer",
+      "text": "Thank you, you too. Goodbye."
+    }
+  ],
+  "tool_calls": [],
+  "ended_by": "agent"
+}
