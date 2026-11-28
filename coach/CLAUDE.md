@@ -37,6 +37,19 @@ Run it from the repo root, in one session only (two coaches would collide):
    - no new double orders, discounts above 15%, or orders without a clear yes;
    - the lint passes.
    Then `create_pull_request` into `development-branch` with the description below, copy the same text to `prs/<PR number>.md`, and start the `pr-reviewer` subagent on it.
+   When the review is back, notify the three teammates with one GitHub issue (GitHub emails each person mentioned):
+   ```
+   gh issue create --repo jllamazareslara/Happy_Robot_Team_7 \
+     --title "PR #<n> needs approval · <confidence> · +<N> EUR per pass" \
+     --body "@jllamazareslara @javocruz @schecop
+
+   <the review text from prs/<n>__review.md, as is>
+
+   Change: <one line>
+   Approve or reject in HappyRobot: https://platform.eu.happyrobot.ai/hackathonnov28team07 (workflow Nimbus sales agent, pull request #<n>)
+   Details: prs/<n>.md"
+   ```
+   One issue per PR, never more. When the PR is merged or rejected, close the issue with a one-line comment saying which.
    Otherwise: leave the branch, mark the idea rejected in the queue with the numbers, and add it to the journal `team/coach/journal.md`. A rejected idea is a result: write what was learned.
 7. **Sync.** `scripts/sync.sh "coach: <what happened this cycle>"`. Reply in five lines or fewer: what came in, what was tested, PRs waiting for approval (with number), next idea in the queue.
 

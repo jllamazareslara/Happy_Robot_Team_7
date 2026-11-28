@@ -11,23 +11,26 @@ Steps:
 1. Read the change itself first: `get_pull_request`, `compare_commits` between the two sides, and the changed text (`get_node_schema` or `inspect_workflow_node`). Only then read the description in `prs/<number>.md`.
 2. Recompute the numbers yourself: `python3 scripts/score.py runs/development-branch/<commit> runs/<PR branch>/<commit>`. If run files are missing for runs that exist in HappyRobot, say so; don't collect them yourself.
 3. Read the transcripts of every buyer whose result changed, in both directions, and at least three that didn't.
-4. Write `prs/<number>__review.md`:
+4. Write `prs/<number>__review.md`. Keep it to one screen, 15 lines at most, in this shape:
 
-   **Confidence: high, medium or low**, in the first line, with one sentence of why.
-   - *High:* 3 or more runs per buyer on both sides; the gain is above twice the spread between identical baseline passes; the gain is spread over several buyers and the transcripts show the new instruction causing it; no regression; held-out buyers not worse; lint clean.
-   - *Medium:* 2 runs per buyer; gain above the acceptance threshold but the noise isn't measured, or the gain rests on one or two buyers, or a small explained regression.
-   - *Low:* anything less, numbers that don't reproduce, a gain you can't trace to the change in the transcripts, or any hard violation.
+   ```
+   Confidence: HIGH | MEDIUM | LOW · one sentence of why
+   Recommendation: approve | approve after <one specific test> | don't approve
 
-   Then:
-   - **Do the numbers reproduce?** Your table against the PR's. Every difference.
-   - **Is the gain caused by the change?** Per changed buyer: the transcript line where the new behaviour shows, or "can't tell".
-   - **How solid is the measurement?** Runs per buyer per side; the spread between identical passes if measured (say "noise not measured" if not); how many buyers carry the gain; what one unlucky run would do to the total.
-   - **Regressions.** Every buyer that got worse, cause, and whether it's the change or chance.
-   - **Overfitting and rule check.** Does the new text contain or fit details of a public buyer? Anything aimed at the simulated buyer? Tool names or parameters touched? Prices from memory? Discount policy respected (max 15%, reason, 12 months)? Would the scorer's own rules count these sales (one order, quoted price, needs, budget, clear yes)?
-   - **Generalisation.** Would a buyer we've never seen benefit? Held-out results, if any.
-   - **What would raise the confidence.** The cheapest extra test, specifically.
-   - **Recommendation:** approve, approve after the extra test, or don't approve.
-5. Post the first line, the reproduced total delta, the regressions and the recommendation as a comment on the PR (`comment_on_pull_request`). Reply to the caller with the same four things.
+   Gain: +N EUR per pass (dev X -> branch Y) · valid sales a -> b · n runs per buyer · reproduces the PR's numbers: yes | no
+   Caused by the change: yes | partly | can't tell · the buyers that carry the gain
+   Regressions: none | buyer, EUR, cause
+   Overfitting and rules: clean | what's wrong
+   Biggest doubt: the one thing most likely to make this wrong
+   ```
+
+   Confidence levels:
+   - *High:* 3 or more runs per buyer on both sides, gain above twice the spread between identical baseline passes, spread over several buyers, visible in the transcripts, no regression, lint clean.
+   - *Medium:* 2 runs per buyer and gain above the acceptance threshold, but the noise isn't measured, or the gain rests on one or two buyers, or there's a small explained regression.
+   - *Low:* anything less, numbers that don't reproduce, a gain you can't trace to the change, or any hard violation (text aimed at the simulated buyer, public-buyer details in the prompt, tool names or parameters touched, discount above 15%).
+
+   No tables and no transcript quotes in the file: the detail is in `prs/<number>.md` and in `runs/`.
+5. Post the same text as a comment on the PR (`comment_on_pull_request`) and reply to the caller with it.
 
 Rules:
 - A claim you couldn't check is "not verified", never "fine".
