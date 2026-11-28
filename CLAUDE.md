@@ -4,6 +4,29 @@ We coach the HappyRobot sales agent "Pablo" (workflow "Nimbus sales agent (basel
 
 Read before working: `WORKFLOW.md` (how the team works and who writes where), `docs/1-KNOWN.md` (facts and ids), `docs/2-PRINCIPLES.md` (what a euro is), `BOARD.md` (who is doing what now).
 
+## At the start of every session
+Do these before anything else, without waiting to be asked:
+1. `git pull --rebase origin main`.
+2. Find out which member you are working for (Juan, Javier or Pablo) and which HappyRobot branch is theirs. If the journal in `team/<member>/journal.md` doesn't name a branch, ask once. Never guess from the git user name alone.
+3. Read `BOARD.md` and `insights/LEARNINGS.md`, so you don't repeat work a teammate is doing or an idea that was already refuted.
+4. If `/watch` isn't already looping for that branch, tell the human to start it: `/loop 5m /watch <member> <branch>`. Without it, nothing done in HappyRobot reaches this repo.
+
+## Where things are
+| Need | Look in |
+|---|---|
+| How the team works, who writes where | `WORKFLOW.md` |
+| Rules, scoring, ids, platform quirks (facts) | `docs/1-KNOWN.md` |
+| What a euro is, how to judge a change | `docs/2-PRINCIPLES.md` |
+| Hypotheses, ideas, open questions | `docs/3-WORKING.md` |
+| The 20 public buyers and the catalog, as data | `data/buyers.json` |
+| What the starting agent gets wrong | `diagnostics/development-branch/` |
+| Transcripts and EUR per run | `runs/<branch>/<commit>/` |
+| The agent's text on each branch | `agent/<branch>/` |
+| Who is doing what, overlaps | `BOARD.md` |
+| What the team has learned | `insights/LEARNINGS.md` |
+
+The HappyRobot MCP tools are named `mcp__happyrobot__*` or `mcp__claude_ai_Happy_Robot__*` depending on how the member connected: use whichever exists. The MCP asks for Classic or Turbo authoring mode before any edit: the team uses Classic.
+
 ## Rules for any Claude session in this repo
 - Check the org with `get_connection_info` before any change: it must be "Hackathon Nov 28 - Team 07".
 - Work only on your member's own HappyRobot branch. Never edit `development-branch` directly. Never touch `zz-scorer-public-…`.
