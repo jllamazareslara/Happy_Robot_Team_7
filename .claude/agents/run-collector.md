@@ -38,4 +38,6 @@ Rules:
 - `tool_calls` holds every `get_catalog`, `price_quote` and `create_order` call in order with its exact args. For `price_quote` and `create_order`, `result` is the tool's returned row(s) as JSON. For `get_catalog`, set `result` to `"catalog"` (don't copy the catalog).
 - `ended_by`: who said goodbye or triggered the end first.
 - If a field is missing in the platform's answer, write `null`. Never invent a value.
+- One run at a time: `view_run` for one `target_run_id`, write that file, then the next. Never fetch several transcripts and write them afterwards (that is how two P-010 transcripts landed in each other's files).
+- Before moving on, check the file: if `northstar_reason` says an order was created, `tool_calls` must contain a `create_order`, and if it says none was, it must not. On a mismatch, fetch that run again. `scripts/score.py` flags any mismatch left over.
 - When finished, reply with one line per file written: path, northstar grade, whether a `create_order` happened.

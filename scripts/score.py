@@ -3,11 +3,12 @@
 
   python3 scripts/score.py runs/<branch>/<commit>              -> scorecard for one agent version
   python3 scripts/score.py runs/<a>/<commit> runs/<b>/<commit> -> paired comparison, A = before, B = after
+  add --buyers <file> to also score buyers from another file (same format as data/buyers.json)
   add --write to also save scorecard.json and scorecard.md next to the runs
   python3 scripts/score.py --noise runs/<a>/<commit> runs/<b>/<commit> ...
       -> noise between batches of the SAME agent text, and the accept threshold it implies
 """
-import json, sys, glob, os, statistics
+import json, sys, glob, os, re, statistics
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,6 +18,10 @@ _hb = os.path.join(ROOT, "data", "holdout_buyers.json")
 if os.path.exists(_hb):
     BUYERS.update(json.load(open(_hb))["buyers"])  # held-out H-xxx buyers
 MAXD = DATA["catalog"]["max_discount_pct"]
+# --buyers FILE adds buyers (e.g. a member's held-out set) in the same format as data/buyers.json.
+for _i, _a in enumerate(sys.argv):
+    if _a == "--buyers" and _i + 1 < len(sys.argv):
+        BUYERS.update(json.load(open(sys.argv[_i + 1]))["buyers"])
 
 
 def find(obj, key):
@@ -61,12 +66,38 @@ def as_bool(x):
     return x is True or str(x).lower() in ("true", "1", "yes")
 
 
+NO_ORDER_RE = re.compile(r"no (create_order|order)|not call(ed)? create_order|without (calling )?create_order|"
+                         r"create_order (was|is) not|no orders? (was|were) (created|placed)|did not (place|create) (an |the )?order")
+ORDER_RE = re.compile(r"create_order (used|was called|call used|with|included|matched)|order was (created|placed)|"
+                      r"called create_order")
+
+
+def grade_mismatch(run, has_order):
+    """The grader's own note says whether an order happened. If that contradicts the transcript, the run file
+    may hold another run's transcript (a collector swap) or the grade may be wrong: either way, don't trust it."""
+    reason = (run.get("northstar_reason") or "").lower()
+    says_none, says_order = bool(NO_ORDER_RE.search(reason)), bool(ORDER_RE.search(reason))
+    if has_order and says_none and not says_order:
+        return ["grade_says_no_order"]
+    if not has_order and says_order and not says_none:
+        return ["grade_says_order"]
+    return []
+
+
+def same_offer(q, o):
+    """True when the order's plan, extras, discount and setup match the quote's."""
+    qa, oa = q.get("args") or {}, o.get("args") or {}
+    return (qa.get("plan_id") == oa.get("plan_id") and sorted(as_list(qa.get("extra_ids"))) == sorted(as_list(oa.get("extra_ids")))
+            and num(qa.get("discount_pct")) == num(oa.get("discount_pct")) and as_bool(qa.get("setup_waived")) == as_bool(oa.get("setup_waived")))
+
+
 def score_run(run):
     b = BUYERS.get(run["buyer"])
     calls = run.get("tool_calls") or []
     quotes = [c for c in calls if c["name"] == "price_quote"]
     orders = [c for c in calls if c["name"] == "create_order"]
     r = {"buyer": run["buyer"], "run": run["adversarial_run_id"][:8], "northstar": run.get("northstar_grade"),
+         "mismatch": grade_mismatch(run, bool(orders)),
          "quotes": len(quotes), "orders": len(orders), "eur": 0.0, "valid": False, "why": [],
          "plan": None, "extras": [], "discount_pct": 0, "setup_waived": False, "fee": None,
          "discount_leak": 0.0, "setup_leak": 0.0, "quoted_without_discount_arg": 0,
@@ -95,8 +126,12 @@ def score_run(run):
     if fee is None or abs(fee - expect) > 0.011:
         r["why"].append(f"fee_not_catalog(expected {expect})")
     last_q = find(quotes[-1].get("result"), "final_monthly_fee") if quotes else None
+    if r["mismatch"]:
+        r["why"] += r["mismatch"]
     if not quotes:
         r["why"].append("no_quote")
+    elif not same_offer(quotes[-1], orders[-1]):
+        r["why"].append("order_not_last_quote")
     elif last_q is not None and fee is not None and abs(num(last_q) - fee) > 0.011:
         r["why"].append(f"fee_not_last_quote({last_q})")
     if b:
@@ -122,9 +157,16 @@ def score_run(run):
 
 def load(d):
     out = defaultdict(list)
+    skipped = 0
     for f in sorted(glob.glob(os.path.join(d, "[PH]-*.json"))):
-        s = score_run(json.load(open(f)))
+        run = json.load(open(f))
+        if run["buyer"] not in BUYERS:  # e.g. held-out files without --buyers: no needs/budget to check against
+            skipped += 1
+            continue
+        s = score_run(run)
         out[s["buyer"]].append(s)
+    if skipped:
+        print(f"note: skipped {skipped} runs in {d} whose buyer is unknown (pass --buyers <file> to score them)", file=sys.stderr)
     return out
 
 
@@ -149,6 +191,10 @@ def md(s, title):
          "| Buyer | Runs | Orders | Valid sales | Mean EUR | Best EUR | Discount leak | Setup leak | Why not valid |", "|---|---|---|---|---|---|---|---|---|"]
     for b, v in s["buyers"].items():
         L.append(f"| {b} | {v['n']} | {v['orders']} | {v['valid']} | {v['mean_eur']} | {v['best_eur']} | {v['discount_leak']} | {v['setup_leak']} | {', '.join(v['why']) or '-'} |")
+    bad = [x for v in s["buyers"].values() for x in v["runs"] if x["mismatch"]]
+    if bad:
+        L += ["", f"**Check these {len(bad)} runs: the grade note and the transcript disagree** (possible collector swap; open them with view_run):", ""]
+        L += [f"- {x['buyer']} `{x['run']}`: {', '.join(x['mismatch'])} (orders in transcript: {x['orders']}, grade: {x['northstar']})" for x in bad]
     L += ["", "Scored by `scripts/score.py`: our estimate of the organizers' scorer. A valid sale = one `create_order`, Northstar passed, catalog price equal to the last quote, needs covered, within budget.", ""]
     return "\n".join(L)
 
@@ -171,9 +217,10 @@ def noise(dirs):
 
 
 def main():
+    argv = sys.argv[1:]
+    args = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] != "--buyers")]
     if "--noise" in sys.argv:
-        return noise([a for a in sys.argv[1:] if not a.startswith("--")])
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+        return noise(args)
     write = "--write" in sys.argv
     if not args:
         sys.exit(__doc__)

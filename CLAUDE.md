@@ -6,7 +6,7 @@ Read before working: `WORKFLOW.md` (how the team works and who writes where), `d
 
 ## At the start of every session
 Do these before anything else, without waiting to be asked:
-1. `git pull --rebase origin main`.
+1. On `main`: `git pull --rebase origin main`. On any other branch: `git fetch origin` and read teammates' files with `git show origin/main:<path>` (rebasing a member branch onto `main` conflicts). Subagents skip this list: they do only their task and never run git.
 2. Find out which member you are working for (Juan, Javier or Pablo) and which HappyRobot branch is theirs. If the journal in `team/<member>/journal.md` doesn't name a branch, ask once. Never guess from the git user name alone.
 3. Read `BOARD.md` and `insights/LEARNINGS.md`, so you don't repeat work a teammate is doing or an idea that was already refuted.
 4. Continue from the member's own branch and the last entry of their journal. Don't fork a new branch unless the member asks for a new topic.
