@@ -12,7 +12,7 @@ EUR decides; metrics explain. Public 20 only decide; G and held-out can only vet
 | Public EUR gain | paired permutation test per buyer, one-sided: P(gain) >= 0.90 |
 | Breadth | at least 3 buyers up |
 | Close rate (valid sales / runs, buyers with a need only) | not lower than the champion's |
-| Guardrails | no new double orders, discounts above policy, orders without a clear yes |
+| Guardrails | no new double orders, discounts above policy, orders without a clear yes, numeric tool arguments sent as text, tool calls that return an error, orders that differ from the last quote |
 | Always-sellers | no buyer from a valid sale every run to none without a transcript reason in the PR |
 | Own buyers (G), held-out (H) | delta not below -1 sd of their own noise |
 | Mechanism | the metric predicted in the ledger moved in the predicted direction (checked by the coach with `scripts/metrics.py`; if not, one more pass before deciding) |
@@ -55,3 +55,4 @@ What the history says about past decisions under v2: Juan's d1 on v1 +550, P(gai
 ## Change log
 - v1 (until 14:3x): delta above 1 sd from `score.py --noise`, 3 buyers up, close rate not down.
 - v2 (14:3x, Pablo's session): permutation test instead of a fixed sd (gives P(gain), honest at any run count); close rate on buyers with a need; early stop only with 2+ runs per buyer; futility stop to save the 3rd pass. Same backtest score as v1, fewer wasted passes.
+- guardrails + smoke + preflight (28 Nov, after the event, Pablo's session): `scripts/gate.py` adds three guardrails from the tool calls (`tool_arg_not_numeric`, `tool_call_error`, `order_not_last_quote`), `--smoke` (absolute check of a small batch, no champion) and `--preflight` (challenger base = dev head = deployment, no uncommitted changes). Not a change of decision rule. Backtest: v1 and v2 still right on 24 of 24; one A/A split (d7) moves from continue to reject because one half has an order that differs from the last quote, still "not accept". `--smoke` flags coach-7 P-004 (fee "15 euros a month") and passes coach-8 (20 runs).

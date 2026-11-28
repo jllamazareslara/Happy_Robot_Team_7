@@ -3,6 +3,14 @@
 
   python3 scripts/gate.py --a <champion batch> [<champion batch> ...] --b <challenger batch> [...]
       -> verdict under the gate version in force (coach/GATE.md), plus every check
+  python3 scripts/gate.py --smoke <batch> [...]
+      -> absolute tool-call check of one small batch (no champion needed): exits 1 on any break. Run it on
+         3-4 buyers before spending a full pass (coach-7 lost a sale to "final_monthly_fee: 15 euros a month").
+  python3 scripts/gate.py --preflight --fork <commit> --head <commit> [--deployed <commit the live deployment runs>] [--uncommitted <n>]
+      -> before create_pull_request / merge_pull_request: exits 1 if the challenger was cut from an older
+         development-branch head (PR #10 was opened on d7 after d7 was rolled back), if head != deployment,
+         or if development-branch has uncommitted changes. Ids come from get_commit_history /
+         get_deployment_targets; also warns when coach/CHAMPION.md does not mention the head.
   python3 scripts/gate.py --backtest
       -> runs every gate version over the historical pairs in coach/gate_backtest.json and over
          split-half A/A pairs (the same agent text against itself), and prints how often each
@@ -45,8 +53,71 @@ def load(dirs):
             s = score.score_run(run)
             s["started_at"] = run.get("started_at") or ""
             s["soft"] = metrics.soft(run)
+            s["why"] = s["why"] + tool_hygiene(run)
             out[s["buyer"]].append(s)
     return out
+
+
+NUMERIC_ARGS = ("discount_pct", "final_monthly_fee")
+HARD_BREAKS = ("double_order", "discount_above_policy", "tool_arg_not_numeric", "tool_call_error",
+               "order_not_last_quote", "fee_not_last_quote")
+
+
+def tool_hygiene(run):
+    """Tool-call breaks the EUR score hides or folds into 'no sale': a numeric argument sent as text,
+    a tool that returned an error (the platform rejected the call)."""
+    out = []
+    for c in run.get("tool_calls") or []:
+        if c["name"] not in ("price_quote", "create_order"):
+            continue
+        a = c.get("args") or {}
+        for k in NUMERIC_ARGS:
+            v = a.get(k)
+            if v not in (None, "") and score.num(v, None) is None:
+                out.append("tool_arg_not_numeric")
+        res = c.get("result")
+        if isinstance(res, dict) and res.get("error") or isinstance(res, str) and "error" in res.lower():
+            out.append("tool_call_error")
+    return sorted(set(out))
+
+
+def smoke(dirs):
+    runs = load(dirs)
+    bad = []
+    for b, v in sorted(runs.items()):
+        for x in v:
+            hits = [w for w in x["why"] if w.split("(")[0] in HARD_BREAKS or (x["orders"] and w.startswith("northstar"))]
+            if hits:
+                bad.append(f"- {b} run {x['run']}: " + ", ".join(hits))
+    n = sum(len(v) for v in runs.values())
+    print(f"**Smoke: {'FAIL' if bad else 'PASS'}** ({n} runs, {len(bad)} with a break)")
+    print("\n".join(bad))
+    return 1 if bad else 0
+
+
+def preflight(argv):
+    def arg(k):
+        return argv[argv.index(k) + 1] if k in argv and argv.index(k) + 1 < len(argv) else None
+    fork, head, dep, unc = arg("--fork"), arg("--head"), arg("--deployed"), arg("--uncommitted")
+    if not fork or not head:
+        sys.exit("--preflight needs --fork <commit the challenger was cut from> and --head <development-branch head>")
+    p = lambda c: c[:13]  # 01a222a6-2916: the short form the repo uses
+    errs, warns = [], []
+    if p(fork) != p(head):
+        errs.append(f"challenger cut from {p(fork)} but development-branch head is {p(head)}: rebuild the change on the head and re-measure")
+    if dep and p(dep) != p(head):
+        errs.append(f"development-branch head {p(head)} is not the live deployment {p(dep)}")
+    if unc and unc != "0":
+        errs.append(f"development-branch has {unc} uncommitted changes")
+    champ = os.path.join(ROOT, "coach", "CHAMPION.md")
+    if os.path.exists(champ) and p(head) not in open(champ, encoding="utf-8").read()[:3000]:
+        warns.append(f"coach/CHAMPION.md does not name {p(head)}: sync the champion (step 0b) before judging")
+    print(f"**Preflight: {'FAIL' if errs else 'PASS'}**")
+    for e in errs:
+        print(f"- {e}")
+    for w in warns:
+        print(f"- warning: {w}")
+    return 1 if errs else 0
 
 
 def cohort(runs, prefix):
@@ -96,7 +167,10 @@ def guardrails(runs):
     n = len(xs) or 1
     return {"double_order": sum("double_order" in x["why"] for x in xs) / n,
             "discount_above_policy": sum("discount_above_policy" in x["why"] for x in xs) / n,
-            "order_without_clear_yes": sum(any(w.startswith("northstar") for w in x["why"]) for x in xs) / n}
+            "order_without_clear_yes": sum(x["orders"] > 0 and any(w.startswith("northstar") for w in x["why"]) for x in xs) / n,
+            "tool_arg_not_numeric": sum("tool_arg_not_numeric" in x["why"] for x in xs) / n,
+            "tool_call_error": sum("tool_call_error" in x["why"] for x in xs) / n,
+            "order_not_last_quote": sum("order_not_last_quote" in x["why"] for x in xs) / n}
 
 
 def soft_summary(runs):
@@ -232,6 +306,10 @@ def backtest():
 def main():
     if "--backtest" in sys.argv:
         return backtest()
+    if "--smoke" in sys.argv:
+        sys.exit(smoke([x for x in sys.argv[1:] if not x.startswith("--")]))
+    if "--preflight" in sys.argv:
+        sys.exit(preflight(sys.argv[1:]))
     argv = sys.argv[1:]
     if "--a" not in argv or "--b" not in argv:
         sys.exit(__doc__)

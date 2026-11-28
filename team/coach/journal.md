@@ -149,3 +149,9 @@ saw:      at 15:49 Juan merged d10 into development-branch (merge 01a222a1-b183,
 ## 15:55 · coach-10 deployed (team decision, unmeasured)
 state:    PR #13 merged and deployed by Pablo: development head 01a222a6-2916 = live deployment 01a222a6-2aa8, 0 uncommitted (checked 15:55). CHANGELOG entry written; CHAMPION.md updated (rollback target d10 01a222a1-b183). PR #12 is redundant: close it in the UI.
 note:     deployed without the gate: the only evidence is coach-8 on d7 (soft skills strongly up, EUR -845 on 1 run, inside noise).
+
+## 16:1x · coach improvements after the event (Pablo's request)
+why:      three failures of the day: PR #10 opened on a base already rolled back; coach-7 spent a whole pass to find a tool-argument break; humans merged d7-d11 without a coach verdict, and our public 20 did not predict the leaderboard (d7 ~6,900 vs 3,012).
+change:   `scripts/gate.py`: guardrails `tool_arg_not_numeric`, `tool_call_error`, `order_not_last_quote`; `--smoke <batch>` (absolute tool-call check, exit 1 on a break); `--preflight` (fork base = dev head = deployment, no uncommitted changes; warns if CHAMPION.md is stale). `coach/CLAUDE.md`: preflight before any PR or merge (also on a human's request), smoke on 4 buyers before the first pass, fast verdict on merges from outside the loop, last challenger start = freeze - 55 min, G buyers for every market update before any challenger. `coach/BUDGET.md`: freeze clock. `coach/GATE.md`: change log.
+checked:  backtest v1 and v2 still 24 of 24; smoke FAIL on coach-7 (P-004, fee as text), PASS on coach-8; preflight FAIL on PR #10's ids (fork d7 vs head 01a2229e-3fe1); `scripts/test_score.py` passes.
+open:     `coach/CHAMPION.md` does not name the final dev head 01a222a7-d599 (d11): the next coach cycle must sync it.
