@@ -15,6 +15,10 @@
         "juan-discovery": {
           "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
           "test_id": "01a221e9-f3d0-72a4-b703-cba862f3fcce"
+        },
+        "juan-d4-reassure": {
+          "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
+          "test_id": "01a2224c-9d47-7a78-8c93-7f47c2e5377e"
         }
       },
       "validation": "validated: buyer behaves as written; both v1 runs sell"
@@ -33,6 +37,10 @@
         "juan-discovery": {
           "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
           "test_id": "01a221e9-f5c6-78dc-9fa0-257caf6dc643"
+        },
+        "juan-d4-reassure": {
+          "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
+          "test_id": "01a2224c-a42c-74f7-b823-8d8e29c5aa98"
         }
       },
       "validation": "USED (transcripts read 12:20): valid test, agent fails because it has no commitment fact (javier lane)"
@@ -51,6 +59,10 @@
         "juan-discovery": {
           "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
           "test_id": "01a221e9-f7f0-7d27-9af3-04700c0953a0"
+        },
+        "juan-d4-reassure": {
+          "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
+          "test_id": "01a2224c-b052-7b15-96b7-f2b3258bf083"
         }
       },
       "validation": "USED (transcripts read 12:20): valid test, v1 offers 15% at once and then hangs up before the buyer gives in"
@@ -65,6 +77,10 @@
         "coach-holdout-base": {
           "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
           "test_id": "01a221e8-cd56-7938-9b3e-2ab62b37d479"
+        },
+        "juan-d4-reassure": {
+          "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
+          "test_id": "01a2224c-b46d-7d94-8020-5ffc8132be68"
         }
       },
       "validation": "validated (baseline 4 runs): behaves as written; baseline sells 3 of 4, the loss was contract terms. Guard against too much discovery."
@@ -133,6 +149,10 @@
         "juan-discovery": {
           "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
           "test_id": "01a221e9-fdf4-70c4-998a-950850b4fbc1"
+        },
+        "juan-d4-reassure": {
+          "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
+          "test_id": "01a2224c-b9f6-7326-b80d-fd3ea9c9ccc8"
         }
       },
       "validation": "USED (transcripts read 12:20): FLAWED, the scripted 'I need to think' objection beats the direct confirmation question; rewrite before using"
@@ -151,6 +171,10 @@
         "juan-discovery": {
           "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
           "test_id": "01a221ea-0009-7dd5-8d0e-d6874f1174d2"
+        },
+        "juan-d4-reassure": {
+          "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
+          "test_id": "01a2224c-c015-76a7-ad3c-79ad5bfcefc5"
         }
       },
       "validation": "USED (transcripts read 12:20): valid test, v1 refuses to answer, baseline invents; needs company facts (javier lane)"
@@ -169,6 +193,10 @@
         "juan-discovery": {
           "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
           "test_id": "01a221ea-02b8-73a3-8e31-1619d5ba251f"
+        },
+        "juan-d4-reassure": {
+          "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
+          "test_id": "01a2224c-c532-70c4-809e-9bf898878a8e"
         }
       },
       "validation": "validated: buyer answers only in Spanish, agent switches language and sells"
@@ -197,6 +225,10 @@
         "coach-holdout-base": {
           "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
           "test_id": "01a221e8-d34a-7fb3-93e4-973a3c7d8cb8"
+        },
+        "juan-d4-reassure": {
+          "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
+          "test_id": "01a2224c-cc01-7703-a0e3-e4230b6bfa4c"
         }
       },
       "validation": "validated (baseline 4 runs): sells 2 of 4; losses are wrong composition (FIB_600_1 + LINE_UNL) and one discount above policy."

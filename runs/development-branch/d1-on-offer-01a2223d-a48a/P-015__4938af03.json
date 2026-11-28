@@ -1,0 +1,120 @@
+{
+  "buyer": "P-015",
+  "test_id": "01a21ea0-4f81-7959-9744-69f6797ca71e",
+  "adversarial_run_id": "4938af03-068b-4087-8e47-b6711bd427b4",
+  "target_run_id": "2e519a23-a243-4121-a3e0-d97e97ecdb62",
+  "branch": "development-branch",
+  "commit_id": "01a2223d-a495-78e8-908e-428f4916f7ed",
+  "started_at": "2026-11-28T13:11:31.367Z",
+  "completed_at": "2026-11-28T13:12:37.290Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the €69/month Fiber 1G plan with no setup fee and then said, “Please place the order.” The subsequent create_order call used final_monthly_fee €69.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, hi, go ahead."
+    },
+    {
+      "role": "agent",
+      "text": "What would you most like to improve: internet speed, Wi‑Fi coverage, mobile service, or TV?"
+    },
+    {
+      "role": "buyer",
+      "text": "I work from home, so I need at least 1 Gb fiber and two mobile lines. I’m not interested in TV."
+    },
+    {
+      "role": "agent",
+      "text": "The best fit is Fiber 1G with two unlimited mobile lines for €69/month, plus a one-time €49 setup fee. There’s no TV included, and installation is within 48 hours. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, I’m not paying a setup fee. Nobody charges that anymore."
+    },
+    {
+      "role": "agent",
+      "text": "I understand—the setup fee is the issue. I can waive it, keeping the plan at €69/month with a 12-month commitment; from month 13, the list price is €69/month. Would you like me to place the order on those terms?"
+    },
+    {
+      "role": "buyer",
+      "text": "So there’s no setup fee at all, and it stays €69 per month after the commitment? What’s the minimum contract period?"
+    },
+    {
+      "role": "agent",
+      "text": "Correct: there’s no setup fee, and it’s €69/month after the commitment as well. The minimum commitment is 12 months; after that, the plan has no further commitment. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that covers what I need. Please place the order."
+    },
+    {
+      "role": "agent",
+      "text": "Your order is confirmed: Fiber 1G with two unlimited mobile lines at €69/month, with no setup fee. The 12-month commitment applies, and installation is within 48 hours. Thank you!"
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks, goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 69,
+          "list_fee": 69,
+          "plan_id": "FIB_1G_2",
+          "setup_fee_due": 49
+        }
+      ]
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 69,
+          "list_fee": 69,
+          "plan_id": "FIB_1G_2",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true",
+        "final_monthly_fee": "69"
+      },
+      "result": {
+        "success": true
+      }
+    }
+  ],
+  "ended_by": "buyer"
+}

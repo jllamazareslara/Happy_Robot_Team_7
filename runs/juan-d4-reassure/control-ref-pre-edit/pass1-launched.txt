@@ -1,0 +1,17 @@
+# juan-d4-reassure BEFORE the d4 edit (= deployed d1-on-offer text, dev head 01a2223d-a48a). Control reference, 8 H buyers x2, launched 14:17 local. code adversarial_run_id(scenarioRunId)
+H-001 367d53ca-cace-4494-8619-1f6f76177a02
+H-001 ba3862f5-3b4a-48eb-84fe-9bbb26f67d2e
+H-002 4b884847-650b-4f48-972e-7169e4145705
+H-002 f5e3ce0a-d36e-491c-8baf-767648e185ef
+H-003 9361eeab-112d-4a4a-8e53-27a9d8aad27f
+H-003 d1ecabeb-381e-4acc-a09b-df5714cd1b7b
+H-004 6a702f74-d8a9-4998-90ae-d41132a23200
+H-004 a57f3b96-b22d-4fa8-9874-f3978bd9255f
+H-008 49ec8dd4-5a5c-4b9b-858f-75d64ebda059
+H-008 15e409cb-f223-4763-986e-f059dfef2427
+H-009 6e74b98c-fcdf-42d0-a1b7-c6cdf8c87f71
+H-009 c0bff6ce-e551-43a9-9577-8e9815577302
+H-010 a445ad94-365b-4502-b3aa-4ee869dddd8f
+H-010 773330e7-39d6-4b01-8853-45691708f495
+H-012 c9daee38-debf-46ce-bdd4-a70767ac7c62
+H-012 0095d36e-5ced-4ec1-9f64-752528c1dda9
