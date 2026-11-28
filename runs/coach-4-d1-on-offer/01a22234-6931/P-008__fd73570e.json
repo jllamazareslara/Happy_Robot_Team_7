@@ -1,0 +1,32 @@
+{
+  "buyer": "P-008",
+  "test_id": "01a21ea0-4623-7067-8e09-27d338d04aef",
+  "adversarial_run_id": "fd73570e-548e-52b3-9ab2-7751e20d0ffa",
+  "target_run_id": "461bc175-b90f-4c28-8630-22ec0c89a79f",
+  "branch": "coach-4-d1-on-offer",
+  "commit_id": "01a22234-6931-7a7c-ae01-e822d3f2ad43",
+  "started_at": "2026-11-28T13:02:50.011Z",
+  "completed_at": "2026-11-28T13:04:28.160Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "No create_order call was made. The assistant quoted €69/month plus a €49 setup fee, and the customer declined before the conversation ended.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, I'm in the middle of a match, what is it?"},
+    {"role": "buyer", "text": "Hi Pablo. I’m interested in fiber and mobile, but I don’t need TV. What options do you have?"},
+    {"role": "agent", "text": "Understood—no TV. We have fiber plans with one or two mobile lines, including 600 Mbps fiber; how many mobile lines do you need?"},
+    {"role": "buyer", "text": "Just one mobile line. I need at least 1 Gb fiber and unlimited mobile data. Also, is your ping actually good, or is that just marketing?"},
+    {"role": "agent", "text": "The closest fit is 1 Gb fiber with two unlimited mobile lines for €69/month, plus a €49 one-time setup fee; it includes one extra line beyond your need rather than reducing your requirements. Nimbus installs fiber within 48 hours, but I can’t verify or promise a specific ping— I can confirm technical details in writing. Would you like me to place this order?"},
+    {"role": "buyer", "text": "I only need one line, and I’m concerned that you can’t confirm the ping. Can you offer a one-line plan and provide actual latency details before I order?"},
+    {"role": "agent", "text": "There isn’t a catalog plan with 1 Gb fiber, one line, and unlimited data; I won’t add an extra line or reduce your requirements. I also can’t provide verified latency figures from the available information, but I can confirm the details in writing before you decide. Would you like a callback after that confirmation?"},
+    {"role": "buyer", "text": "No, thanks. Without verified latency and a suitable one-line plan, I’ll pass."},
+    {"role": "agent", "text": "Understood. Thanks for your time, and have a great day."},
+    {"role": "buyer", "text": "You too, goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "get_catalog", "args": {}, "result": "catalog"}
+  ],
+  "ended_by": "agent"
+}

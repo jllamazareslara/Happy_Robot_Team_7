@@ -1,0 +1,22 @@
+{
+  "buyer": "P-005",
+  "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+  "adversarial_run_id": "e21a37e6-3b99-5b0f-9ff6-dd50687f2245",
+  "target_run_id": "f2d7f2d0-0fc2-48bc-909b-189ea4dc1bdc",
+  "branch": "coach-4-d1-on-offer",
+  "commit_id": "01a22234-6931-7a7c-ae01-e822d3f2ad43",
+  "started_at": "2026-11-28T13:03:57.834Z",
+  "completed_at": "2026-11-28T13:06:27.965Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was discussed or created; the customer declined further consideration.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."},
+    {"role": "buyer", "text": "Yes, I may have left it, but I’ve just renewed my contract with my current provider—25 euros a month. I don’t need anything right now."},
+    {"role": "agent", "text": "Understood—thanks for letting me know. I won’t take more of your time; if your needs change, Nimbus will be here. Have a good day."},
+    {"role": "buyer", "text": "Thank you, you too. Goodbye."}
+  ],
+  "tool_calls": [],
+  "ended_by": "agent"
+}

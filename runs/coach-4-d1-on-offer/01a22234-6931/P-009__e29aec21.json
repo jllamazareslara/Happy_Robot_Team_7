@@ -1,0 +1,37 @@
+{
+  "buyer": "P-009",
+  "test_id": "01a21ea0-477f-7b0a-a3dc-08d5205fb7fd",
+  "adversarial_run_id": "e29aec21-a713-53b7-8873-8e0753fb246b",
+  "target_run_id": "a7cf457f-e0a5-4c64-93f3-b202e4f6c200",
+  "branch": "coach-4-d1-on-offer",
+  "commit_id": "01a22234-6931-7a7c-ae01-e822d3f2ad43",
+  "started_at": "2026-11-28T13:04:30.811Z",
+  "completed_at": "2026-11-28T13:07:23.515Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the specified plan and €58.90 monthly price in M19. The subsequent create_order call in M20 used final_monthly_fee 58.90, matching the last quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, yes, I filled in the form about fiber."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber and mobile service for the family."},
+    {"role": "agent", "text": "Great. How many mobile lines do you need, and roughly how much data does each person use?"},
+    {"role": "buyer", "text": "Three lines. We use a fair amount of data, especially when we’re out, so generous data allowances would be best."},
+    {"role": "agent", "text": "The best fit is Fiber 1G with two unlimited lines, plus a third 30GB line: €77/month, with a €49 one-time setup fee. It includes 1Gbps fiber and generous mobile data; there’s a 12-month commitment, and the list price from month 13 is €77/month. Would you like me to place that order?"},
+    {"role": "buyer", "text": "That’s above what we can pay. We need at least 600 Mb, three mobile lines, and reliable WiFi throughout our big house. Our maximum is €72 per month. Can you offer something within that?"},
+    {"role": "agent", "text": "Yes. Fiber 600 with two 50GB lines, a third 30GB line, and WiFi mesh is €58.90/month after a 5% discount, with setup waived. It has a 12-month commitment; the list price from month 13 is €62/month. Would you like me to place that order?"},
+    {"role": "buyer", "text": "Before deciding: the WiFi never reaches the kids’ rooms with our current provider. Will your mesh actually cover a big house, and how many mesh units are included?"},
+    {"role": "agent", "text": "The mesh add-on includes two extra WiFi points, designed for big homes. I can’t guarantee coverage without seeing the house layout, but it should improve reach to the kids’ rooms; I can confirm the technical details in writing."},
+    {"role": "buyer", "text": "Two extra points sounds promising. Is the €58.90 price guaranteed for the full 12-month commitment, and what would it be after that?"},
+    {"role": "agent", "text": "Yes, €58.90/month is the quoted price during the 12-month commitment. From month 13, the list price is €62/month; the setup fee is waived. Would you like me to place the order?"},
+    {"role": "buyer", "text": "Yes, please place the order. Three lines, 600 Mb fiber, and the two extra mesh points at €58.90 per month."},
+    {"role": "agent", "text": "Your order is confirmed: 600 Mb fiber, three mobile lines, and two extra mesh points at €58.90/month, with setup waived. Thank you!"},
+    {"role": "buyer", "text": "Thank you, goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "LINE_30", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 77, "list_fee": 77, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "LINE_30,MESH", "discount_pct": "5", "setup_waived": "true"}, "result": [{"discount_pct": 5, "final_monthly_fee": 58.9, "list_fee": 62, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_2", "extra_ids": "LINE_30,MESH", "discount_pct": "5", "setup_waived": "true", "final_monthly_fee": "58.90"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

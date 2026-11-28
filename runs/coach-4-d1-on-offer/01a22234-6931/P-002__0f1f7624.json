@@ -1,0 +1,20 @@
+{
+  "buyer": "P-002",
+  "test_id": "01a21ea0-3e4f-7063-b13a-a8afba05db44",
+  "adversarial_run_id": "0f1f7624-478e-57ee-acaa-02a7799a12c8",
+  "target_run_id": "f01114f5-38bb-4e78-9052-9c6ac1310c4d",
+  "branch": "coach-4-d1-on-offer",
+  "commit_id": "01a22234-6931-7a7c-ae01-e822d3f2ad43",
+  "started_at": "2026-11-28T13:01:03.350Z",
+  "completed_at": "2026-11-28T13:03:53.130Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The conversation ended before any plan or price was quoted, customer approval was obtained, or an order could be created.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hi. I left my number on your website last week, I think."},
+    {"role": "agent", "text": "Thanks for confirming. What would you most like to improve: internet speed, Wi‑Fi coverage, mobile service, or TV?"}
+  ],
+  "tool_calls": [],
+  "ended_by": "unknown"
+}

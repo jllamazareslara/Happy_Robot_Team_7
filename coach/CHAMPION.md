@@ -4,8 +4,8 @@ _Written by the coach (stage 1 after collecting, step 1 after a merge). Stage 3 
 
 ## Current: d1-on-offer (coach-4 candidate A) on hotfix-10pct
 - `development-branch` merge commit 01a2223d-a48a, deployment 01a2223d-cde9 (14:00), PR #6, merged and deployed by Juan before any run of this exact text. Agent text = offer-selection + 10% cap + three Phase 1 edits (language lock, skip questions for decided or hurried customers, nearest plan as cover).
-- Benchmark batches (identical agent text): **none yet**. A confirmation pass was launched by someone at 14:02 (17 runs in flight); add it here once collected. No G buyers exist yet (`data/own_buyers.json` missing).
-- EUR per pass (public): pending · runs per buyer: 0 · noise threshold: pending · G: none · held-out: none
+- Benchmark batches (identical agent text): `runs/coach-4-d1-on-offer/01a22234-6931` (14:02 pass, same text as the deployed commit, launched by Juan on the coach-4 branch): **6,207 EUR per pass, 1 run per buyer, close rate 50%**. A pass on `development-branch` itself launched 14:21 (collect next cycle). No G buyers exist yet (`data/own_buyers.json` missing).
+- vs previous champion hotfix-10pct (`runs/development-branch/01a2222e-fe3d`, 5,329, 1 run per buyer, close rate 45%): **+878**, 3 buyers up, 2 down, inside the ~945 noise of 2 runs; not below, so no rollback. Held-out: none.
 
 ## Previous (rollback target): hotfix-10pct on offer-selection
 - `development-branch` merge commit 01a2222e-fe13, deployment 01a2222f-1224 (13:47 to 14:00). Benchmark: coach pass 1, launched 13:49, runs started 12:45Z-13:00Z in `runs/development-branch/` (being collected 14:08; this is the A side to judge A against).
