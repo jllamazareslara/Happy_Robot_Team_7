@@ -1,0 +1,1 @@
+d5 on juan-d5-d1d2-cap10 (commit 01a2225e-a9e1): juan-discovery d1+d2 text with the discount ladder capped at 10% (prompt and price_quote description) and one competitor-price line. Select runs by the passN-launched.txt lists. H files are blind (totals only).

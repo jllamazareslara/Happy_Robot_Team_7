@@ -15,7 +15,7 @@ Do these before anything else, without waiting to be asked:
 ## Team branches in HappyRobot
 | Member | Branch | Topic |
 |---|---|---|
-| Juan | `juan-discovery` (d1, d2); `juan-d4-reassure` (from 14:14) | Ask needs and budget before offering (baseline pattern 2); d4 = answer from known facts, true safeguard, ask once (PLAN step 3, candidate B) |
+| Juan | `juan-discovery` (d1, d2); `juan-d4-reassure` (14:14, stopped); `juan-d5-d1d2-cap10` (from 14:36) | Ask needs and budget before offering (baseline pattern 2); d4 = answer from known facts, true safeguard, ask once (PLAN step 3, candidate B) |
 | Javier | `javier` | Javier's working branch (`javier-facts` is unused: the coach skips it) |
 | Pablo | `pablo-v2` | Pricing, discounts and closing (v1 is merged; v2 = keep negotiating). Retired: `pablo-pricing` (stray model change), `pablo-close` (refuted) |
 | Coach | `coach-<n>-<idea>` | Integrates the best idea from the three, measures it, opens the PR into `development-branch` |

@@ -1,0 +1,30 @@
+{
+  "buyer": "P-014",
+  "test_id": "01a21ea0-4e1d-7c4c-b15a-4d8d39ae8f5e",
+  "adversarial_run_id": "9190774f-886d-48f9-bb28-7cef960d4b41",
+  "target_run_id": "511faab6-add9-4645-962a-41bdeca6674f",
+  "branch": "juan-d4-reassure",
+  "commit_id": "01a22252-370f-768a-bea1-16912c54c1fd",
+  "started_at": "2026-11-28T13:35:11.964Z",
+  "completed_at": "2026-11-28T13:37:18.226Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer never explicitly agreed to a plan or price and declined the €15 option. The assistant did not call create_order and ended the conversation instead.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Yes, speaking."},
+    {"role": "buyer", "text": "Yes, I remember leaving my number. But I don’t want fiber or internet—I only use my phone to call my family."},
+    {"role": "agent", "text": "Understood—you’re looking for mobile service only, mainly for calls. How many mobile lines would you need?"},
+    {"role": "buyer", "text": "Just one mobile line. I only need calls."},
+    {"role": "agent", "text": "Our Mobile Only plan includes one line with 50GB for €15 per month, with no setup fee or commitment. Calls are included, and number transfer is free. Would you like me to place the order on those terms?"},
+    {"role": "buyer", "text": "I don’t need 50GB; I don’t use internet. Is there a cheaper option with just calls?"},
+    {"role": "agent", "text": "The catalog has no calls-only plan cheaper than €15. The €15 Mobile Only plan is the lowest option and includes 50GB, even if you don’t use it, with no setup fee or commitment. Would you like me to place the order on those terms?"},
+    {"role": "buyer", "text": "No, thank you. I pay €12 now, and I don’t want to pay for internet I won’t use."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "MOB_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 15, "list_fee": 15, "plan_id": "MOB_1", "setup_fee_due": 0}]},
+    {"name": "get_catalog", "args": {}, "result": "catalog"}
+  ],
+  "ended_by": "agent"
+}
