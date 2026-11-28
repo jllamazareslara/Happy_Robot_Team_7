@@ -5,13 +5,18 @@
   python3 scripts/score.py runs/<a>/<commit> runs/<b>/<commit> -> paired comparison, A = before, B = after
   add --buyers <file> to also score buyers from another file (same format as data/buyers.json)
   add --write to also save scorecard.json and scorecard.md next to the runs
+  python3 scripts/score.py --noise runs/<a>/<commit> runs/<b>/<commit> ...
+      -> noise between batches of the SAME agent text, and the accept threshold it implies
 """
 import json, sys, glob, os, re, statistics
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = json.load(open(os.path.join(ROOT, "data", "buyers.json")))
-PLANS, EXTRAS, BUYERS = DATA["catalog"]["plans"], DATA["catalog"]["extras"], DATA["buyers"]
+PLANS, EXTRAS, BUYERS = DATA["catalog"]["plans"], DATA["catalog"]["extras"], dict(DATA["buyers"])
+_hb = os.path.join(ROOT, "data", "holdout_buyers.json")
+if os.path.exists(_hb):
+    BUYERS.update(json.load(open(_hb))["buyers"])  # held-out H-xxx buyers
 MAXD = DATA["catalog"]["max_discount_pct"]
 # --buyers FILE adds buyers (e.g. a member's held-out set) in the same format as data/buyers.json.
 for _i, _a in enumerate(sys.argv):
@@ -194,9 +199,28 @@ def md(s, title):
     return "\n".join(L)
 
 
+def noise(dirs):
+    import math
+    eur = defaultdict(list)
+    for d in dirs:
+        for b, runs in load(d).items():
+            eur[b] += [x["eur"] for x in runs]
+    var = 0.0
+    for xs in eur.values():
+        if len(xs) > 1:
+            m = sum(xs) / len(xs)
+            var += sum((x - m) ** 2 for x in xs) / (len(xs) - 1)
+    print(f"Runs per buyer used: {min(len(v) for v in eur.values())} to {max(len(v) for v in eur.values())}")
+    print(f"Spread of one pass total (sd): {round(math.sqrt(var))} EUR")
+    for k in (2, 3):
+        print(f"Accept threshold with {k} runs per buyer per side (1 sd of the difference): {round(math.sqrt(2 * var / k))} EUR per pass")
+
+
 def main():
     argv = sys.argv[1:]
     args = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] != "--buyers")]
+    if "--noise" in sys.argv:
+        return noise(args)
     write = "--write" in sys.argv
     if not args:
         sys.exit(__doc__)
