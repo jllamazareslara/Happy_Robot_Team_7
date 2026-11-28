@@ -64,3 +64,9 @@ next:     collect the 14:21 dev pass; G buyers (buyer-designer) and conversation
 ## 14:3x · coach loop stopped on Juan's request
 what:     the recurring /coach cron (every 15 min) of this session was deleted; no new cycles, collectors, branches or deployments. Requested by Juan through another of his sessions (relayed by message, not typed here).
 state:    champion = d1-on-offer (PR #6, deployed 14:00 by Juan). One pass of 20 runs on development-branch (d1 text) was launched at 14:21 and is not collected; the hotfix pass and the coach-4 pass are scored (5,329 vs 6,207). Nothing half-edited, no open coach PR, no rollback needed. Candidate B (PLAN step 3) and the G buyers were not started.
+
+## 14:24 · coach restarted in Pablo's session (self-paced /loop /coach), new 3-stage loop
+state:    HappyRobot development head 01a2223d-a48a = live deployment, 0 uncommitted: champion d1-on-offer confirmed. Juan's sessions measure the champion (passes 2-3 on development-branch) and build PLAN step 3 / candidate B on `juan-d4-reassure`: the coach does not duplicate either.
+gate:     champion (2 batches, 1 run per buyer each) vs hotfix-10pct pass: +1,059, P(gain) 0.81, close rate 50% -> 56%: continue, not proven and not worse, so no rollback.
+started:  stage 1 labels of the 20 lost champion runs (conversation-analyst x2); first own test buyers G-001 (unverifiable detail, honest answer sells), G-002 (decided and hurried, punishes over-discovery), G-003 (no need, must not be sold) on new branch `coach-5-gsuite` (01a22251-4f24, identical to dev), validated with 1 run each.
+next:     loss map from labels; G runs as the champion's G benchmark; copy the G suite to `juan-d4-reassure` (ask Juan) so candidate B gets the G layer.

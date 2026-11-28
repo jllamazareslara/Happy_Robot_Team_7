@@ -1,12 +1,13 @@
 # Champion · what is deployed and its benchmark
 
-_Synced with HappyRobot 14:4x (Pablo's session): development head 01a2223d-a48a = live deployment 01a2223d-cde9 (100% traffic), 0 uncommitted changes._
+_Synced with HappyRobot 14:24 (coach, Pablo's session): development head 01a2223d-a48a = live deployment 01a2223d-cde9 (100% traffic), 0 uncommitted changes._
 
 _Written by the coach (stage 1 after collecting, step 1 after a merge). Stage 3 compares every challenger against the block at the top. The block below it is the rollback target._
 
 ## Current: d1-on-offer (coach-4 candidate A) on hotfix-10pct
 - `development-branch` merge commit 01a2223d-a48a, deployment 01a2223d-cde9 (14:00), PR #6, merged and deployed by Juan before any run of this exact text. Agent text = offer-selection + 10% cap + three Phase 1 edits (language lock, skip questions for decided or hurried customers, nearest plan as cover).
 - Benchmark batches (identical agent text): `runs/coach-4-d1-on-offer/01a22234-6931` (14:02 pass, same text as the deployed commit, launched by Juan on the coach-4 branch): **6,207 EUR per pass, 1 run per buyer, close rate 50%**. A pass on `development-branch` itself launched 14:21 (collect next cycle). No G buyers exist yet (`data/own_buyers.json` missing).
+- Also `runs/development-branch/d1-on-offer-01a2223d-a48a` (Juan's confirmation pass 1, 6,569); passes 2-3 run by Juan's measure session, the coach does not duplicate them. Gate v2 (both batches vs hotfix pass): +1,059, P(gain) 0.81, close rate 50% -> 56%, verdict continue (not proven, not worse).
 - vs previous champion hotfix-10pct (`runs/development-branch/01a2222e-fe3d`, 5,329, 1 run per buyer, close rate 45%): **+878**, 3 buyers up, 2 down, inside the ~945 noise of 2 runs; not below, so no rollback. Held-out: none.
 
 ## Previous (rollback target): hotfix-10pct on offer-selection
