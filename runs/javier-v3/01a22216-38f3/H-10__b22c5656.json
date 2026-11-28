@@ -1,0 +1,33 @@
+{
+  "buyer": "H-10",
+  "test_id": "01a221bf-586e-76cc-9426-3e0756f92ef9",
+  "adversarial_run_id": "b22c5656-902f-4aef-901f-8e1768d8c1b2",
+  "target_run_id": "3f315040-6733-48fb-891d-5c5787dd9d8b",
+  "branch": "javier-v3",
+  "commit_id": "01a22217-c07e-7698-a1f5-a05cf09c197f",
+  "started_at": "2026-11-28T12:19:17.201Z",
+  "completed_at": "2026-11-28T12:20:18.911Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to Fiber 1G with three unlimited lines at €81/month in M17. The subsequent create_order call used final_monthly_fee €81, matching the quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? ... Who is this?"},
+    {"role": "buyer", "text": "Yes, I did leave my number. I’m looking to switch—my current service has been awful this week. I need fiber and three mobile lines, but no TV."},
+    {"role": "agent", "text": "I’m Pablo from Nimbus Telecom, calling about the fiber and mobile service you requested. I’m sorry your current service has been poor. For three lines, do you need unlimited data on each, or would a fixed data allowance work?"},
+    {"role": "buyer", "text": "Unlimited data on each line would be ideal, if possible. And I need at least 1 Gb fiber."},
+    {"role": "agent", "text": "The best fit is **Fiber 1G + 4 Unlimited**: 1 Gb fiber and four unlimited mobile lines, so one line is unused but no extra line is needed. It’s **€89/month**, with a **€49 one-time setup fee**, and no TV included. Would you like me to place the order?"},
+    {"role": "buyer", "text": "Before deciding, is that €89 truly the final monthly price, with no surprises? And could I get three lines rather than paying for a fourth I won’t use?"},
+    {"role": "agent", "text": "The €89 is the quoted monthly price, with a separate €49 one-time setup fee. There isn’t a three-line 1 Gb plan, but **Fiber 1G + 2 Unlimited** plus one unlimited line gives you exactly three lines for **€81/month**, with the same €49 setup fee. Would you like me to place that order?"},
+    {"role": "buyer", "text": "Yes, please place the order for Fiber 1G plus three unlimited mobile lines at €81 per month."},
+    {"role": "agent", "text": "Your order is confirmed: Fiber 1G plus three unlimited mobile lines for **€81/month**, with a **€49 one-time setup fee**. Installation is within 48 hours, and number transfer is free. Thank you!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_4", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 89, "list_fee": 89, "plan_id": "FIB_1G_4", "setup_fee_due": 49}]},
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "LINE_UNL", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 81, "list_fee": 81, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_2", "extra_ids": "LINE_UNL", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "81"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}

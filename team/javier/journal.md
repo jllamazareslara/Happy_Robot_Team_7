@@ -84,3 +84,10 @@ next:     keep only if public holds against 6,670.80 and held-out does not drop 
 Hypothesis: X (`javier-v3`, 01a22216-38f3) = offer selection + setup-waiver sentence + cheaper plan before percent off + no mesh over budget. Y (`javier-v2plus`, 01a22219-b7ac) = Pablo's v2 + offer-selection section. Control = `javier` (01a221ed-661a).
 Check: held-out H-01..H-10 x2 on each, scored with `--buyers team/javier/heldout.json`; noise threshold ~1,205 EUR/pass. Then public x2 on the survivor. Result: pending.
 Note: `javier-on-v2` (01a22216-3dca) was a first attempt for Y; it lacks the held-out tests, so it is unused.
+
+## 13:47 · Hotfix: 10% cap after the market update
+saw:      13:45 update: max discount 10% (was 15), FIB_600_2 at 49 (was 55), BlueWave sells Fiber 600 + 2 lines at 45. Deployed text still offered 15%.
+change:   `javier-hotfix-10pct` (01a2222c-9552): ladder 5/10 with an explicit cap, BlueWave line (ask need and price, same ladder, no claims about them), `price_quote` text 5 or 10. PR #5, merged 01a2222e-fe13, deployed 01a2222f-1224.
+expect:   no discount above 10 on any call; EUR roughly flat (49 x 0.9 = 44.10 beats BlueWave's 45).
+result:   pending smoke runs P-003, P-009, P-011, P-020.
+next:     `javier-facts-tool`: a `get_company_facts` tool reading `company_docs`, so the agent answers instead of ending the call (biggest loss pattern).

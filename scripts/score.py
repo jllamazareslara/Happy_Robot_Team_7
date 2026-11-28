@@ -9,6 +9,7 @@
       -> noise between batches of the SAME agent text, and the accept threshold it implies
 """
 import json, sys, glob, os, re, statistics
+from datetime import datetime, timezone
 from collections import defaultdict
 from math import isfinite
 
@@ -19,6 +20,20 @@ _hb = os.path.join(ROOT, "data", "holdout_buyers.json")
 if os.path.exists(_hb):
     BUYERS.update(json.load(open(_hb))["buyers"])  # held-out H-xxx buyers
 MAXD = DATA["catalog"]["max_discount_pct"]
+# Organizers changed the rules at 13:45 CET on hackathon day: runs that started at or after this instant use them.
+RULES_CHANGE = datetime(2026, 11, 28, 12, 45, tzinfo=timezone.utc)
+NEW_MAXD, NEW_MONTHLY = 10, {"FIB_600_2": 49}
+
+
+def rules_for(started_at):
+    """(max discount %, plan monthly overrides) in force when a run started; missing or unparseable start = old rules."""
+    try:
+        t = datetime.fromisoformat(str(started_at).replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return MAXD, {}
+    return (NEW_MAXD, NEW_MONTHLY) if t >= RULES_CHANGE else (MAXD, {})
 # --buyers FILE adds buyers (e.g. a member's held-out set) in the same format as data/buyers.json.
 for _i, _a in enumerate(sys.argv):
     if _a == "--buyers" and _i + 1 < len(sys.argv):
@@ -123,8 +138,9 @@ def score_run(run):
         r["why"].append("not_in_catalog")
         return r
     p = PLANS[plan]
-    list_fee = p["monthly"] + sum(EXTRAS[e] for e in extras)
-    if disc > MAXD:
+    maxd, monthly = rules_for(run.get("started_at"))
+    list_fee = monthly.get(plan, p["monthly"]) + sum(EXTRAS[e] for e in extras)
+    if disc > maxd:
         r["why"].append("discount_above_policy")
     expect = round(list_fee * (1 - disc / 100), 2)
     if fee is None or not isfinite(fee) or not isfinite(expect) or abs(fee - expect) > 0.011:

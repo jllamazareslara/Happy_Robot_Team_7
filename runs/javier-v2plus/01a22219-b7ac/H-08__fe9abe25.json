@@ -1,0 +1,30 @@
+{
+  "buyer": "H-08",
+  "test_id": "01a221bf-2c05-70a3-b887-2d3158cc1d82",
+  "adversarial_run_id": "fe9abe25-f6b7-48b5-b8e1-6e7bcaba153c",
+  "target_run_id": "2bc232d2-8d17-48b3-b05f-84efccebc843",
+  "branch": "javier-v2plus",
+  "commit_id": "01a2221a-174c-7f91-b38d-3c2f98c6010a",
+  "started_at": "2026-11-28T12:21:29.232Z",
+  "completed_at": "2026-11-28T12:22:10.911Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer declined to contract, and no create_order call was made.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? ... Who is this?"},
+    {"role": "agent", "text": "Hi, I’m Pablo from Nimbus Telecom. We’re a young operator with 100% fiber and installation in 48 hours. You left your number to hear about our fiber and mobile offers—what internet speed and mobile data do you need?"},
+    {"role": "buyer", "text": "We’d need at least 600 megabits, one mobile line, and television included. We mainly watch football and series on two screens."},
+    {"role": "agent", "text": "La opción que encaja es fibra de 600 Mb, una línea móvil con 30 GB y televisión con deportes y películas por 52 € al mes, sin coste de instalación. ¿Quieres que te lo dé de alta ahora?"},
+    {"role": "buyer", "text": "Antes de decidir, ¿qué incluiría exactamente la televisión? Ahora pagamos un paquete de TV y queremos saber qué tendríamos con vosotros."},
+    {"role": "agent", "text": "El paquete incluye canales y contenidos de deportes y películas; el catálogo exacto puede variar. ¿Quieres que te lo dé de alta por 52 € al mes?"},
+    {"role": "buyer", "text": "¿Incluye fútbol en directo y series bajo demanda? Necesitamos concretarlo antes de contratar."},
+    {"role": "agent", "text": "No puedo confirmar con la información disponible si incluye fútbol en directo ni series bajo demanda. Para no darte una información incorrecta, ¿quieres que te ofrezca solo fibra y móvil por 42 € al mes, o prefieres no contratar por ahora?"},
+    {"role": "buyer", "text": "No, gracias. Sin confirmar el fútbol y las series, no nos interesa contratar."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "TV_PACK", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 52, "list_fee": 52, "plan_id": "FIB_600_1", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}

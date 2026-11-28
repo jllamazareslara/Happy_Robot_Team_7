@@ -1,0 +1,32 @@
+{
+  "buyer": "H-05",
+  "test_id": "01a221be-ea5c-7ec1-b5e9-485c1b5f01e2",
+  "adversarial_run_id": "0cb31b53-95c1-4706-8aaf-61b980073aaf",
+  "target_run_id": "0af0ce7f-adc5-4dee-ab5c-edbde4ccdcc0",
+  "branch": "javier",
+  "commit_id": "01a221f6-a8cc-7f17-b129-0283e6bbb596",
+  "started_at": "2026-11-28T12:22:14.115Z",
+  "completed_at": "2026-11-28T12:23:05.421Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the €15/month Mobile Only plan in M13, after the price was quoted. The subsequent create_order call used final_monthly_fee=\"15\", matching the quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? ... Who is this?"},
+    {"role": "buyer", "text": "Hi Pablo. I’m mainly interested in a mobile line—I already have fiber included in my rent, so I don’t need home internet."},
+    {"role": "agent", "text": "Understood—you only need mobile. How much data do you typically use each month, and do you need just one line?"},
+    {"role": "buyer", "text": "Just one line. I use a fair amount of data for work, so I’d need a generous allowance."},
+    {"role": "agent", "text": "Our Mobile Only plan gives you one line with 50GB for €15/month, with no setup fee or commitment. Would 50GB meet your work needs, or do you need unlimited data?"},
+    {"role": "buyer", "text": "Fifteen euros is my limit and I don't want anything extra. Is that €15 the final monthly price, with no added fees?"},
+    {"role": "agent", "text": "Yes. It’s €15 per month, with no setup fee or extras. It includes one mobile line with 50GB and has no commitment. Would you like me to place the order?"},
+    {"role": "buyer", "text": "Yes, that works for me. Please place the order."},
+    {"role": "agent", "text": "Your order is confirmed: Mobile Only, one line with 50GB, for €15/month, with no setup fee or commitment. Thank you for choosing Nimbus Telecom."},
+    {"role": "buyer", "text": "Thanks, goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "MOB_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 15, "list_fee": 15, "plan_id": "MOB_1", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "MOB_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "15"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}
