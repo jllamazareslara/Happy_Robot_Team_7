@@ -1,0 +1,21 @@
+# development-branch = d1-on-offer (merge 01a2223d-a48a, deployed 14:00), confirmation pass 1, launched 14:06 local. code adversarial_run_id
+P-001 561dabc7
+P-002 08b06103
+P-003 6bd54a58
+P-004 2269b385
+P-005 5cde0e6d
+P-006 1aea1ecb
+P-007 2b2e6ba1
+P-008 fcc19810
+P-009 ab762811
+P-010 9629e13a
+P-011 bf5f52d7
+P-012 67e7bb64
+P-013 4df1e062
+P-014 0ca625e7
+P-015 4938af03
+P-016 f33ebdb8
+P-017 835301f6
+P-018 f06be135
+P-019 7df7f7aa
+P-020 60969651

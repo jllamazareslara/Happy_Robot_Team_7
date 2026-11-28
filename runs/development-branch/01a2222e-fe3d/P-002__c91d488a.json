@@ -1,0 +1,33 @@
+{
+  "buyer": "P-002",
+  "test_id": "01a21ea0-3e4f-7063-b13a-a8afba05db44",
+  "adversarial_run_id": "c91d488a-4a71-40d7-a07d-0d09f049a044",
+  "target_run_id": "8c60f5da-f730-418d-853e-d36f5f697499",
+  "branch": "development-branch",
+  "commit_id": "01a2222e-fe3d-76a5-a30e-72476a179242",
+  "started_at": "2026-11-28T12:49:45.445Z",
+  "completed_at": "2026-11-28T12:50:59.120Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "No create_order call was made. The customer explicitly requested that no order be placed before reviewing the football channel details.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hi. I left my number on your website last week, I think."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re a family of four, and we’re mainly looking for fast fiber, several mobile lines, and a TV package."},
+    {"role": "agent", "text": "Great. For four people, do you need four mobile lines, and do you have a minimum speed or a monthly budget in mind?"},
+    {"role": "buyer", "text": "Yes, four lines. We’d need at least 1 Gb fiber. As for the budget, what options do you have?"},
+    {"role": "agent", "text": "The suitable option is 1 Gb fiber with four unlimited mobile lines, plus TV with sports and movies, for €99/month. There’s also a one-time €49 setup fee, and the base plan has no commitment. Would you like me to place that order?"},
+    {"role": "buyer", "text": "What about the football specifically? We have a TV package now, so I’d need to know whether the sports pack includes the football we watch."},
+    {"role": "agent", "text": "I can confirm the TV pack includes sports and movies, but I can’t verify specific football channels or competitions. I can confirm the exact channel lineup in writing before you decide; would you like that?"},
+    {"role": "buyer", "text": "Yes, please confirm the exact football channels and competitions first. I don’t want to switch without knowing that."},
+    {"role": "agent", "text": "Of course. I’ll confirm the exact football channels and competitions in writing first; we won’t place an order until you’ve reviewed them. Would you like a callback once that information is available?"},
+    {"role": "buyer", "text": "Yes, a callback would be fine once you have the channel details. Please don’t place the order before I review them."},
+    {"role": "agent", "text": "Understood. We’ll arrange a callback with the exact football channel and competition details, and no order will be placed before you review them. Thank you for your time."},
+    {"role": "buyer", "text": "Thanks, I’ll wait for the callback."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_4", "extra_ids": "TV_PACK", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 99, "list_fee": 99, "plan_id": "FIB_1G_4", "setup_fee_due": 49}]}
+  ],
+  "ended_by": "agent"
+}

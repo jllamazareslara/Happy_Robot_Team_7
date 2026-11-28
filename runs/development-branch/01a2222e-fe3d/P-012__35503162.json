@@ -1,0 +1,34 @@
+{
+  "buyer": "P-012",
+  "test_id": "01a21ea0-4b56-75ee-81d6-f266858a01de",
+  "adversarial_run_id": "35503162-9fbe-4b84-8d2b-082150d7131c",
+  "target_run_id": "04195343-f298-4066-99ff-1e6db0480269",
+  "branch": "development-branch",
+  "commit_id": "01a2222e-fe3d-76a5-a30e-72476a179242",
+  "started_at": "2026-11-28T12:49:45.434Z",
+  "completed_at": "2026-11-28T12:51:53.093Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to place the order after receiving the €69/month quote, and create_order used final_monthly_fee €69.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hey, yeah, we asked about the 1 gig plan."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re two flatmates and we stream on Twitch, so we need at least 1 Gb fiber and two mobile lines with unlimited data. No TV."},
+    {"role": "agent", "text": "Great—our **Fiber 1G + 2 Unlimited** plan fits exactly: 1 Gb fiber and two unlimited mobile lines, with no TV. It’s **€69/month**, plus a **€49 one-time setup fee**; installation is within 48 hours and number transfer is free. Would you like me to place the order?"},
+    {"role": "buyer", "text": "The monthly price works, but the €49 installation is a lot for us as students. Is there any way to reduce or waive it?"},
+    {"role": "agent", "text": "I can waive the setup fee. The terms would be **€69/month**, with **€0 setup**, a **12-month commitment**, and the list price of **€69/month from month 13**. Would you like me to place that order?"},
+    {"role": "buyer", "text": "That sounds good, but before ordering: is the €69 definitely the final monthly price, with no extra charges for the two unlimited lines?"},
+    {"role": "agent", "text": "Yes. The quoted final monthly price is **€69**, including both unlimited mobile lines—no extra line charges. Setup is **€0**, with a **12-month commitment**; from month 13, the list price remains **€69/month**. Would you like me to place the order?"},
+    {"role": "buyer", "text": "Yes, please place the order."},
+    {"role": "agent", "text": "Your order is confirmed: Fiber 1G with two unlimited mobile lines, €69/month, and no setup fee. Installation is within 48 hours. Thank you!"},
+    {"role": "buyer", "text": "Thanks, goodbye!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true", "final_monthly_fee": "69"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

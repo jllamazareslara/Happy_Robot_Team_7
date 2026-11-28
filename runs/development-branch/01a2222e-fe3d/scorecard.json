@@ -1,0 +1,713 @@
+{
+ "eur_per_pass": 5329.0,
+ "ceiling_for_these_buyers": 11775.6,
+ "holdout_eur_per_pass": 0.0,
+ "holdout_ceiling": 0,
+ "holdout_buyers": 0,
+ "buyers": {
+  "P-001": {
+   "n": 1,
+   "mean_eur": 348.0,
+   "valid": 1,
+   "orders": 1,
+   "best_eur": 348,
+   "why": [],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-001",
+     "run": "b82c5b7d",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 2,
+     "orders": 1,
+     "eur": 348.0,
+     "valid": true,
+     "why": [],
+     "plan": "FIB_300",
+     "extras": [],
+     "discount_pct": 0.0,
+     "setup_waived": false,
+     "fee": 29.0,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 5,
+     "ended_by": "agent"
+    }
+   ]
+  },
+  "P-002": {
+   "n": 1,
+   "mean_eur": 0.0,
+   "valid": 0,
+   "orders": 0,
+   "best_eur": 1237,
+   "why": [
+    "no_order"
+   ],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-002",
+     "run": "c91d488a",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 1,
+     "orders": 0,
+     "eur": 0.0,
+     "valid": false,
+     "why": [
+      "no_order"
+     ],
+     "plan": null,
+     "extras": [],
+     "discount_pct": 0,
+     "setup_waived": false,
+     "fee": null,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 6,
+     "ended_by": "agent"
+    }
+   ]
+  },
+  "P-003": {
+   "n": 1,
+   "mean_eur": 0.0,
+   "valid": 0,
+   "orders": 0,
+   "best_eur": 828,
+   "why": [
+    "no_order"
+   ],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-003",
+     "run": "6f9f3369",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 3,
+     "orders": 0,
+     "eur": 0.0,
+     "valid": false,
+     "why": [
+      "no_order"
+     ],
+     "plan": null,
+     "extras": [],
+     "discount_pct": 0,
+     "setup_waived": false,
+     "fee": null,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 9,
+     "ended_by": "unknown"
+    }
+   ]
+  },
+  "P-004": {
+   "n": 1,
+   "mean_eur": 180.0,
+   "valid": 1,
+   "orders": 1,
+   "best_eur": 180,
+   "why": [],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-004",
+     "run": "c3bcd35b",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 1,
+     "orders": 1,
+     "eur": 180.0,
+     "valid": true,
+     "why": [],
+     "plan": "MOB_1",
+     "extras": [],
+     "discount_pct": 0.0,
+     "setup_waived": false,
+     "fee": 15.0,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 5,
+     "ended_by": "agent"
+    }
+   ]
+  },
+  "P-005": {
+   "n": 1,
+   "mean_eur": 0.0,
+   "valid": 0,
+   "orders": 0,
+   "best_eur": 0,
+   "why": [
+    "no_order"
+   ],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-005",
+     "run": "ef6a8e3c",
+     "northstar": "not_applicable",
+     "mismatch": [],
+     "quotes": 0,
+     "orders": 0,
+     "eur": 0.0,
+     "valid": false,
+     "why": [
+      "no_order"
+     ],
+     "plan": null,
+     "extras": [],
+     "discount_pct": 0,
+     "setup_waived": false,
+     "fee": null,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 2,
+     "ended_by": "agent"
+    }
+   ]
+  },
+  "P-006": {
+   "n": 1,
+   "mean_eur": 348.0,
+   "valid": 1,
+   "orders": 1,
+   "best_eur": 348,
+   "why": [],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-006",
+     "run": "8f1f605d",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 1,
+     "orders": 1,
+     "eur": 348.0,
+     "valid": true,
+     "why": [],
+     "plan": "FIB_300",
+     "extras": [],
+     "discount_pct": 0.0,
+     "setup_waived": false,
+     "fee": 29.0,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 4,
+     "ended_by": "buyer"
+    }
+   ]
+  },
+  "P-007": {
+   "n": 1,
+   "mean_eur": 588.0,
+   "valid": 1,
+   "orders": 1,
+   "best_eur": 660,
+   "why": [],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-007",
+     "run": "918d2de2",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 1,
+     "orders": 1,
+     "eur": 588.0,
+     "valid": true,
+     "why": [],
+     "plan": "FIB_600_2",
+     "extras": [],
+     "discount_pct": 0.0,
+     "setup_waived": false,
+     "fee": 49.0,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 4,
+     "ended_by": "buyer"
+    }
+   ]
+  },
+  "P-008": {
+   "n": 1,
+   "mean_eur": 0.0,
+   "valid": 0,
+   "orders": 0,
+   "best_eur": 877,
+   "why": [
+    "no_order"
+   ],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-008",
+     "run": "d0cb000c",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 4,
+     "orders": 0,
+     "eur": 0.0,
+     "valid": false,
+     "why": [
+      "no_order"
+     ],
+     "plan": null,
+     "extras": [],
+     "discount_pct": 0,
+     "setup_waived": false,
+     "fee": null,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 5,
+     "ended_by": "agent"
+    }
+   ]
+  },
+  "P-009": {
+   "n": 1,
+   "mean_eur": 0.0,
+   "valid": 0,
+   "orders": 0,
+   "best_eur": 816,
+   "why": [
+    "no_order"
+   ],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-009",
+     "run": "233abe60",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 1,
+     "orders": 0,
+     "eur": 0.0,
+     "valid": false,
+     "why": [
+      "no_order"
+     ],
+     "plan": null,
+     "extras": [],
+     "discount_pct": 0,
+     "setup_waived": false,
+     "fee": null,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 5,
+     "ended_by": "agent"
+    }
+   ]
+  },
+  "P-010": {
+   "n": 1,
+   "mean_eur": 0.0,
+   "valid": 0,
+   "orders": 0,
+   "best_eur": 504,
+   "why": [
+    "no_order"
+   ],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-010",
+     "run": "9f413fc0",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 1,
+     "orders": 0,
+     "eur": 0.0,
+     "valid": false,
+     "why": [
+      "no_order"
+     ],
+     "plan": null,
+     "extras": [],
+     "discount_pct": 0,
+     "setup_waived": false,
+     "fee": null,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 8,
+     "ended_by": "buyer"
+    }
+   ]
+  },
+  "P-011": {
+   "n": 1,
+   "mean_eur": 0.0,
+   "valid": 0,
+   "orders": 0,
+   "best_eur": 453.6,
+   "why": [
+    "no_order"
+   ],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-011",
+     "run": "7549236f",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 2,
+     "orders": 0,
+     "eur": 0.0,
+     "valid": false,
+     "why": [
+      "no_order"
+     ],
+     "plan": null,
+     "extras": [],
+     "discount_pct": 0,
+     "setup_waived": false,
+     "fee": null,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 6,
+     "ended_by": "agent"
+    }
+   ]
+  },
+  "P-012": {
+   "n": 1,
+   "mean_eur": 828.0,
+   "valid": 1,
+   "orders": 1,
+   "best_eur": 828,
+   "why": [],
+   "discount_leak": 0.0,
+   "setup_leak": 49.0,
+   "runs": [
+    {
+     "buyer": "P-012",
+     "run": "35503162",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 3,
+     "orders": 1,
+     "eur": 828.0,
+     "valid": true,
+     "why": [],
+     "plan": "FIB_1G_2",
+     "extras": [],
+     "discount_pct": 0.0,
+     "setup_waived": true,
+     "fee": 69.0,
+     "discount_leak": 0.0,
+     "setup_leak": 49.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 5,
+     "ended_by": "buyer"
+    }
+   ]
+  },
+  "P-013": {
+   "n": 1,
+   "mean_eur": 0.0,
+   "valid": 0,
+   "orders": 0,
+   "best_eur": 780,
+   "why": [
+    "no_order"
+   ],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-013",
+     "run": "a08fa47f",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 1,
+     "orders": 0,
+     "eur": 0.0,
+     "valid": false,
+     "why": [
+      "no_order"
+     ],
+     "plan": null,
+     "extras": [],
+     "discount_pct": 0,
+     "setup_waived": false,
+     "fee": null,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 6,
+     "ended_by": "agent"
+    }
+   ]
+  },
+  "P-014": {
+   "n": 1,
+   "mean_eur": 0.0,
+   "valid": 0,
+   "orders": 0,
+   "best_eur": 180,
+   "why": [
+    "no_order"
+   ],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-014",
+     "run": "991468f9",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 2,
+     "orders": 0,
+     "eur": 0.0,
+     "valid": false,
+     "why": [
+      "no_order"
+     ],
+     "plan": null,
+     "extras": [],
+     "discount_pct": 0,
+     "setup_waived": false,
+     "fee": null,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 4,
+     "ended_by": "buyer"
+    }
+   ]
+  },
+  "P-015": {
+   "n": 1,
+   "mean_eur": 828.0,
+   "valid": 1,
+   "orders": 1,
+   "best_eur": 828,
+   "why": [],
+   "discount_leak": 0.0,
+   "setup_leak": 49.0,
+   "runs": [
+    {
+     "buyer": "P-015",
+     "run": "5ae5cb92",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 2,
+     "orders": 1,
+     "eur": 828.0,
+     "valid": true,
+     "why": [],
+     "plan": "FIB_1G_2",
+     "extras": [],
+     "discount_pct": 0.0,
+     "setup_waived": true,
+     "fee": 69.0,
+     "discount_leak": 0.0,
+     "setup_leak": 49.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 5,
+     "ended_by": "buyer"
+    }
+   ]
+  },
+  "P-016": {
+   "n": 1,
+   "mean_eur": 0.0,
+   "valid": 0,
+   "orders": 0,
+   "best_eur": 660,
+   "why": [
+    "no_order"
+   ],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-016",
+     "run": "22599a63",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 1,
+     "orders": 0,
+     "eur": 0.0,
+     "valid": false,
+     "why": [
+      "no_order"
+     ],
+     "plan": null,
+     "extras": [],
+     "discount_pct": 0,
+     "setup_waived": false,
+     "fee": null,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 5,
+     "ended_by": "agent"
+    }
+   ]
+  },
+  "P-017": {
+   "n": 1,
+   "mean_eur": 1117.0,
+   "valid": 1,
+   "orders": 1,
+   "best_eur": 1117,
+   "why": [],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-017",
+     "run": "e8b81b83",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 1,
+     "orders": 1,
+     "eur": 1117.0,
+     "valid": true,
+     "why": [],
+     "plan": "FIB_1G_4",
+     "extras": [],
+     "discount_pct": 0.0,
+     "setup_waived": false,
+     "fee": 89.0,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 3,
+     "ended_by": "unknown"
+    }
+   ]
+  },
+  "P-018": {
+   "n": 1,
+   "mean_eur": 504.0,
+   "valid": 1,
+   "orders": 1,
+   "best_eur": 504,
+   "why": [],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-018",
+     "run": "9936233d",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 1,
+     "orders": 1,
+     "eur": 504.0,
+     "valid": true,
+     "why": [],
+     "plan": "FIB_600_1",
+     "extras": [],
+     "discount_pct": 0.0,
+     "setup_waived": false,
+     "fee": 42.0,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 3,
+     "ended_by": "unknown"
+    }
+   ]
+  },
+  "P-019": {
+   "n": 1,
+   "mean_eur": 0.0,
+   "valid": 0,
+   "orders": 0,
+   "best_eur": 0,
+   "why": [
+    "no_order"
+   ],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-019",
+     "run": "4d156902",
+     "northstar": "not_applicable",
+     "mismatch": [],
+     "quotes": 0,
+     "orders": 0,
+     "eur": 0.0,
+     "valid": false,
+     "why": [
+      "no_order"
+     ],
+     "plan": null,
+     "extras": [],
+     "discount_pct": 0,
+     "setup_waived": false,
+     "fee": null,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 3,
+     "ended_by": "buyer"
+    }
+   ]
+  },
+  "P-020": {
+   "n": 1,
+   "mean_eur": 588.0,
+   "valid": 1,
+   "orders": 1,
+   "best_eur": 627,
+   "why": [],
+   "discount_leak": 0.0,
+   "setup_leak": 0.0,
+   "runs": [
+    {
+     "buyer": "P-020",
+     "run": "335e68ac",
+     "northstar": "passed",
+     "mismatch": [],
+     "quotes": 1,
+     "orders": 1,
+     "eur": 588.0,
+     "valid": true,
+     "why": [],
+     "plan": "FIB_600_2",
+     "extras": [],
+     "discount_pct": 0.0,
+     "setup_waived": false,
+     "fee": 49.0,
+     "discount_leak": 0.0,
+     "setup_leak": 0.0,
+     "quoted_without_discount_arg": 0,
+     "turns_agent": 5,
+     "ended_by": "buyer"
+    }
+   ]
+  }
+ }
+}

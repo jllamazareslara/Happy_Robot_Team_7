@@ -1,0 +1,57 @@
+{
+ "batch": "runs/development-branch/01a2222e-fe3d",
+ "public_eur_per_pass": 5329.0,
+ "public_buyers": 20,
+ "min_runs_per_buyer": 1,
+ "own_eur_per_pass": 0,
+ "own_buyers": 0,
+ "held_out_eur_per_pass": null,
+ "behaviour": {
+  "close_rate": 0.45,
+  "avg_max_discount": 0.25,
+  "questions_first3": 1.7,
+  "words_per_turn": 33.33,
+  "agent_turns": 4.9,
+  "agent_ended_call": 0.45,
+  "double_orders": 0,
+  "needs_asked_before_offer": null,
+  "clear_yes_on_orders": null,
+  "labelled_runs": 0
+ },
+ "own_behaviour": null,
+ "loss_map": {
+  "sold": {
+   "runs": 9,
+   "eur_per_pass": 0.0,
+   "buyers": [
+    "P-001",
+    "P-004",
+    "P-006",
+    "P-007",
+    "P-012",
+    "P-015",
+    "P-017",
+    "P-018",
+    "P-020"
+   ]
+  },
+  "ended_too_early": {
+   "runs": 11,
+   "eur_per_pass": 6335.6,
+   "buyers": [
+    "P-002",
+    "P-003",
+    "P-005",
+    "P-008",
+    "P-009",
+    "P-010",
+    "P-011",
+    "P-013",
+    "P-014",
+    "P-016",
+    "P-019"
+   ]
+  }
+ },
+ "own_loss_map": null
+}
