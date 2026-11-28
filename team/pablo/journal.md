@@ -66,3 +66,18 @@ next:     (a) clear the uncommitted model change and rerun v1 3× per buyer on t
 why:      the human couldn't find the discard control for the stray model change in the UI, so I forked `pablo-pricing-v1` (id `01a221d4-99d3-746c-bc40-19276a9c1bf6`) from my commit `01a221bf-de54`. A fork leaves uncommitted changes behind: 0 uncommitted on the new branch, model back to gpt-5.6-luna. `pablo-pricing` keeps the stray gpt-6-luna edit and is no longer used.
 runs:     pass 1 of 3 launched 12:11 (20 runs). Passes 2 and 3 go one at a time after it finishes, because the 7 `audit_failed` runs all came while 40 runs were in flight at once.
 watch:    `/loop 5m /watch pablo pablo-pricing-v1` (the old loop on `pablo-pricing` is stopped).
+
+## 12:16 · v2 hypothesis on `pablo-close` (id `01a221d6-2ad0-7212-913f-5e8dd18f2617`, forked from v1 commit `01a221bf-de54`)
+saw:      `diagnostics/pablo-pricing/01a221c1-5ec0.md`:
+          - after "I can't confirm X" the agent closes with "would you like to proceed, or would you prefer not to continue?" and the buyer takes the exit (6 runs, ~2,683 EUR/pass: P-002, P-010, P-012, P-013);
+          - "Proceed without the mesh... please confirm the total is 69" was treated as a yes, so the order fired before a real yes (P-003, Northstar failed);
+          - discounts given when the list price already fit the stated budget (P-011 15% on 37 vs 38, P-008 10% on 69 vs 75);
+          - an extra added that the plan already includes (LINE_UNL on a plan with unlimited lines, P-008, 81 instead of 69).
+change:   one closing family, prompt Phase 2 only (sections "When price is the objection", "Other hesitation", "Placing the order"):
+          (1) ladder step 0: if the quoted price is already within the amount they gave you, no discount; restate the value and ask for the decision;
+          (2) extras: never add an extra the plan already includes (lines, data, speed); check get_catalog first;
+          (3) unknowns: say once that you can't confirm it, restate what IS confirmed about the offer, ask directly whether to set it up; never phrase the close as an exit ("or would you prefer not to");
+          (4) a request to confirm a detail is a question, not a yes: answer, then ask "shall I set it up?" and wait for the yes.
+expect:   P-003 Northstar-safe; P-008 and P-011 keep list price (+~890/pass if they still buy); some of the 6 "unknown" losses become sales. The v1 mechanics hold. Behavioural, no buyer-specific text.
+risk:     (3) could read as pushy for buyers who said a clear no; the existing "clear no ends it" rule stays.
+commit:   v2 = `01a221d6-2ad9-7bd0-b591-a277472c97f3` on `pablo-close`. Only the Prompt's Phase 2 changed (new sections "Choosing what to quote", "When you can't confirm something"; ladder step 2 "already fits"; stricter yes in "Placing the order"). Tool descriptions as in v1. Runs start after v1's clean pass 1 finishes, one pass at a time.
