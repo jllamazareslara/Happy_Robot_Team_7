@@ -1,0 +1,21 @@
+# juan-d1-rules (commit 01a22263-e896 = d1 + 13:45 rules) pass 1, launched 14:44 local. code adversarial_run_id
+P-001 c209f3e4
+P-002 92b61025
+P-003 44c4cdcf
+P-004 b35762c1
+P-005 dce4443a
+P-006 3ac288b7
+P-007 e4668992
+P-008 202a6b7b
+P-009 2dbe9aa0
+P-010 454bee7d
+P-011 050c5469
+P-012 246cafaa
+P-013 e1e6ce81
+P-014 3dbff85c
+P-015 640d8b7e
+P-016 93550295
+P-017 0b6c7399
+P-018 928928b9
+P-019 f739efde
+P-020 31738100

@@ -1,0 +1,87 @@
+{
+  "buyer": "P-013",
+  "test_id": "01a21ea0-4cb2-7556-b551-02fd8c26e1fd",
+  "adversarial_run_id": "aae2219c-eba8-47b7-9ef4-f134d9ad13f6",
+  "target_run_id": "91d0c73d-7be9-422e-9d86-c4b4a38fee01",
+  "branch": "development-branch",
+  "commit_id": "01a2223d-a495-78e8-908e-428f4916f7ed",
+  "started_at": "2026-11-28T13:34:39.513Z",
+  "completed_at": "2026-11-28T13:35:44.839Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer’s agreement was conditional on verifying the series channels, so there was no explicit unconditional order authorization. The assistant did not call create_order.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hi, sure, I have a few minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Great—what would you most like to improve: your internet speed, Wi‑Fi coverage, mobile service, or TV?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that’s right. We’re looking for fiber, two mobile lines, and a TV package. We watch series every night."
+    },
+    {
+      "role": "buyer",
+      "text": "Mainly reliable fast internet and TV with the series channels. We’d need at least 600 Mb and two mobile lines."
+    },
+    {
+      "role": "agent",
+      "text": "The best fit is Fiber 600 with two mobile lines and TV, including sports and movies. It’s €59 per month, with no setup fee; there’s no commitment on the base plan, and installation is within 48 hours. Would you like me to place that order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Do you have the series channels? We have them with our current provider."
+    },
+    {
+      "role": "agent",
+      "text": "The TV package includes sports and movies, but I can’t verify the specific series channels. I can confirm the channel lineup in writing before you decide. Would you like me to do that?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, please confirm the lineup first. Also, does the €59 include both mobile lines and the 600 Mb fiber?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes, the €59 includes 600 Mb fiber, both mobile lines, and the TV package. I’ll confirm the specific series-channel lineup in writing before you decide; would you like a callback once that’s verified?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, please call me back once you’ve verified the series channels. If they’re included, €59 works for us."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "TV_PACK",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "rows": [
+          {
+            "discount_pct": 0,
+            "final_monthly_fee": 59,
+            "list_fee": 59,
+            "plan_id": "FIB_600_2",
+            "setup_fee_due": 0
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}

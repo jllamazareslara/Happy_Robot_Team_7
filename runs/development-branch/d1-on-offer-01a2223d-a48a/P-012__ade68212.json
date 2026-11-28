@@ -1,0 +1,112 @@
+{
+  "buyer": "P-012",
+  "test_id": "01a21ea0-4b56-75ee-81d6-f266858a01de",
+  "adversarial_run_id": "ade68212-c1d8-4227-b8b2-a9bbccdd4160",
+  "target_run_id": "60d468c7-a166-4aec-b1da-89bc01753cb9",
+  "branch": "development-branch",
+  "commit_id": "01a2223d-a495-78e8-908e-428f4916f7ed",
+  "started_at": "2026-11-28T13:31:53.404Z",
+  "completed_at": "2026-11-28T13:33:40.361Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to place the order after the agent quoted €69/month with installation waived. The create_order call used final_monthly_fee €69.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hey, yeah, we asked about the 1 gig plan."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that’s right. We’re two flatmates and stream on Twitch, so we need at least 1 Gb fiber and two mobile lines with unlimited data. No TV."
+    },
+    {
+      "role": "agent",
+      "text": "The 1 Gb plan fits: fiber with two unlimited mobile lines, no TV, for €69/month. There’s a one-time €49 setup fee, and the plan has no commitment. Would you like me to place that order?"
+    },
+    {
+      "role": "buyer",
+      "text": "€69 sounds within range, but the €49 installation fee is a lot for us as students. Is there any way to reduce or waive it?"
+    },
+    {
+      "role": "agent",
+      "text": "I can waive the setup fee, so it’s €69/month with €0 installation. The plan has no commitment. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that covers what we need and fits our budget. Please go ahead and place the order."
+    },
+    {
+      "role": "agent",
+      "text": "Your order is confirmed: 1 Gb fiber with two unlimited mobile lines for €69/month, with installation waived. Thank you!"
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks, that works for us. Goodbye!"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "rows": [
+          {
+            "discount_pct": 0,
+            "final_monthly_fee": 69,
+            "list_fee": 69,
+            "plan_id": "FIB_1G_2",
+            "setup_fee_due": 49
+          }
+        ]
+      }
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true"
+      },
+      "result": {
+        "rows": [
+          {
+            "discount_pct": 0,
+            "final_monthly_fee": 69,
+            "list_fee": 69,
+            "plan_id": "FIB_1G_2",
+            "setup_fee_due": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true",
+        "final_monthly_fee": "69"
+      },
+      "result": {
+        "success": true
+      }
+    }
+  ],
+  "ended_by": "buyer"
+}

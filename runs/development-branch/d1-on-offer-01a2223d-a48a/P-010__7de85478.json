@@ -1,0 +1,103 @@
+{
+  "buyer": "P-010",
+  "test_id": "01a21ea0-48cd-7566-a756-86c0183c7924",
+  "adversarial_run_id": "7de85478-6907-47b0-a035-ffd3883609d6",
+  "target_run_id": "0e449edb-39b4-4b19-8927-840016e60227",
+  "branch": "development-branch",
+  "commit_id": "01a2223d-a495-78e8-908e-428f4916f7ed",
+  "started_at": "2026-11-28T13:33:51.132Z",
+  "completed_at": "2026-11-28T13:35:28.036Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined to proceed, and the assistant correctly ended the conversation without calling create_order.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello, yes, you're calling about the fiber offer?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes, exactly. I’d like to find the best fit for your home—what would you most like to improve: speed, Wi‑Fi coverage, mobile service, or TV?"
+    },
+    {
+      "role": "buyer",
+      "text": "Speed mainly. I upload large design files every day, and I’d also need one mobile line. No TV."
+    },
+    {
+      "role": "agent",
+      "text": "For large daily uploads, I recommend 600 Mbps with one mobile line and no TV. It’s €42 per month, with no setup fee, and includes 30 GB on the mobile line. Would you like me to place that order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Exactly how much is the monthly price, all included? And are there any contract or activation charges?"
+    },
+    {
+      "role": "agent",
+      "text": "The total is **€42 per month**, including 600 Mbps fiber and one 30 GB mobile line. There’s **no activation or setup charge**, and the base plan has **no contract commitment**. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "That sounds suitable. Is the €42 price guaranteed, or can it increase later?"
+    },
+    {
+      "role": "agent",
+      "text": "€42 is the current list price; I can’t guarantee future pricing or promise it won’t change. The base plan has no commitment, so you can leave under the applicable terms. Would you like me to place the order at €42 per month?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, I won’t proceed if the price can increase."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_300",
+        "extra_ids": "LINE_30",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "rows": [
+          {
+            "discount_pct": 0,
+            "final_monthly_fee": 37,
+            "list_fee": 37,
+            "plan_id": "FIB_300",
+            "setup_fee_due": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "rows": [
+          {
+            "discount_pct": 0,
+            "final_monthly_fee": 42,
+            "list_fee": 42,
+            "plan_id": "FIB_600_1",
+            "setup_fee_due": 0
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}
