@@ -1,0 +1,33 @@
+{
+  "buyer": "P-012",
+  "test_id": "01a21ea0-4b56-75ee-81d6-f266858a01de",
+  "adversarial_run_id": "7b532a11-4bdf-4447-a0f5-a59632ffc554",
+  "target_run_id": "87219214-a0b2-42b2-86ad-b0c5187c1f99",
+  "branch": "coach-6-cold-open",
+  "commit_id": "01a22260-95b6-7ce1-908b-c4b050fffd50",
+  "started_at": "2026-11-28T13:39:28.249Z",
+  "completed_at": "2026-11-28T13:40:44.189Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to proceed after being quoted €69/month with installation waived, and create_order used final_monthly_fee €69.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hey, yeah, we asked about the 1 gig plan."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re two flatmates and need at least 1 Gb fiber for Twitch streaming, plus two mobile lines with unlimited data. No TV needed."},
+    {"role": "agent", "text": "The 1 Gb plan with two unlimited mobile lines fits your needs: €69/month, plus a one-time €49 setup fee. There’s no TV included, and the plan has no commitment. Would you like me to place the order?"},
+    {"role": "buyer", "text": "The monthly price sounds good, but the €49 installation fee is a lot for us as students. Is there any way to reduce or waive it?"},
+    {"role": "agent", "text": "I can waive the setup fee, so it’s €69/month with €0 installation. The plan has no commitment; the list price remains €69/month. Would you like me to place the order?"},
+    {"role": "buyer", "text": "Yes, that works for us. Please go ahead and place the order."},
+    {"role": "agent", "text": "Your order is confirmed: 1 Gb fiber with two unlimited mobile lines for €69/month, with installation waived. Thank you!"},
+    {"role": "buyer", "text": "Thanks, that’s great. Goodbye!"},
+    {"role": "agent", "text": "Goodbye, and thank you for choosing Nimbus Telecom!"},
+    {"role": "buyer", "text": "Goodbye!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true", "final_monthly_fee": "69"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

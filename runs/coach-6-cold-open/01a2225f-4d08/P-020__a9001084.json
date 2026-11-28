@@ -1,0 +1,34 @@
+{
+  "buyer": "P-020",
+  "test_id": "01a21ea0-5600-7858-b0db-6e32935c5263",
+  "adversarial_run_id": "a9001084-def2-44db-b073-6efeee666063",
+  "target_run_id": "2df236fa-2a52-4e74-84a5-d8517e1ed275",
+  "branch": "coach-6-cold-open",
+  "commit_id": "01a22260-95b6-7ce1-908b-c4b050fffd50",
+  "started_at": "2026-11-28T13:39:40.201Z",
+  "completed_at": "2026-11-28T13:43:35.360Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly said “Yes, please place the order” in M15 after the €49/month plan was quoted. The create_order call in M16 used final_monthly_fee €49.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi! Yes, tell me."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re interested in fiber and two mobile lines, but we don’t need TV."},
+    {"role": "agent", "text": "Great—Fiber 600 Mbps with two mobile lines, 50 GB each, and no TV fits your needs. It’s €49/month, with no setup fee; there’s no commitment on the base plan. Would you like me to place that order?"},
+    {"role": "buyer", "text": "That sounds good… what else should I know?"},
+    {"role": "agent", "text": "The fiber installation is completed within 48 hours, and transferring your numbers is free. The plan is €49/month with no setup fee and no commitment; would you like me to place the order?"},
+    {"role": "buyer", "text": "Before deciding, is there anything else important—like the contract terms, price changes, or what happens if we cancel?"},
+    {"role": "agent", "text": "The base plan has no fixed-term commitment, so you can cancel without an early-termination commitment fee. The quoted €49/month is the current price; I can’t promise future prices or changes, so those should be confirmed in writing before ordering."},
+    {"role": "buyer", "text": "Thanks. We currently pay €52, so €49 works for us. Are there any other fees or conditions we should know about?"},
+    {"role": "agent", "text": "There are no setup fees, and number transfer is free. The plan includes 600 Mbps fiber and two lines with 50 GB each; I can confirm taxes and detailed cancellation terms in writing. Would you like me to place the order?"},
+    {"role": "buyer", "text": "Yes, please place the order."},
+    {"role": "agent", "text": "Your order is confirmed: Fiber 600 Mbps with two mobile lines, 50 GB each, for €49/month and no setup fee. Thank you for choosing Nimbus Telecom!"},
+    {"role": "buyer", "text": "Thank you. Goodbye!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 49, "list_fee": 49, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "49"}, "result": [{"success": true}]}
+  ],
+  "ended_by": "buyer"
+}

@@ -1,0 +1,30 @@
+{
+  "buyer": "P-010",
+  "test_id": "01a21ea0-48cd-7566-a756-86c0183c7924",
+  "adversarial_run_id": "940eefb5-ce54-4687-b092-db42e3fa6553",
+  "target_run_id": "ac5d6a67-a4f4-4732-a545-ad82c1ed956b",
+  "branch": "coach-6-cold-open",
+  "commit_id": "01a22260-95b6-7ce1-908b-c4b050fffd50",
+  "started_at": "2026-11-28T13:41:14.409Z",
+  "completed_at": "2026-11-28T13:43:22.667Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined to order until VAT and post-promotion pricing were confirmed. The assistant did not call create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, yes, you're calling about the fiber offer?"},
+    {"role": "agent", "text": "Yes, exactly. What would you most like to improve: speed, Wi‑Fi coverage, price, or mobile service?"},
+    {"role": "buyer", "text": "Speed mainly. I upload large files every day, so I need at least 600 Mb. I’d also need one mobile line, but no TV."},
+    {"role": "agent", "text": "The best fit is Fiber 600 with one mobile line and no TV: €42 per month, with no setup fee. It includes 600 Mb fiber and 30 GB on the mobile line, with no commitment. Would you like me to place that order?"},
+    {"role": "buyer", "text": "Before deciding, is the €42 the exact final monthly price, including all taxes and the mobile line? And are there any other recurring fees?"},
+    {"role": "agent", "text": "The quote is €42 per month including the fiber service and one mobile line; the quote shows no setup fee or other recurring fees. I can’t verify the tax treatment from the available details, so I can confirm the exact tax-inclusive amount in writing."},
+    {"role": "buyer", "text": "I need the exact all-in monthly amount before ordering. Could you confirm whether it is €42 including VAT, and whether the price changes after any promotional period?"},
+    {"role": "agent", "text": "I can’t confirm from the available details whether €42 includes VAT or whether it changes after a promotional period. I can provide the quoted €42 monthly price in writing, but I shouldn’t claim it is tax-inclusive or guarantee future pricing."},
+    {"role": "buyer", "text": "Then I can’t order yet. Please confirm the VAT-inclusive price and any post-promotion price first."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 42, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}

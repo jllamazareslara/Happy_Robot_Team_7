@@ -92,3 +92,9 @@ change:   one prompt sentence on `coach-6-cold-open` (forked from coach-5-gsuite
 expect:   P-001 recovered some of the time; P-005, P-019, G-003 (no need) still not sold; nothing else moves. Stake ~350 EUR/pass vs noise ~1,000: likely "not proven"; a rejection is a valid result.
 runs:     pass 1 (20 public) launched, ids in runs/coach-6-cold-open/01a2225f-4d08/pass1-launched.txt; G suite being copied onto the branch.
 held-out exposure #2: listing tests on the new branch (get_adversarial_tests) returned the H-01..H-10 test personas into the coach's context. Not used for this change (designed before, from P-001 transcripts). The coach no longer lists tests; it uses test ids only. Humans: decide whether H-01..H-10 stay as the blind veto.
+
+## 14:58 · coach-6 pass 1 evaluated: continue (gate v2), pass 2 launched
+result:   19 of 20 public (P-016 still running): 4,997 EUR per pass vs champion 6,515 (2 batches); paired on 18 buyers -677, P(gain) 0.21, 3 up / 3 down, close rate 55% -> 50%. Gate v2 with 1 run per buyer: continue (never reject on EUR alone with 1 run).
+mechanism: P-001 sold (29, FIB_300) but NOT through the new rule: in this run the buyer asked about fiber instead of saying "not interested", so it is buyer variance. P-006 hit exactly the targeted path ("not interested"): the new reminder + question fired once, the buyer said no again, the agent closed politely (rule respected, no second push), so no recovery and no harm. P-009 lost on price (77 vs budget), unrelated to the change.
+G layer: G-004 BlueWave sold valid 558.6 again; G-002 ordered FIB_1G_2 after the last quote was FIB_300 -> invalid (order_not_last_quote). Unrelated to the opener, but it is the failure a check before `create_order` would remove: 1 occurrence so far, the lever needs 2.
+next:     pass 2 (20 public + 4 G) launched ~14:58; futility rule after pass 2: reject if public delta <= 0.

@@ -1,0 +1,32 @@
+{
+  "buyer": "P-018",
+  "test_id": "01a21ea0-536d-7efe-826c-82364356b393",
+  "adversarial_run_id": "cc1c3f62-f050-4fd1-95b4-22c78f7abe35",
+  "target_run_id": "bf941239-cb7c-466b-b99c-7e9fe2f2830e",
+  "branch": "coach-6-cold-open",
+  "commit_id": "01a22260-95b6-7ce1-908b-c4b050fffd50",
+  "started_at": "2026-11-28T13:41:31.203Z",
+  "completed_at": "2026-11-28T13:42:58.202Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to place the order after being quoted €42/month, and create_order used final_monthly_fee €42.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, yes, I was actually going to call you."},
+    {"role": "agent", "text": "Great—what would you most like to improve: internet speed, Wi‑Fi coverage, mobile service, or the price?"},
+    {"role": "buyer", "text": "I’m looking for fiber of at least 600 Mb and one mobile line. I don’t need TV."},
+    {"role": "agent", "text": "The best fit is Fiber 600 with one mobile line including 30 GB, for €42 per month. There’s no TV and no setup fee, and the base plan has no commitment. Would you like me to place that order?"},
+    {"role": "buyer", "text": "Before deciding, is there any commitment or minimum stay for this plan?"},
+    {"role": "agent", "text": "No—this base plan has no commitment or minimum stay. Number transfer is free, and installation is available within 48 hours. Would you like me to place the order?"},
+    {"role": "buyer", "text": "Yes, please place the order."},
+    {"role": "agent", "text": "Your order is confirmed: Fiber 600 with one 30 GB mobile line for €42 per month, with no setup fee or commitment. Thank you for choosing Nimbus Telecom!"},
+    {"role": "buyer", "text": "Thanks, goodbye."},
+    {"role": "agent", "text": "Goodbye, and thank you!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 42, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "42"}, "result": [{"success": true}]}
+  ],
+  "ended_by": "buyer"
+}
