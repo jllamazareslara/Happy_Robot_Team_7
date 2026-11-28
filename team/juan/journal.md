@@ -220,3 +220,8 @@ down:     P-009 0 of 2 (deployed 3 of 4, -549), P-003 0 of 2 (3 of 4, -633), P-0
 flat:     P-016 1 of 2 and P-010 1 of 2, the same rate as deployed: the section did not fix them. P-002, P-013, P-008, P-011 still 0.
 saw:      the fallback line fires in 12 of 40 runs ("I don't have ... on this call" / "I can't confirm ... on this call"), including coverage (`P-009__12e9360c.json`, `P-009__8a8431af.json`), taxes (`P-016__9397d987.json`), fixed price (`P-006__f92eddca.json`, `P-020__c71bf805.json`). After it the buyer refuses every time it was the last exchange; the safeguard ("no commitment, free to leave") does not turn a detail-seeker into a yes. P-003 is not the section: at 74 list the plan is 2 above the budget and the agent holds the price in both runs.
 verdict:  not a deploy candidate on the public layer. Same result as d4 (-188) on the same wording, now three measurements against it (d4, d9 x2 passes). Control layer is juanl-c2's (pass 1 above the reference); the public 20 decide, so the deployed text stays unless Juan says otherwise.
+
+## 15:23 · d9 verdict (session juanl-c2): not deployed, the deployed text stays
+public:   2 passes (40 runs): 5,497 EUR vs deployed 6,441 (4 runs per buyer): -944, gate v2 reject (futility), P(gain) 0.12, 3 up / 4 down, close rate 57% -> 53%, 0 Northstar failures.
+control:  8 H buyers x2: 2,366.1 vs reference 2,173.6 (+193, 8 valid sales of 16 vs 7 of 16; pass 1 3,351, pass 2 1,381 with 3 `inconclusive` runs counted 0). Inside noise: no veto, no gain shown. Totals only.
+verdict:  by the rule written at 15:14 (public not below 6,441) d9 fails: no PR, nothing merged. The consent clause did its job (0 orders without a yes in 56 runs) but the v3 "Answer accurately" section did not pay on this base.
