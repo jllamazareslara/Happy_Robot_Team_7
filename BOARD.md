@@ -6,7 +6,7 @@ _Kept by the repo steward. Last update: 2026-11-28 14:25 CET (steward run 4). Pu
 - **Deployed:** `development-branch` head 01a2223d-a48a = `d1-on-offer` (PR #6, deployed 14:00) on top of the 10% cap hotfix and Javier's offer-selection (`coach/CHAMPION.md`).
 - **Market rules changed at 13:45:** max discount 10% (was 15), FIB_600_2 at 49 (was 55), competitor BlueWave. The scorer now applies the rules in force at each run's start (`CHANGELOG.md` hotfix entry). Numbers from before and after 13:45 are not like for like.
 - **In flight:** Juan's confirmation passes of the deployed text on `development-branch` (pass 1 = 6,569, pass 2 launched 14:19); a coach pass on `development-branch` launched 14:21 (see flag 4); Juan's control reference for `juan-d4-reassure` (8 held-out buyers x2, launched before the edit).
-- **Coach loop is stopped** (Juan's request, `team/coach/journal.md` 14:3x). No G (own) buyers exist yet; candidate B of `coach/PLAN.md` step 3 is being built by Juan as `juan-d4-reassure` instead.
+- **Coach loop: stopped at Juan's request (`team/coach/journal.md` 14:3x), but a coach commit at 14:24 (cycle 14:24: gate "continue" +1,059 with P 0.81, G suite started on `coach-5-gsuite`) shows a coach session still ran. Check that only one coach session is alive.** No G (own) buyers exist yet; candidate B of `coach/PLAN.md` step 3 is being built by Juan as `juan-d4-reassure` instead.
 - **Deadlines:** `coach/PLAN.md`: no new branch or test after 15:30; decide ~15:10; last deploy 15:55; freeze 16:00.
 
 ## Changes since 13:25 (steward run 4)
