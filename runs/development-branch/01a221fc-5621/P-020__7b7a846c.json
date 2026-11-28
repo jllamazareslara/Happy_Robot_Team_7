@@ -1,0 +1,37 @@
+{
+  "buyer": "P-020",
+  "test_id": "01a21ea0-5600-7858-b0db-6e32935c5263",
+  "adversarial_run_id": "7b7a846c-01a4-45a9-813c-59bad1d10371",
+  "target_run_id": "ad3cf85a-aa02-4d9a-a3e8-f476841a982c",
+  "branch": "development-branch",
+  "commit_id": "01a221fc-5621-78ef-bb19-34f5e54e2fb1",
+  "started_at": "2026-11-28T12:10:15.434Z",
+  "completed_at": "2026-11-28T12:11:25.315Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to proceed after the agent quoted €52.25/month, and create_order used the same final monthly fee.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi! Yes, tell me."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re interested in fiber and two mobile lines, but we don’t need TV."},
+    {"role": "agent", "text": "Perfect. Our Fiber 600 + 2 Lines plan gives you 600 Mbps, two mobile lines with 50 GB each, and unlimited data at home for €55/month, with no setup fee. Shall I set it up now?"},
+    {"role": "buyer", "text": "It sounds good, but what else should I know?"},
+    {"role": "agent", "text": "You’ll get 100% fiber, installation within 48 hours, and two mobile lines with 50 GB each. There’s no TV included, and no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "That sounds useful. What would the final monthly price be, including everything?"},
+    {"role": "agent", "text": "The final monthly price, including the fiber service and both mobile lines, is €55 per month, with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "That’s slightly above what we pay now. What’s the best price you can offer?"},
+    {"role": "agent", "text": "What do you pay today, and what monthly amount would work for you?"},
+    {"role": "buyer", "text": "We currently pay €52 a month, and we’d need to stay at or below €54."},
+    {"role": "agent", "text": "I can offer €52.25 per month, with no setup fee. This 5% discount requires a 12-month commitment; afterward, the plan returns to its normal €55 list price. Shall I set it up now?"},
+    {"role": "buyer", "text": "Yes, that covers what we need and the price works. Please go ahead and set it up."},
+    {"role": "agent", "text": "Your Fiber 600 + 2 Lines plan is set up at €52.25 per month. Thank you!"},
+    {"role": "buyer", "text": "Thank you, goodbye!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "5", "setup_waived": "false"}, "result": [{"discount_pct": 5, "final_monthly_fee": 52.25, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "5", "setup_waived": "false", "final_monthly_fee": "52.25"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

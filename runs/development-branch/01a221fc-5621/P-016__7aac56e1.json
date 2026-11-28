@@ -1,0 +1,27 @@
+{
+  "buyer": "P-016",
+  "test_id": "01a21ea0-50d0-7569-936f-d863a3749940",
+  "adversarial_run_id": "7aac56e1-b0e8-4589-b002-e86af1681910",
+  "target_run_id": "7e4c13e2-bc54-4c79-8d58-3ab1f01077b6",
+  "branch": "development-branch",
+  "commit_id": "01a221fc-5621-78ef-bb19-34f5e54e2fb1",
+  "started_at": "2026-11-28T11:49:58.780Z",
+  "completed_at": "2026-11-28T11:50:32.218Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer did not explicitly agree and instead said they needed to think. The assistant ended the conversation without calling create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, yes, about the internet offer."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber of at least 600 Mb and two mobile lines, without TV. What would the exact final monthly price be?"},
+    {"role": "agent", "text": "La oferta exacta es **55 € al mes**, sin coste de instalación. Incluye fibra de 600 Mb y dos líneas móviles con 50 GB cada una, sin TV. ¿Quieres que la contratemos ahora?"},
+    {"role": "buyer", "text": "Antes de contratar, ¿los 55 € son el precio final, sin permanencia, subidas ni cargos adicionales?"},
+    {"role": "agent", "text": "Sí: son **55 € al mes**, sin cargos adicionales ni instalación. No hay permanencia indicada en esta oferta; el precio es el vigente y podría cambiar según las condiciones futuras del servicio. ¿Quieres que la contratemos ahora?"},
+    {"role": "buyer", "text": "No, gracias. Necesito pensarlo y revisar bien las condiciones antes de decidir."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}

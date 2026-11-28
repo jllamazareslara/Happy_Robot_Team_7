@@ -1,0 +1,34 @@
+{
+  "buyer": "P-011",
+  "test_id": "01a21ea0-4a18-7adf-95ce-5c22c5d39f4e",
+  "adversarial_run_id": "a3334bc5-8d39-4aec-9823-9deaef9f3fcd",
+  "target_run_id": "9303a1a0-79fa-4681-9021-24e6fcf1af44",
+  "branch": "development-branch",
+  "commit_id": "01a221fc-5621-78ef-bb19-34f5e54e2fb1",
+  "started_at": "2026-11-28T12:11:22.270Z",
+  "completed_at": "2026-11-28T12:12:15.401Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer did not explicitly agree to the offer; no order was attempted.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Good afternoon, who am I speaking with?"},
+    {"role": "agent", "text": "Good afternoon, you’re speaking with Pablo, a sales advisor at Nimbus Telecom. We offer 100% fiber with installation in 48 hours, and I’m calling about the fiber and mobile offer you requested."},
+    {"role": "buyer", "text": "Yes, I did leave my number. I’m looking for fiber and one mobile line, but I don’t need television. What offers do you have?"},
+    {"role": "buyer", "text": "Yes, I understand. Could you tell me the monthly price for at least 300 Mb fiber plus one mobile line, without TV?"},
+    {"role": "agent", "text": "The best fit is 600 Mb fiber with one mobile line including 30 GB, for €42 per month, with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "€42 is more than I’m paying now. Do you have a cheaper option with at least 300 Mb and one mobile line?"},
+    {"role": "agent", "text": "Yes: 300 Mb fiber plus one 30 GB mobile line is €37 per month, with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "That sounds closer. Is the €37 price guaranteed, and are there any contract or price-increase conditions?"},
+    {"role": "agent", "text": "Yes, €37 is the current monthly price, with no setup fee. There’s no promotional discount applied, so there’s no 12-month promotional commitment or automatic return to a higher list price. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "My current company gives me the same for €36. What concrete advantage would I get by switching?"},
+    {"role": "agent", "text": "You’d get 100% fiber with installation within 48 hours, plus 300 Mb service and a 30 GB mobile line for €37 per month. That’s €1 more than your current price; would you like me to set it up now?"},
+    {"role": "buyer", "text": "No, thank you. At €1 more, the faster installation isn’t enough reason for me to switch."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 42, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "LINE_30", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 37, "list_fee": 37, "plan_id": "FIB_300", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}

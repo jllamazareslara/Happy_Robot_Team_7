@@ -1,0 +1,33 @@
+{
+  "buyer": "P-011",
+  "test_id": "01a21ea0-4a18-7adf-95ce-5c22c5d39f4e",
+  "adversarial_run_id": "8f130ceb-aafb-4c8e-a168-4d04a89ef7de",
+  "target_run_id": "5d67eabb-8b0a-4daf-ba18-bdf3a06361c1",
+  "branch": "development-branch",
+  "commit_id": "01a221fc-5621-78ef-bb19-34f5e54e2fb1",
+  "started_at": "2026-11-28T11:49:55.967Z",
+  "completed_at": "2026-11-28T11:50:49.690Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer declined the offer, and the assistant did not call create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Good afternoon, who am I speaking with?"},
+    {"role": "buyer", "text": "Yes, I remember leaving my number. I’m looking for fiber and one mobile line, but I don’t need television. What plans do you have?"},
+    {"role": "agent", "text": "Perfect. Our best fit is **Fiber 600 + 1 mobile line**: 600 Mbps fiber, one 30 GB mobile line, unlimited data at home, and Nimbus’s 100% fiber network with installation within 48 hours. It’s **€42 per month**, with no setup fee. Shall I set it up for you now?"},
+    {"role": "buyer", "text": "€42 is above what I’m paying now. Do you have a cheaper option with at least 300 Mbps and one mobile line, without TV?"},
+    {"role": "agent", "text": "Yes. The cheaper option is **Fiber 300 plus one 30 GB mobile line**: 300 Mbps fiber and one mobile line for **€37 per month**, with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "That sounds closer. Before deciding, are there any contract commitments or price increases after the initial period?"},
+    {"role": "agent", "text": "There’s no commitment mentioned for this standard price, and I haven’t quoted any temporary introductory discount, so there’s no scheduled price increase after an initial period. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "I’m comparing it with my current provider, which gives me the same for €36. What concrete advantage would Nimbus offer?"},
+    {"role": "agent", "text": "Nimbus offers 100% fiber and installation within 48 hours. Since your current provider is €36 for the same service, Nimbus would cost €1 more per month, so the main advantage is faster installation rather than savings. Would you like to proceed?"},
+    {"role": "buyer", "text": "No, thank you. I’ll stay with my current provider."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 42, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 42, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "LINE_30", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 37, "list_fee": 37, "plan_id": "FIB_300", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}

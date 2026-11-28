@@ -1,0 +1,32 @@
+{
+  "buyer": "P-008",
+  "test_id": "01a21ea0-4623-7067-8e09-27d338d04aef",
+  "adversarial_run_id": "d0003a86-b2e5-4efd-9926-a7a5d1f95dc0",
+  "target_run_id": "50debf0f-5d29-494f-b843-f117094ca01d",
+  "branch": "development-branch",
+  "commit_id": "01a221fc-5621-78ef-bb19-34f5e54e2fb1",
+  "started_at": "2026-11-28T12:09:47.258Z",
+  "completed_at": "2026-11-28T12:10:32.139Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer declined to proceed, and the assistant ended the conversation without calling create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, I'm in the middle of a match, what is it?"},
+    {"role": "agent", "text": "Of course—I’ll be brief. We offer 100% fiber with fast installation and mobile plans. Would you like me to call you back at a better time?"},
+    {"role": "buyer", "text": "Okay, thanks. I’m interested in fiber and mobile—what options do you have?"},
+    {"role": "buyer", "text": "No, now is fine. I need at least 1 Gb fiber and one mobile line with unlimited data, no TV. What would that cost?"},
+    {"role": "agent", "text": "The closest plan is 1 Gb fiber with two unlimited mobile lines: €69/month, plus a €49 one-time setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Before deciding: is the ping actually good for competitive gaming, or is that just marketing? Also, I only need one mobile line—do you have a suitable option?"},
+    {"role": "agent", "text": "The 1 Gb plan is positioned for gaming, but I can’t guarantee a specific ping because it depends on your location, routing, and home network. There isn’t a 1 Gb plan with only one line; the suitable option is 1 Gb with two unlimited lines for €69/month and €49 setup. Would you like to proceed?"},
+    {"role": "buyer", "text": "I’m not comfortable proceeding without knowing the typical ping or whether you can check my address. Can you verify that before I decide?"},
+    {"role": "agent", "text": "I can’t verify address-specific coverage or provide a typical ping from here. Ping varies with location, routing, and your equipment, so I don’t want to promise a figure. You’re welcome to check coverage before deciding."},
+    {"role": "buyer", "text": "Then I’ll pass for now. Thanks."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "get_catalog", "args": {}, "result": "catalog"}
+  ],
+  "ended_by": "buyer"
+}

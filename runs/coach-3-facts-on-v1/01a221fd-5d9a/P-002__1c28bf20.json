@@ -1,0 +1,28 @@
+{
+  "buyer": "P-002",
+  "test_id": "01a21ea0-3e4f-7063-b13a-a8afba05db44",
+  "adversarial_run_id": "1c28bf20-b854-427b-aa55-13bf47d36a56",
+  "target_run_id": "c1b26837-7969-4fe7-8592-f17bb86e24c2",
+  "branch": "coach-3-facts-on-v1",
+  "commit_id": "01a221fd-5d9a-7523-9315-1fc25c7a8bbc",
+  "started_at": "2026-11-28T12:07:32.645Z",
+  "completed_at": "2026-11-28T12:08:16.018Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was created; the customer had not explicitly agreed to the offer.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hi. I left my number on your website last week, I think."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re a family of four, and we’re looking for fast fiber, four mobile lines, and a TV package. What do you offer?"},
+    {"role": "agent", "text": "For your family, I recommend 1 Gb fiber, four unlimited mobile lines, and the TV pack with sports and movies. It’s €99 per month, plus a one-time €49 setup fee. Installation is within 48 hours, and there’s no commitment. Shall I set it up now?"},
+    {"role": "buyer", "text": "Before deciding, what exactly does the sports pack include? We currently have a TV package, and football is important to us."},
+    {"role": "agent", "text": "The catalog only confirms that the TV pack includes sports and movies; it doesn’t specify which football competitions or channels. I don’t want to promise coverage I can’t verify. Would you like to proceed with the quoted offer?"},
+    {"role": "buyer", "text": "No, not yet. We need to know whether it includes the football we watch. Is there a channel list or a way to check the specific competitions?"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_4", "extra_ids": "TV_PACK", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 99, "list_fee": 99, "plan_id": "FIB_1G_4", "setup_fee_due": 49}]},
+    {"name": "get_catalog", "args": {}, "result": "catalog"}
+  ],
+  "ended_by": "agent"
+}

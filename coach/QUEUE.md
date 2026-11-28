@@ -16,3 +16,5 @@ Notes 12:5x: v2 of Pablo (`pablo-close`) was refuted (-2,597 vs clean v1): the '
 Notes 12:5x: development-branch is now Pablo's v1 (PR #1 merged and deployed by Juan, commit 01a221fc-5618). New top idea on top of it: facts + never end the call over an unconfirmed detail (`coach-3-facts-on-v1`, commit 01a221fd-34ea, pass 1 of 3 launched). Baseline A side for any comparison must now be the NEW development-branch, not the old baseline.
 
 Note 13:0x: re-measured old baseline (2 passes, 5,796 EUR per pass): v1 gain is +571 (threshold ~553), not +1,481. Same-text passes vary from ~4,900 to ~6,700, so compare only with 3+ passes on both sides.
+
+Note 13:3x: coach-3-facts-on-v1 rejected (-396 vs v1 over 2 runs per buyer, close rate down). v1 confirmed at 6,814 (2 per buyer) vs old baseline 5,796. Next: idea 2 (discovery) on top of v1, from Juan's branch evidence.

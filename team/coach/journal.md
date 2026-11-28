@@ -39,3 +39,8 @@ next:     run confirmation passes on the NEW development-branch (v1) as A side f
 ## 13:1x · frozen branches, v1 confirmation pass 1
 change:   `coach/frozen_branches.txt` now lists `pablo-pricing-v1` (source of merged PR #1), and the coach's own `coach-1-facts` and `coach-2-quote` (rejected / cancelled). Did not create `pablo-pricing-v1-r2`: Pablo already has `pablo-v2` (id 01a22209-c6d2) cut from the new development-branch; he should note it in his journal and the CLAUDE.md branch table.
 runs:     confirmation pass 1 of the NEW development-branch (v1, commit 01a221fc-5618) launched 13:1x as A side for coach-3-facts-on-v1; coach-3 pass 1 (launched 12:55) being collected.
+
+## 13:3x · coach-3-facts-on-v1 rejected; v1 confirmed
+saw:      new development-branch (v1, commit 01a221fc-5621) 6,814 EUR per pass over 2 runs per buyer (40 runs; old baseline 5,796 with 2 per buyer: +1,018, noise threshold ~925-1,133). coach-3 (facts on v1, commit 01a221fd-5d9a) 6,418 over 2 per buyer (pass 1 alone was 8,024, pass 2 much lower): -396 vs v1, 4 buyers up, 5 down, close rate 50% -> 48%. Losses: P-003, P-009, P-010, P-020 (the buyers where v1 closed on the first quote now ask more questions and leave); gains: P-001, P-007, P-011.
+learned:  1) v1 holds on a second measurement: no revert. 2) Facts + 'never end the call over a detail' does not add EUR on top of v1; the unknown-question losses are partly buyers who would not buy anyway. 3) One pass of 20 can swing by ~1,600 (8,024 then ~4,800 for the same text), never judge on one pass.
+next:     coach-3 frozen. Next idea: discovery before the first offer (queue idea 2) on top of v1; Juan's `juan-discovery` d1 pass 1 was 7,396 (1 run per buyer), check his runs before writing a coach version.

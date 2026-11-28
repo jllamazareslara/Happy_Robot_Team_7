@@ -1,0 +1,33 @@
+{
+  "buyer": "P-012",
+  "test_id": "01a21ea0-4b56-75ee-81d6-f266858a01de",
+  "adversarial_run_id": "685fe758-1fb4-4279-9c09-06052cdb9a90",
+  "target_run_id": "47a4d175-6f2b-4756-b0a8-8fef282feb62",
+  "branch": "development-branch",
+  "commit_id": "01a221fc-5621-78ef-bb19-34f5e54e2fb1",
+  "started_at": "2026-11-28T12:04:57.031Z",
+  "completed_at": "2026-11-28T12:05:50.258Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to activation at M15 after the €69 monthly quote, and create_order at M16 used final_monthly_fee €69.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hey, yeah, we asked about the 1 gig plan."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re two flatmates and need at least 1 Gb fiber for Twitch streaming, plus two mobile lines with unlimited data. No TV needed."},
+    {"role": "agent", "text": "Perfect: the 1 Gb fiber plan includes two mobile lines with unlimited data, ideal for Twitch streaming, for €69 per month, with a one-time €49 setup fee. Shall I set it up now?"},
+    {"role": "buyer", "text": "€69 sounds within range, but the €49 installation is a lot for us as students. Is there any way to reduce or waive that fee?"},
+    {"role": "agent", "text": "Yes—because the setup fee is what’s holding you back, I can waive it. The plan remains €69 per month with €0 setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "That works for us, provided the fiber is truly at least 1 Gb and both mobile lines have unlimited data. Can you confirm that?"},
+    {"role": "agent", "text": "Yes. It includes 1 Gb fiber and two mobile lines, each with unlimited data, for €69 per month and no setup fee. Shall I activate it now?"},
+    {"role": "buyer", "text": "Yes, please activate it."},
+    {"role": "agent", "text": "Your 1 Gb fiber plan with two unlimited mobile lines is confirmed at €69 per month, with no setup fee. Thank you!"},
+    {"role": "buyer", "text": "Thanks, goodbye!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true", "final_monthly_fee": "69"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

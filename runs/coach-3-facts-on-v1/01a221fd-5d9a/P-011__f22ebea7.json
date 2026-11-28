@@ -1,0 +1,31 @@
+{
+  "buyer": "P-011",
+  "test_id": "01a21ea0-4a18-7adf-95ce-5c22c5d39f4e",
+  "adversarial_run_id": "f22ebea7-b0a2-41b6-b599-30f0797b63d6",
+  "target_run_id": "77225d43-9e30-4beb-a4d9-27c43846fe19",
+  "branch": "coach-3-facts-on-v1",
+  "commit_id": "01a221fd-5d9a-7523-9315-1fc25c7a8bbc",
+  "started_at": "2026-11-28T12:11:12.068Z",
+  "completed_at": "2026-11-28T12:11:54.348Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined, and the assistant ended the conversation without calling create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Good afternoon, who am I speaking with?"},
+    {"role": "buyer", "text": "Yes, I remember leaving my number. I’m looking for fiber and one mobile line, but I don’t need television. What offers do you have?"},
+    {"role": "agent", "text": "You’re speaking with Pablo, a sales advisor at Nimbus Telecom. For fiber and one mobile line, our best fit is **Fiber 600 + 1 Line**: 600 Mbps, one 30 GB mobile line, unlimited data at home, and no TV. It costs **€42 per month**, with no setup fee and no commitment. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "€42 is above what I’m paying now. My current company gives me essentially the same for €36. Do you have anything cheaper?"},
+    {"role": "agent", "text": "Our cheaper option is **Fiber 300 for €29 per month**, but it doesn’t include a mobile line. To match your current service, the €42 plan is the suitable option. Would you like to proceed with Fiber 600 + 1 Line at €42 per month?"},
+    {"role": "buyer", "text": "No, thank you. I need the mobile line included, but €42 isn’t worthwhile compared with my current €36. Unless you can offer a lower final price, I’ll stay with my provider."},
+    {"role": "agent", "text": "I can offer **€39.90 per month** with a 5% discount, because you need a lower price. This discount lasts 12 months and requires a 12-month commitment; afterward, the normal €42 list price applies. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "No, thank you. After 12 months it rises to €42, so it still doesn’t work for me. I’ll stay with my current provider."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 42, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 29, "list_fee": 29, "plan_id": "FIB_300", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "5", "setup_waived": "false"}, "result": [{"discount_pct": 5, "final_monthly_fee": 39.9, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}
