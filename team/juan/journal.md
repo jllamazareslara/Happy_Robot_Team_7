@@ -193,3 +193,10 @@ split:    agreed with the session that launched d9 pass 1: it collects, scores a
 saw:      d9 was forked from `development-branch`, which has no copy of the H-001.. tests. Reference exists: deployed text, same 8 buyers x2 = 2,173.6 of 5,212.8 (`runs/juan-d4-reassure/control-ref-pre-edit`).
 change:   none to the agent. A subagent copies the 8 tests (H-001, 002, 003, 004, 008, 009, 010, 012) from `juan-d4-reassure` to `juan-d9-deployed-v3answer` and returns ids only (blind); then 8 runs x2.
 rule:     fixed before any d9 number is read (Juan, 15:12): deploy d9 only if 2 public passes are not below the deployed 6,441, there is no order without a yes, and the control is not below 2,173.6 beyond its noise. Otherwise the deployed text stays. Last deploy 15:55.
+
+## 15:17 · d9 pass 1 of 2: 5,833 vs deployed 6,441 (-608, inside noise); pass 2 launched
+result:   20 public, 1 run per buyer: 5,833 EUR per pass (`runs/juan-d9-deployed-v3answer/d9-01a2227b-a5fd/`), 10 sales of 20. Gate v2 vs deployed (4 runs per buyer): continue, -608 (1 sd 1,016), P(gain) 0.29, 4 up / 3 down. Not a verdict.
+up:       P-016 sold (588), P-010 sold (504), P-001 sold (348).
+down:     P-009 (`P-009__8a8431af.json`: "I don't have a room-by-room coverage guarantee ... on this call" -> "Without a concrete coverage guarantee, I won't place the order"; deployed sells it 3 of 4), P-020 (`P-020__c71bf805.json`: "I don't have details on this call about price guarantees or whether calls are unlimited" -> "No, not yet"; deployed 3 of 4), P-003 (`P-003__cb2e7dd7.json`: list price after month 13 above the budget, not the new section).
+saw:      the "I don't have that detail on this call" line now opens the answer to coverage and price-guarantee questions that the deployed text answered from the catalog (mesh) or let pass; same shape as the pablo-close failure (fallback becomes the default). P-002, P-013, P-008 still refuse after the safeguard, as in d4.
+runs:     pass 2 launched 15:15-15:17, ids in `pass2-launched.txt`. Control and PR: session juanl-c2.
