@@ -156,3 +156,12 @@ next:     v3 = clean v1 + only the narrow, safe v2 parts that the clean-v1 diagn
           (2) never add an extra the plan already includes (P-008 990afda3);
           (3) a large discount ask (e.g. 30%) gets the smallest step that fits the stated budget, not the 15% max, and the call continues (held-out H-003).
           No change to how unknowns are handled until Javier's facts land.
+
+## 12:52 · v1 merged and deployed (PR #1) · what is still open
+done:     PR #1 `pablo-pricing-v1` → `development-branch` (HappyRobot PR 01a221fb-676a, merge commit 01a221fc-5618), merged and deployed by Juan by team decision at 12:51. Records: `prs/1.md`, `prs/1__review.md`, `CHANGELOG.md` entry "v2 · 12:51 · deployed". So `development-branch` = my v1 now; every member branch should be forked/rebased from it.
+review:   pr-reviewer confidence MEDIUM. Its two doubts, which we still owe:
+          1. Held-out veto not verified: neither the baseline nor `pablo-pricing-v1` has held-out (H-xxx) runs in `runs/`; the 2,553 vs 1,314 figure came from `pablo-pricing` (v1 text, possibly gpt-6-luna) and `coach-holdout-base`. → run the H buyers on `development-branch` (= v1 now) and compare with `coach-holdout-base`.
+          2. Baseline has 1 run per buyer per pass, and one baseline P-009 run was cut off after 3 turns (worth 816), so the true gain may be nearer the ~1,000 threshold than +1,481. → the coach's baseline pass 2 on the old baseline answers this; if the gain falls under the threshold, the CHANGELOG must say so (and roll back if negative).
+rollback ready: if (1) or (2) goes against v1, roll back by reverting merge 01a221fc-5618 on `development-branch` through a PR + redeploy; log it as a CHANGELOG "rolled back" entry.
+also:     my v2 on `pablo-close` is refuted (−2,597 vs v1, entry 12:42), and a separate "v2: negotiation is not a no" exists on `pablo-pricing` from my other session (entry 12:30–12:35, 46 runs, not scored yet). Two "v2" names: from now on call them `pablo-close v2` (refuted) and `pablo-pricing v2-negotiation`.
+next:     (a) score `pablo-pricing v2-negotiation` against v1; (b) v3 on a new branch forked from `development-branch` (= v1): fit-check before discount, no duplicate extras, smallest step for big asks. HappyRobot MCP is disconnected in this session since the 12:45 restart; reconnect needed before any run.
