@@ -1,13 +1,14 @@
 # The story of the day · Team 07
 
-_Kept by the repo steward for the final presentation. Last update 14:25._
+_Kept by the repo steward for the final presentation. Last update 15:22._
 
-## Three-minute demo script (draft, 14:25)
+## Three-minute demo script (draft, 15:22)
 1. (0:00-0:30) The problem: a sales agent, Pablo, sells fibre plans to buyers it has never met. The starting agent earns 4,886 EUR per pass on the first pass and 5,796 averaged over two, of a ~11,776 ceiling (`runs/development-branch/01a21ea0-6f9a/`).
 2. (0:30-1:15) The loop: three members each take one failure pattern; the coach collects every branch's runs, scores them with our scorer and trusts a gain only above the noise. Show the noise honestly: the same text swings from ~4,900 to ~6,700 per pass and up to ~3,900 in the coach's backtest, so one pass proves nothing.
 3. (1:15-2:00) What it found and did: v1 (quote before order, smallest discount step) claimed +1,481, shrank to +571 and then +1,018 once the baseline had two passes: tell it as the loop correcting itself. Then the day moved under us: at 13:45 the market rules changed (cap 10%, price 49, a competitor); the team hotfixed the cap in minutes and the scorer now scores each run under the rules in force at its start. Deployed so far: v1, offer-selection, the 10% hotfix, and d1-on-offer (language lock, skip questions for decided buyers, nearest plan as cover). Show the rollback path and the revert policy.
-4. (2:00-2:40) Live call with Pablo: [to fill in; the agent on `development-branch` is d1-on-offer, 6,569 EUR per pass on 1 run per buyer]. Suggested call: a buyer who asks for a TV channel list or an upload speed that exists nowhere, to show the d4 behaviour if it is deployed by then (not measured at 14:25).
-5. (2:40-3:00) What the coach learned without being told: a scripted "I can't confirm" made the agent stop looking things up (-2,597, rolled back); facts alone do not sell (+148, then -396 on top of v1); deploying before measuring happened four times and the first post-deploy numbers were +878 on 1 run, which the gate rule calls "inside noise, not below"; the platform lists only 25 runs per test across branches, so runs must be collected soon and by branch.
+4. (2:00-2:40) Live call with Pablo: the agent on `development-branch` is d1-on-offer (6,519 EUR per pass over 3 passes). Pablo's own call at ~15:10 found two things a score cannot see: prices read aloud as written ("29 euros slash month") and no question after the order. Call it again, ask for a TV channel list or an upload speed that exists nowhere, and show how the agent answers; say plainly what is deployed at that moment (nothing since 14:00 unless the 15:55 deploy happens).
+5. (2:40-3:00) What the coach learned without being told: a scripted "I can't confirm" made the agent stop looking things up (-2,597, rolled back); facts alone do not sell (+148, then -396 on top of v1); a narrow rule (cold-open) can fix its target buyer and still lose the pass (-1,333); a voice rule moved the form metrics from 48% to 0% symbols and 0% to 90% proactive close but broke an order argument, which the guardrail check caught; any first pass that looks +2,000 better has shrunk on repetition three times (d1, coach-3, and d7 is pending); deploying before measuring happened four times; the platform lists only 25 runs per test across branches.
+6. (optional, if d7 holds) Close with the one number that survived: d7's facts block, only if pass 2, pass 3 and the held-out control agree. If it does not hold, say that, and show the gate refusing it.
 
 ## EUR per pass over time (20 public buyers, our scorer)
 | Time | Agent version | EUR per pass | Valid sales | Runs per buyer | What changed |
@@ -33,6 +34,16 @@ _Kept by the repo steward for the final presentation. Last update 14:25._
 | 14:02 | `coach-4-d1-on-offer` (same text as deployed d1-on-offer) | 6,207.4 | not read | 1 | +878 vs hotfix, inside noise (~945); close rate 50%; no rollback |
 | 14:01 | `juan-discovery` d2 (d1 + budget is not a yes) | 6,793.0 | not read | 1 | confounded by the rule change (old 15% text); held-out 1,554 vs 4,118; rejected as written |
 | 14:19 | `development-branch` d1-on-offer pass 1 of 3 (deployed 14:00) | 6,569.0 | not read | 1 | vs offer-selection 6,671 (old rules) -102, not like for like; passes 2 and 3 pending |
+| 14:44 | `development-branch` d1-on-offer, 3 passes | 6,519 | not read | 3 | confirmation of the deployed text; sd of one pass 882, threshold 720 for 3 v 3; with the coach's 6,207 pass the 4-run mean is 6,441 (`team/juan/journal.md` 14:44, 15:12) |
+| 14:37 | `juan-d4-reassure` (answer from facts, true safeguard, ask once) | 5,737 | not read | 1 | vs 6,399 deployed at the time (-662); stopped at pass 1 |
+| 15:18 | `juan-d5-d1d2-cap10` (d1 + d2 at the 10% cap), 3 passes | 6,466 | not read | 3 | -53 vs deployed: rejected |
+| 15:18 | `juan-d6-d1-cap10` (d1 alone at the cap), 3 passes | 6,622 | not read | 3 | +103, below threshold; 2 orders without a yes (Northstar failed) |
+| 15:10 | `juan-d1-rules` (d1 + 10% cap + BlueWave line), 3 passes | 6,049 | not read | 3 | -470 vs deployed: rejected |
+| 15:05 | `coach-6-cold-open`, 2 passes | not read (delta only) | not read | 2 vs 3 | -1,333 vs champion, P(gain) 0.05, close rate 57% to 44%: rejected |
+| 15:08 | `pablo-v3-answer`, 7 flip buyers only | not a full pass | v3 2 of 7, deployed 4 of 7 | 1 per side | no EUR effect shown; 0 `$` and 0 written-confirmation exits |
+| 15:16 | `coach-7-voice-close`, pass 1 (19 of 20 buyers) | delta only | not read | 1 | +295 vs champion, P 0.59, but one `create_order` failed (spoken number in a tool argument): rejected by the guardrail check |
+| 15:17 | `juan-d9-deployed-v3answer`, pass 1 | 5,833 | not read | 1 | -608 vs deployed 6,441; pass 2 partial pulls pooled to about -1,064; held-out control pass 1 3,351 vs reference 2,173.6 (mixed pass counts) |
+| 15:18 | `juan-d7-d1d2-facts` (d1 + d2 + cap + facts block), pass 1 | 8,595 | not read | 1 | +2,075 vs deployed, 8 buyers up, 0 down, close rate 75%: one pass, not a verdict; pass 2 (16 runs) and control launched 15:20 |
 
 ## Timeline
 - **10:25** · 20 baseline runs on the starting agent.
@@ -65,4 +76,16 @@ _Kept by the repo steward for the final presentation. Last update 14:25._
 - **14:01-14:02** · d2 rejected as written: held-out 1,554 vs 4,118, one pass, confounded by the rule change.
 - **14:14-14:21** · Juan forked `juan-d4-reassure` for candidate B (answer from known facts, true safeguard, ask once, no "written confirmation" exits: 3 of 10 no-sale runs, 2,317 EUR in the deployed-text pass) and launched control runs before editing. 14:21 the organizers allowed workflow changes; d4 stays prompt-only.
 - **14:3x** · Coach loop stopped at Juan's request; confirmation passes of the deployed text keep running.
-- **Open at 14:25:** passes 2 and 3 of the deployed text, d4 edit and its measurement, pr-reviewer report for PR #6, CHANGELOG result for d1-on-offer, PR #2 (`pablo-v2`) stale and unmeasured, Javier's lane (no result entries for v3 / v2plus), held-out reference of the deployed text, own G buyers (none), BlueWave buyers (no test plays one), live-call slot of the demo.
+- **Open at 14:25 (superseded below):** passes 2 and 3 of the deployed text, d4 edit and its measurement, pr-reviewer report for PR #6, CHANGELOG result for d1-on-offer, PR #2 (`pablo-v2`) stale and unmeasured, Javier's lane (no result entries for v3 / v2plus), held-out reference of the deployed text, own G buyers (none), BlueWave buyers (no test plays one), live-call slot of the demo.
+- **14:24-14:40** · Coach restarted in Pablo's session with the new 3-stage loop; own test buyers G-001..G-004 (BlueWave included) live on `coach-5-gsuite`; champion G benchmark 1,435.6.
+- **14:37** · Juan stopped d4 at pass 1 (5,737 vs 6,399) and restarted from d1 and d2 ported to the 10% cap (d5).
+- **14:44** · Deployed d1-on-offer confirmed over 3 passes at 6,519 (Juan). d1-rules (d1 + new rules) started.
+- **14:5x-15:05** · Coach's own proposal `coach-6-cold-open`: fired in 4 of 40 runs, fixed P-001, and lost the pass (-1,333); rejected by gate v2 with an early stop.
+- **14:58-15:10** · Pablo's `pablo-v3-answer` (one fixed answer for unverifiable details, euros only): mechanics worked on 7 flip buyers, no EUR effect shown.
+- **15:01-15:03** · Juan: d5 loses to the missing company facts, d7 adds a facts block; at 15:02 the benchmark session decided no challenger above the deployed 6,441 and stopped d5, d6, d1-rules.
+- **15:08-15:12** · Juan carried Pablo's v3 section on two lines: d8 (unlaunched) and d9 on the deployed text; decision rule for d9 written before reading any number.
+- **15:10** · d1-rules rejected (-470, 3 passes). Pablo called the agent live: prices spoken as written, no question after the order.
+- **15:12-15:16** · `coach-7-voice-close` from Pablo's call; Pablo stopped the coach loop ~15:1x and asked for a soft-skill layer (symbols, turn length, language, proactive close; tone, listening, follow-up rubric). coach-7 rejected on a guardrail break.
+- **15:1x** · Pablo's `pablo-v4-recommend` (recommend_plan tool): first workflow-lever experiment; works, no gain visible, not deployed.
+- **15:17-15:20** · d9 pass 1 -608; d5 and d6 at 3 passes (not better); d7 pass 1 8,595, the only candidate above the deployed text; Juan approved running d7 passes and controls at 15:20.
+- **Open at 15:22:** d7 pass 2 and 3 and its held-out control; d9 pass 2 and control; the decision to deploy anything by 15:55; pr-reviewer report and CHANGELOG evidence for the deployed text; PR #2 stale; Javier's status; the live-call content.
