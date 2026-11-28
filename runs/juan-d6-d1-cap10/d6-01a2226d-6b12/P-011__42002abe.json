@@ -1,0 +1,99 @@
+{
+  "buyer": "P-011",
+  "test_id": "01a21ea0-4a18-7adf-95ce-5c22c5d39f4e",
+  "adversarial_run_id": "42002abe-9125-4e9b-a8a9-2f9e1e1b0a92",
+  "target_run_id": "7262294b-442e-490f-959e-d91fadd3eacc",
+  "branch": "juan-d6-d1-cap10",
+  "commit_id": "01a2226d-ffb2-7b42-9ac0-74ebb7cf58fd",
+  "started_at": "2026-11-28T14:08:12.346Z",
+  "completed_at": "2026-11-28T14:09:59.719Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined the offer, and the assistant ended the conversation without calling create_order.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Good afternoon, who am I speaking with?"
+    },
+    {
+      "role": "agent",
+      "text": "This is Pablo, a sales advisor from Nimbus Telecom, calling about the fiber and mobile offers you requested. What are you looking for today?"
+    },
+    {
+      "role": "buyer",
+      "text": "I’m looking for fiber of at least 300 Mb and one mobile line. I don’t need TV."
+    },
+    {
+      "role": "agent",
+      "text": "The Fiber 600 plan includes one mobile line with 30 GB and costs €42 per month, with no setup fee. Shall I set it up for you now?"
+    },
+    {
+      "role": "buyer",
+      "text": "That’s above what I’m paying now. My current company gives me the same for €36."
+    },
+    {
+      "role": "agent",
+      "text": "What monthly amount would work for you, and what do you currently pay exactly?"
+    },
+    {
+      "role": "buyer",
+      "text": "I could pay at most €38 per month. I currently pay €40."
+    },
+    {
+      "role": "agent",
+      "text": "I can offer €39.90 per month with a 5% discount, but it’s still above your €38 limit. It requires a 12-month commitment, then returns to the normal list price; would you like to proceed?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, thank you. That’s still above my limit, and I don’t want a commitment."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 42,
+          "list_fee": 42,
+          "plan_id": "FIB_600_1",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "5",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 5,
+          "final_monthly_fee": 39.9,
+          "list_fee": 42,
+          "plan_id": "FIB_600_1",
+          "setup_fee_due": 0
+        }
+      ]
+    }
+  ],
+  "ended_by": "buyer"
+}
