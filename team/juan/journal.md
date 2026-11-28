@@ -96,3 +96,4 @@ loop:     stopped at 13:58 by team decision (coach/PLAN.md: members stop new ide
 
 ## 14:01 · d2 pass 1 collected (loop stopped, handed to the coach)
 result:   d2 (d1 + two Phase 2 lines), 1 run per buyer: 6793.0 EUR per pass (runs/juan-discovery/d2-01a22200-ae0d/, scored under the scorer's rule cutover). One pass only: not a verdict. Kept as evidence for coach/PLAN.md step 3.
+caveat (14:01): d2 was launched at 13:48, after the 13:45 market update (cap 10%, FIB_600_2 49), but its text still has v1's 15% ladder, and score.py now scores those runs under the new rules. Public -303 vs d1 and held-out 1,554 vs 4,118 (-2,564) are confounded by the rule change: do NOT use them to judge d2's two lines. If the coach wants d2, port only the two lines onto the current development-branch (d1-on-offer) and measure there.
