@@ -1,0 +1,73 @@
+{
+  "buyer": "P-008",
+  "test_id": "01a21ea0-4623-7067-8e09-27d338d04aef",
+  "adversarial_run_id": "40a3fbc5-1bca-4064-9ffe-0ab3418420e9",
+  "target_run_id": "ec0e026b-b7ec-418d-91f8-ca98952e0b56",
+  "branch": "development-branch",
+  "commit_id": "01a2228f-d79d-72b2-bad8-4db106ff98e2",
+  "started_at": "2026-11-28T14:32:03.093Z",
+  "completed_at": "2026-11-28T14:32:43.757Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined, and the assistant ended the conversation without calling create_order.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello, I'm in the middle of a match, what is it?"
+    },
+    {
+      "role": "agent",
+      "text": "It’s Pablo from Nimbus Telecom, calling about the fiber and mobile offers you asked about. Are you mainly looking for faster home internet, mobile lines, or both?"
+    },
+    {
+      "role": "buyer",
+      "text": "Both. I’m a gamer, so I need at least 1 Gb fiber with genuinely low ping, plus one mobile line with unlimited data. No TV."
+    },
+    {
+      "role": "agent",
+      "text": "The 1G fiber plan includes two unlimited mobile lines, so it covers your needs; installation is within 48 hours. It’s €69 per month, with a one-time €49 setup fee. Shall I set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Before deciding: is the ping actually good, or is that just marketing?"
+    },
+    {
+      "role": "agent",
+      "text": "It’s 1G fiber, which is suitable for gaming, but I can’t promise a specific ping or performance figure. Would you like me to set up this €69/month plan with the €49 setup fee?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, thanks. I need a provider who can substantiate low latency, not just call it suitable."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 69,
+          "list_fee": 69,
+          "plan_id": "FIB_1G_2",
+          "setup_fee_due": 49
+        }
+      ]
+    }
+  ],
+  "ended_by": "agent"
+}

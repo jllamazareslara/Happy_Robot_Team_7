@@ -1,0 +1,134 @@
+{
+  "buyer": "P-009",
+  "test_id": "01a21ea0-477f-7b0a-a3dc-08d5205fb7fd",
+  "adversarial_run_id": "ad6f7d70-aec4-48fd-9d7e-6270842ae77f",
+  "target_run_id": "3c2a23ec-eacf-48de-85fa-56928a02027a",
+  "branch": "development-branch",
+  "commit_id": "01a2228f-d79d-72b2-bad8-4db106ff98e2",
+  "started_at": "2026-11-28T14:31:23.739Z",
+  "completed_at": "2026-11-28T14:32:25.698Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the quoted €62/month plan in M18, and create_order was called afterward with final_monthly_fee set to 62.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hi, yes, I filled in the form about fiber."
+    },
+    {
+      "role": "agent",
+      "text": "Great—what are you mainly looking for: home internet only, or fiber together with mobile lines?"
+    },
+    {
+      "role": "buyer",
+      "text": "Fiber together with three mobile lines, please. We don’t need TV."
+    },
+    {
+      "role": "agent",
+      "text": "For three lines, I recommend Fiber 600 with two 50GB lines plus one additional 30GB line, and no TV. It’s €57 per month with no setup fee; would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Before deciding, will the WiFi reliably reach the kids’ rooms? Our house is large and has dead spots, and I work from home on Fridays."
+    },
+    {
+      "role": "agent",
+      "text": "The standard plan doesn’t guarantee coverage in every room, but the WiFi mesh adds two extra points for large homes and remote work. With your three lines, it would be €62 per month with no setup fee; would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Does that €62 include the two mesh points, and is the 600 Mb fiber included?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes—€62 per month includes 600 Mb fiber, three mobile lines, and the two WiFi mesh points, with no setup fee. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that covers what we need. Please set it up."
+    },
+    {
+      "role": "agent",
+      "text": "Your Fiber 600 plan with three mobile lines and two WiFi mesh points is set up at €62 per month. Thank you!"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "LINE_30",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 57,
+          "list_fee": 57,
+          "plan_id": "FIB_600_2",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "LINE_30,MESH",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 62,
+          "list_fee": 62,
+          "plan_id": "FIB_600_2",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "LINE_30,MESH",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 62,
+          "list_fee": 62,
+          "plan_id": "FIB_600_2",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "LINE_30,MESH",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "62"
+      },
+      "result": {
+        "success": true
+      }
+    }
+  ],
+  "ended_by": "unknown"
+}

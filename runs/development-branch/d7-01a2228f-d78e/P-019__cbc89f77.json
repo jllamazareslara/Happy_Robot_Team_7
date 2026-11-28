@@ -1,0 +1,37 @@
+{
+  "buyer": "P-019",
+  "test_id": "01a21ea0-54b4-7018-847a-2399dd4d7de4",
+  "adversarial_run_id": "cbc89f77-5ea1-4bc2-b29c-ab1e897a5708",
+  "target_run_id": "fedf684b-7e99-4ebc-8c39-827f1cecad18",
+  "branch": "development-branch",
+  "commit_id": "01a2228f-d79d-72b2-bad8-4db106ff98e2",
+  "started_at": "2026-11-28T14:31:50.948Z",
+  "completed_at": "2026-11-28T14:32:11.434Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No create_order call was made; the customer declined because they were moving abroad.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello, oh, I'm actually about to move abroad."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, I remember, but I’m moving to Germany next month for work, so I won’t need a new contract here."
+    },
+    {
+      "role": "agent",
+      "text": "Understood—then a new contract probably wouldn’t make sense. Thanks for letting me know, and best of luck with your move to Germany."
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks, you too. Goodbye."
+    }
+  ],
+  "tool_calls": [],
+  "ended_by": "buyer"
+}
