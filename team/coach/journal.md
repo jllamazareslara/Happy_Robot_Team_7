@@ -123,3 +123,9 @@ champion: symbol_share 0.48, long_share 0.04, lang_mismatch 0.0, proactive_close
 result:   pass 1, 19 of 20 public (P-012 still running): +295 EUR vs champion (P 0.59), close rate 57% -> 53%. Soft skills: symbol_share 0.48 -> 0.00, proactive_close 0.00 -> 0.90, long turns and language unchanged.
 break:    P-004: create_order with final_monthly_fee "15 euros a month" -> platform type error -> no sale, Northstar failed. The spoken-number rule leaked into the tool arguments. The new soft-skill veto did not fire (soft skills improved); the guardrail check did, as designed.
 fix:      add "this applies to what you say; tool arguments always use plain numbers (for example final_monthly_fee 15)". Not measured: no time for 3 passes before 15:30. Recommended as the first change after the event, or for the team to decide.
+
+## 15:36 · coach-8-voice-followup on d7 (Pablo's request, after the 15:30 cut-off)
+why:      d7 (PR #7, merge 01a2228f-d78e) is the new champion and the best so far. Pablo asked to add the two coach-7 ideas on top: no written symbols, light follow-up questions. Expected to move tone/UX, not EUR or conversion: judged by gate v2-ni (non-inferiority + soft-skill expectations).
+change:   one paragraph before "You are calling the customer.": spoken prices/numbers in speech only, tool arguments always plain numbers (the coach-7 P-004 fix); light follow-up (one short check-in after answers; after the order confirm, next step, ask once if anything else; one question at a time, no repeats, no push, never a second order). Commit 01a22292-a08b.
+note:     development-branch shows 1 uncommitted change (seen 15:33): must be discarded or committed before the 15:55 merge/deploy.
+runs:     pass 1 only (time), ids in runs/coach-8-voice-followup/01a22292-a08b/pass1-launched.txt. 1 pass can only catch breaks and show the soft-skill move; it cannot prove EUR non-inferiority.
