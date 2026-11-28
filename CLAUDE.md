@@ -29,6 +29,7 @@ The HappyRobot MCP tools are named `mcp__happyrobot__*` or `mcp__claude_ai_Happy
 
 ## Rules for any Claude session in this repo
 - Check the org with `get_connection_info` before any change: it must be "Hackathon Nov 28 - Team 07".
+- Runs use the branch's **uncommitted** edits and are tagged with the *next* commit id, so never edit a branch while its runs are in flight, and select runs by branch + time window, not by commit id alone (a run can even carry another member's commit id).
 - The coach (`/coach`, see `coach/CLAUDE.md`) is the only one that brings changes into `development-branch`, always through a pull request a human approves. It runs in one session only; don't start a second one.
 - Members work only on their own HappyRobot branch; the coach works only on `coach-*` branches. Never edit `development-branch` directly. Never touch `zz-scorer-public-…`.
 - Change only the agent's prompt, initial message and tool descriptions. Never the names or parameters of `get_catalog`, `price_quote`, `create_order`. Never the 20 public tests.
