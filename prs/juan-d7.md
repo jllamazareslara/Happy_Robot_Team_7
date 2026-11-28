@@ -30,7 +30,7 @@ This is a replacement of the deployed text, not a small edit: the prompt and the
 
 ## Regressions and risks
 - P-002, P-008 and P-013 still sell 0, as in every version (exact TV channel list, latency).
-- 10 of 40 d7 runs ended `inconclusive` (platform, counts 0), the same rate as the deployed batch (10 of 60 is lower: 17% vs 25%), so d7's number is if anything held down by them.
+- 8 of 40 d7 runs ended `inconclusive` (platform result, counts 0): P-001, P-002, P-005, P-013, P-014, P-016 and P-019 x2. The deployed batch has 10 of 60. Three of the eight are buyers who never buy (P-005, P-019), so the cost to d7 is at most P-001, P-014 and P-016 in one run each.
 - The tool descriptions change back to Pablo's v1 wording; Javier's offer-selection wording is dropped. That is a bundled change: the gain cannot be split between base, d2 and facts beyond the d5/d6/d7 comparison above.
 
 ## What we don't know
