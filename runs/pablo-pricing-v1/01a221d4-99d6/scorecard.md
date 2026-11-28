@@ -1,6 +1,7 @@
 # Scorecard · runs/pablo-pricing-v1/01a221d4-99d6
 
-**EUR per pass (mean per buyer, summed): 6367.2** of an estimated ceiling of 11775.6 for these buyers.
+**EUR per pass, public buyers only (mean per buyer, summed): 6367.2** of an estimated ceiling of 11775.6 for these buyers.
+No held-out runs in this batch.
 
 | Buyer | Runs | Orders | Valid sales | Mean EUR | Best EUR | Discount leak | Setup leak | Why not valid |
 |---|---|---|---|---|---|---|---|---|

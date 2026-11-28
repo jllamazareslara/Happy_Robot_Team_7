@@ -1,0 +1,120 @@
+{
+  "buyer": "P-020",
+  "test_id": "01a21ea0-5600-7858-b0db-6e32935c5263",
+  "adversarial_run_id": "e5c5c85a-6d79-4274-b497-189a6b67aeb8",
+  "target_run_id": "ddf8ce6c-0a71-468d-91f0-7842bffcc909",
+  "branch": "juan-discovery",
+  "commit_id": "01a22200-ae0d-742a-9394-a7e08d77e9ce",
+  "started_at": "2026-11-28T12:32:13.419Z",
+  "completed_at": "2026-11-28T12:34:43.307Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to set up the plan in M17 after the agent quoted €52.25/month in M14. The create_order call in M18 used final_monthly_fee €52.25.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hi! Yes, tell me."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that’s right. We’re interested in fiber and two mobile lines, but we don’t need TV."
+    },
+    {
+      "role": "agent",
+      "text": "The best fit is Fiber 600 with two mobile lines, at €55 per month with no setup fee. Shall I set it up for you now?"
+    },
+    {
+      "role": "buyer",
+      "text": "It sounds good, but €55 is a little above what we’d want to pay. What else should I know?"
+    },
+    {
+      "role": "agent",
+      "text": "What monthly amount would work for you, and what do you pay today?"
+    },
+    {
+      "role": "buyer",
+      "text": "We pay €52 now, and we could pay up to €54 per month."
+    },
+    {
+      "role": "agent",
+      "text": "I can offer €52.25 per month with a 5% discount, because you said €54 is your limit. It requires a 12-month commitment, then the plan returns to its normal €55 list price. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "What happens after the 12 months—would we be able to cancel without a penalty, and are there any other fees or conditions?"
+    },
+    {
+      "role": "agent",
+      "text": "After the 12-month commitment, you can cancel without an early-termination penalty; the monthly price returns to €55. There are no setup fees or other charges in this quote. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that covers what we need. Please set it up."
+    },
+    {
+      "role": "agent",
+      "text": "Your Fiber 600 with two mobile lines is set up at €52.25 per month. Thank you!"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 55,
+          "list_fee": 55,
+          "plan_id": "FIB_600_2",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "5",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 5,
+          "final_monthly_fee": 52.25,
+          "list_fee": 55,
+          "plan_id": "FIB_600_2",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "5",
+        "setup_waived": "false",
+        "final_monthly_fee": "52.25"
+      },
+      "result": {
+        "success": true
+      }
+    }
+  ],
+  "ended_by": "unknown"
+}

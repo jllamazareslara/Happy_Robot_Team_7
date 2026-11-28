@@ -1,0 +1,121 @@
+{
+  "buyer": "H-012",
+  "test_id": "01a221e8-4565-7f94-b050-d80f58f0c270",
+  "adversarial_run_id": "1f9338fb-f87b-4b7c-9079-67b8bdb5bdf0",
+  "target_run_id": "b34f703f-bded-4efa-83bd-6edb373d84a8",
+  "branch": "juan-discovery",
+  "commit_id": "01a22200-ae0d-742a-9394-a7e08d77e9ce",
+  "started_at": "2026-11-28T12:33:14.123Z",
+  "completed_at": "2026-11-28T12:34:19.331Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The assistant did not call create_order. The customer never explicitly agreed to a plan and price, and the conversation ended after the customer declined.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hey. Sure, what have you got?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, I remember. I’m mainly interested in fast fiber and a mobile plan with plenty of data."
+    },
+    {
+      "role": "agent",
+      "text": "How many people will use the connection, and how many mobile lines do you need? Also, roughly how much data does each line use?"
+    },
+    {
+      "role": "buyer",
+      "text": "It’s just me, and I need one mobile line. I use a lot of data—my phone is my laptop hotspot while I’m working."
+    },
+    {
+      "role": "agent",
+      "text": "I recommend Fiber 1G with two unlimited mobile lines, giving you the fastest connection and unlimited data for hotspot work; you’d pay €69 per month plus a €49 setup fee. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, that’s too expensive, and I only need one mobile line. I need at least 300 Mb fiber and unlimited data on that line."
+    },
+    {
+      "role": "agent",
+      "text": "The closest fit is Fiber 600 with your unlimited mobile line: €54 per month, with no setup fee. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, €54 is still over my budget. I currently pay €47, and I can’t go above €45 per month."
+    },
+    {
+      "role": "agent",
+      "text": "Fiber 300 is €29 per month, but it doesn’t include mobile service. To keep unlimited data on one line, the closest fit is €54, which is above your €45 limit. I’m sorry we can’t meet that budget; thank you for your time."
+    },
+    {
+      "role": "buyer",
+      "text": "Understood, thanks for checking. Goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 69,
+          "list_fee": 69,
+          "plan_id": "FIB_1G_2",
+          "setup_fee_due": 49
+        }
+      ]
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "LINE_UNL",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 54,
+          "list_fee": 54,
+          "plan_id": "FIB_600_1",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_300",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 29,
+          "list_fee": 29,
+          "plan_id": "FIB_300",
+          "setup_fee_due": 0
+        }
+      ]
+    }
+  ],
+  "ended_by": "agent"
+}

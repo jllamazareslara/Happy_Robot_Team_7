@@ -1,6 +1,9 @@
 {
  "eur_per_pass": 6367.2,
  "ceiling_for_these_buyers": 11775.6,
+ "holdout_eur_per_pass": 0.0,
+ "holdout_ceiling": 0,
+ "holdout_buyers": 0,
  "buyers": {
   "P-001": {
    "n": 3,

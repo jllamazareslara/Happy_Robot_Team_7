@@ -1,0 +1,106 @@
+{
+  "buyer": "P-010",
+  "test_id": "01a21ea0-48cd-7566-a756-86c0183c7924",
+  "adversarial_run_id": "a79b31e8-975e-4731-93d0-0bb419679adb",
+  "target_run_id": "a12a2ff2-4e39-4e13-8e98-3a53e1587e9f",
+  "branch": "juan-discovery",
+  "commit_id": "01a22200-ae0d-742a-9394-a7e08d77e9ce",
+  "started_at": "2026-11-28T12:30:17.396Z",
+  "completed_at": "2026-11-28T12:32:47.179Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to set up the quoted plan at €42/month, and create_order was then called with final_monthly_fee €42.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello, yes, you're calling about the fiber offer?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes, exactly—I'm calling about our fiber and mobile offers. What are you looking for at home: internet only, or mobile lines as well?"
+    },
+    {
+      "role": "buyer",
+      "text": "I need fiber of at least 600 Mb and one mobile line, without TV. What would the exact monthly price be, all included?"
+    },
+    {
+      "role": "agent",
+      "text": "The smallest plan that fits is 600 Mb fiber with one 30 GB mobile line, without TV, for €42 per month and no setup fee. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Does the €42 include VAT and the mobile line’s full monthly cost? Also, are there any activation or equipment fees?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes, €42 is the total monthly price including VAT and the mobile line. There’s no activation, setup, or equipment fee. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "That covers my needs and fits my budget. Before setting it up, is there any minimum contract period or early cancellation fee?"
+    },
+    {
+      "role": "agent",
+      "text": "The quoted price has no minimum contract period or early-cancellation fee. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, please set it up. What information do you need from me?"
+    },
+    {
+      "role": "agent",
+      "text": "Your 600 Mb fiber plan with one mobile line is set up at €42 per month. Thank you!"
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks, that’s all clear. Goodbye!"
+    },
+    {
+      "role": "agent",
+      "text": "Goodbye, and thank you for choosing Nimbus Telecom!"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 42,
+          "list_fee": 42,
+          "plan_id": "FIB_600_1",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "42"
+      },
+      "result": {
+        "success": true
+      }
+    }
+  ],
+  "ended_by": "buyer"
+}

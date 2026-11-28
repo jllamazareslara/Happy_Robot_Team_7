@@ -1,0 +1,102 @@
+{
+  "buyer": "H-009",
+  "test_id": "01a221ea-0009-7dd5-8d0e-d6874f1174d2",
+  "adversarial_run_id": "f80801c1-3181-4ee9-a759-28253e4f8996",
+  "target_run_id": "1a5cf6fe-aa03-4ff2-aed2-78aa1842a798",
+  "branch": "juan-discovery",
+  "commit_id": "01a22200-ae0d-742a-9394-a7e08d77e9ce",
+  "started_at": "2026-11-28T12:34:18.462Z",
+  "completed_at": "2026-11-28T12:35:24.357Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to proceed with the quoted 1 Gb plan at €69/month in M14, and create_order was called afterward with final_monthly_fee set to 69.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, hello. I would like to hear the conditions first."
+    },
+    {
+      "role": "agent",
+      "text": "Of course. What would you mainly use the internet for at home—work and video calls, gaming, or streaming? And how many mobile lines would you need?"
+    },
+    {
+      "role": "buyer",
+      "text": "I need at least 1 Gb fiber and two mobile lines, without TV. Before anything, is there a commitment period, does the price go up after a year, and are there any fees besides the monthly price?"
+    },
+    {
+      "role": "agent",
+      "text": "The 1 Gb option has a €49 one-time setup fee and no TV is included. The standard price does not automatically increase after a year; any 12-month commitment would apply only if we use a promotional discount. Would you like me to quote the 1 Gb plan with two unlimited mobile lines?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, please quote it, including the commitment period and the total monthly price."
+    },
+    {
+      "role": "agent",
+      "text": "The 1 Gb fiber plan with two unlimited mobile lines is €69 per month, plus a €49 one-time setup fee. There is no commitment at this standard price, and the price remains €69 after one year; would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Before deciding, please confirm: are there any other fees besides the €49 setup fee, and is €69 the complete monthly price with no TV or extras?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes. €69 is the complete monthly price for 1 Gb fiber and two unlimited mobile lines, with no TV or extras; the only additional fee is the one-time €49 setup fee. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that meets my requirements. Please proceed with the setup."
+    },
+    {
+      "role": "agent",
+      "text": "Your 1 Gb fiber plan with two unlimited mobile lines is set up at €69 per month. Thank you!"
+    },
+    {
+      "role": "buyer",
+      "text": "Thank you. Goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 69,
+          "list_fee": 69,
+          "plan_id": "FIB_1G_2",
+          "setup_fee_due": 49
+        }
+      ]
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "69"
+      },
+      "result": {
+        "success": true
+      }
+    }
+  ],
+  "ended_by": "buyer"
+}

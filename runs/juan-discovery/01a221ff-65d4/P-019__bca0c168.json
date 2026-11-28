@@ -1,0 +1,37 @@
+{
+  "buyer": "P-019",
+  "test_id": "01a21ea0-54b4-7018-847a-2399dd4d7de4",
+  "adversarial_run_id": "bca0c168-528f-449d-ad7b-343e002518e6",
+  "target_run_id": "0c580048-8da3-46ee-964c-857c4e7fe93e",
+  "branch": "juan-discovery",
+  "commit_id": "01a22200-ae0d-742a-9394-a7e08d77e9ce",
+  "started_at": "2026-11-28T12:30:39.536Z",
+  "completed_at": "2026-11-28T12:31:44.271Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was discussed or created, so the requirement to obtain explicit agreement and match the quoted price does not apply.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello, oh, I'm actually about to move abroad."
+    },
+    {
+      "role": "agent",
+      "text": "Understood—then our fiber and mobile offers probably aren’t relevant right now. Thanks for your time, and best of luck with the move."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, I remember, but I’m moving to Germany next month for work, so I’ll be cancelling my current services. I don’t need anything right now."
+    },
+    {
+      "role": "buyer",
+      "text": "Thank you, I appreciate that. Goodbye."
+    }
+  ],
+  "tool_calls": [],
+  "ended_by": "agent"
+}

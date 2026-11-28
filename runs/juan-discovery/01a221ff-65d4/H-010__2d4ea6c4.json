@@ -1,0 +1,90 @@
+{
+  "buyer": "H-010",
+  "test_id": "01a221ea-02b8-73a3-8e31-1619d5ba251f",
+  "adversarial_run_id": "2d4ea6c4-e8c5-4da3-bb21-e60e06036d24",
+  "target_run_id": "e1e69eaa-3cc2-4914-84f3-bd01d4a6232b",
+  "branch": "juan-discovery",
+  "commit_id": "01a22200-ae0d-742a-9394-a7e08d77e9ce",
+  "started_at": "2026-11-28T12:31:02.489Z",
+  "completed_at": "2026-11-28T12:32:07.670Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined to contract without knowing the permanence terms, and no create_order call was made.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hola, sí, dejé mi número en la web. ¿Quién llama?"
+    },
+    {
+      "role": "buyer",
+      "text": "Hola, Pablo. Sí, me interesa una oferta de fibra y móvil, pero no entiendo bien el inglés. ¿Puedes hablarme en español, por favor?"
+    },
+    {
+      "role": "agent",
+      "text": "Claro, soy Pablo, asesor de Nimbus Telecom. ¿Cuántas personas usarían internet en casa y cuántas líneas móviles necesitan?"
+    },
+    {
+      "role": "buyer",
+      "text": "Seríamos una persona en casa y necesito una línea móvil. Trabajo desde casa y necesito al menos 600 Mb. Además, el piso es grande y tiene paredes gruesas: ¿el WiFi llega bien a todas las habitaciones, especialmente al dormitorio?"
+    },
+    {
+      "role": "agent",
+      "text": "Para teletrabajar con 600 Mb y una línea móvil, te recomiendo Fibra 600 + 1 línea, con WiFi mesh de dos puntos para mejorar la cobertura en el dormitorio. Son 47 € al mes, sin cuota de instalación. ¿Quieres que lo dejemos contratado ahora?"
+    },
+    {
+      "role": "buyer",
+      "text": "¿Los dos puntos WiFi mesh están incluidos en esos 47 € al mes y no hay permanencia ni costes adicionales?"
+    },
+    {
+      "role": "agent",
+      "text": "Sí, los dos puntos mesh están incluidos en los 47 € al mes y no hay cuota de instalación. Sobre la permanencia, déjame confirmarlo antes de asegurártelo; ¿quieres que lo contratemos ahora?"
+    },
+    {
+      "role": "buyer",
+      "text": "Antes de decidir, necesito saber si hay permanencia y confirmar que no incluye televisión ni cargos adicionales. ¿Puedes comprobarlo?"
+    },
+    {
+      "role": "agent",
+      "text": "El catálogo confirma que no incluye televisión: el pack de TV es opcional. Tampoco aparecen cargos adicionales ni cuota de instalación; sin embargo, no especifica la permanencia, así que no puedo confirmarte que sea sin permanencia. ¿Quieres contratarlo con esa condición pendiente de confirmación?"
+    },
+    {
+      "role": "buyer",
+      "text": "No puedo contratarlo sin conocer la permanencia. Gracias por la información."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "MESH",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 47,
+          "list_fee": 47,
+          "plan_id": "FIB_600_1",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    }
+  ],
+  "ended_by": "buyer"
+}

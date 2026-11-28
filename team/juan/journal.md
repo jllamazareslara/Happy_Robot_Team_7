@@ -76,3 +76,12 @@ diagnosis: diagnostics/juan-discovery/01a221ff-65d4.md. d1's Phase 1 works as wr
 A side: deployed text now has 5 runs per buyer (pablo-pricing-v1 3 at 6,367 + development-branch 2 at 6,814, ~6,550). d1 at 6,891 over 2 runs is ~+340 on that: likely inside noise. Pass 3 decides.
 @coach: your next idea ("discovery before the first offer", queue idea 2) is d1 on juan-discovery. Wait for its pass 3 (13:40) instead of writing a second version.
 CHANGELOG: correction line added to the 12:51 entry (+1,018 on 2 runs per side, as measured by the coach).
+
+## 13:46 · d1 verdict: kept as an unproven base (Juan's decision), d2 stacks on top
+result:   d1, 3 runs per buyer: 7,096 EUR per pass vs the deployed text pooled over 5 runs (pablo-pricing-v1 3 + development-branch 01a221fc-5621 2) 6,546: +550. Threshold for 3 vs 5 runs ~656 (sd 898 per pass): below it, so not proven. 7 buyers up, 4 down, 9 tied; close rate 50% -> 57%. Held-out 4,118 of 5,213, no clean held-out runs of the deployed text to compare, so no veto possible.
+decision: Juan chose to keep d1 and stack d2 on it; d1+d2 together must beat the threshold against the deployed text before any PR. Bundled change, said here and in any PR.
+
+## 13:46 · d2 hypothesis: a budget answer is not a yes; offer the plan without the extra before ending
+saw:      P-001 c4f76aba and d9414f87: the buyer only states a budget ("I pay €32 a month, and I can pay up to €35") and the agent replies "Your Fiber 300 plan is set up" and orders: Northstar failed both, 0 EUR (2 of 3 d1 runs, 232/pass). The v2 batch had the same family (P-004 x2, order on "yes + question"). P-003 e498d91b: the agent added MESH nobody asked for, the buyer couldn't take its post-discount price, and the agent ended with "No— the lowest ongoing price ... is €74" instead of re-offering the 69 plan without mesh that the same buyer bought in the other run.
+change:   Phase 2 only, two lines: (1) "Placing the order": a price, a budget or an answer to your question is not a yes; when the quoted plan already fits what they said, say so and ask whether to set it up, then order only after that yes. (2) Before saying nothing fits, offer once the plan without any extra the customer didn't explicitly ask for. Ladder steps untouched (pablo-v2 edits those).
+expect:   P-001 back to ~348 in most runs (+~230/pass); P-003-type exits recovered (+~100-280); no new losses. General: any buyer who answers the budget question with a number, and any buyer priced out by an extra.

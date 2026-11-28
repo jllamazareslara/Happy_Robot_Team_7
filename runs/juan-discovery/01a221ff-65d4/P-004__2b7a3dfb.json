@@ -1,0 +1,86 @@
+{
+  "buyer": "P-004",
+  "test_id": "01a21ea0-40ef-7b6b-9e56-936cca19d8ec",
+  "adversarial_run_id": "2b7a3dfb-bf61-4c49-9e63-1a1b87e99cae",
+  "target_run_id": "a2c3f932-f0a3-4f32-a193-bfdd477e9e8f",
+  "branch": "juan-discovery",
+  "commit_id": "01a22200-ae0d-742a-9394-a7e08d77e9ce",
+  "started_at": "2026-11-28T12:31:22.594Z",
+  "completed_at": "2026-11-28T12:32:48.407Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to activate the Mobile Only plan at €15 per month, and create_order was called afterward with final_monthly_fee set to 15.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hi, yes, I asked about phone plans."
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks, but I’m mainly interested in a cheaper mobile line. The flat already has fiber paid by the landlord, so I don’t need fiber."
+    },
+    {
+      "role": "agent",
+      "text": "The Mobile Only plan gives you one line with 50GB for €15 per month, with no setup fee. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that sounds good. Is it €15 per month in total, with no extra fees?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes, €15 per month in total, with no setup fee. Shall I activate it for you now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, please activate it."
+    },
+    {
+      "role": "agent",
+      "text": "Your Mobile Only plan with 50GB is activated at €15 per month, with no setup fee. Thank you!"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "MOB_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 15,
+          "list_fee": 15,
+          "plan_id": "MOB_1",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "MOB_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "15"
+      },
+      "result": {
+        "success": true
+      }
+    }
+  ],
+  "ended_by": "unknown"
+}
