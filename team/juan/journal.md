@@ -47,3 +47,7 @@ result:   H-006 v2 and H-011 v2 sell in 2 of 2 baseline runs: guard only. H-006 
 set:      13 held-out on juan-discovery. Discriminating: H-001, H-002, H-003, H-004, H-008, H-009, H-010, H-012 (baseline leaves EUR). Guards (baseline already at or near best, or ceiling 0): H-005, H-006, H-007, H-011, H-013.
 caution:  held-out per pass with the same agent text came out 2971 vs 1999 on two branches: the veto needs its noise measured (`score.py --noise` on both dirs, 'held-out' section) before it blocks a change.
 next:     first discovery change on juan-discovery, judged on the public 20 (3 runs per buyer), held-out as veto.
+
+## 12:51 · v2 merged and deployed (PR #1, Pablo v1)
+change:   PR #1 pablo-pricing-v1 -> development-branch merged (merge commit 01a221fc-5618) and deployed to development (Deployment 7e6d26c, published; branch head = deployment). Team decision (Juan), merged before the pr-reviewer report finished; its report goes to prs/1__review.md when done.
+next:     confirmation pass of the 20 public buyers on development-branch (launched 12:52). @coach: development-branch is now v2; compare coach-2-quote against this, and rebase coach branches.
