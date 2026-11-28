@@ -28,7 +28,9 @@ Keyword buckets over the "Why" column, so they're approximate. Each run counts o
 - **Ask for the decision anyway:** refused (`pablo-pricing-v1` P-002 `2aedd71d`).
 - **Order on the buyer's conditional yes** ("if the lineup includes our series channels, place the order"): the Northstar judge says *not* ordering is correct (`integrated-01a221e3` P-013 `a708eccd`, grade passed).
 
-Unless the facts change, treat these two buyers (2,017 EUR per pass) as out of reach. Don't count them as a target when sizing a change. The biggest loss we can still fix is the second row: facts that exist but go unanswered.
+**Still untested:** giving "no commitment on base plans" as the *answer* to the channel question ("if the channels aren't what you watch, you can leave without a penalty"), then asking once for the decision. That's `coach/PLAN.md` step 3 (Candidate B). In 4 runs Pablo said "no commitment", but 3 of them said it in the first quote, before the channel question (`javier-strategy-test` `fc2d54cf` and `c5142506`, `integrated-01a221e3` `903a1caf`), and one buried it among hedges (`offer-selection` P-013 `af9bfc4c`). Caveat: the facts say "no commitment on base plans" and say nothing about extras like TV_PACK, so the answer must not promise more than that.
+
+Until Candidate B is measured, size changes without these two buyers (2,017 EUR per pass). If B fails, they're out of reach without channel facts. The other big fixable loss is the second row: facts that exist but go unanswered. It's rare on branches with a facts section (`coach-3` 1 of 17 lost runs) and still shows up on `offer-selection` (4 of 15), the base of the deployed text.
 
 ## Folders done
 
