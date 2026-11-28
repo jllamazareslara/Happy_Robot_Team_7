@@ -18,6 +18,12 @@ flowchart LR
     M -->|everyone rebases| H
 ```
 
+## The coach orchestrates (updated 12:00)
+
+One coach session reads the tests of every branch, ranks what works, rewrites the best idea in general terms on a `coach-*` branch, measures it against `development-branch`, and opens a pull request with the change, the reason and the evidence. The `pr-reviewer` agent then writes an independent report with a confidence level (`prs/<number>__review.md`). **A human approves the PR in HappyRobot; only then does the coach merge and deploy.** Full loop: [coach/CLAUDE.md](coach/CLAUDE.md).
+
+Where this section and the rules below disagree (rules 4 and 7), this section wins: `/watch` per person is now optional, because the coach collects every branch.
+
 ## The rules
 
 1. **One branch per person in HappyRobot**, forked from `development-branch`: `juan-<topic>`, `javier-<topic>`, `pablo-<topic>`. Nobody edits `development-branch` directly, and nobody touches `zz-scorer-public-…` (the organizers').

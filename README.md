@@ -2,7 +2,7 @@
 
 ## Team 07: do this before you start (2 minutes)
 
-Your tests and changes in HappyRobot only reach this repo if `/watch` is running in your Claude Code session. Without it, the rest of the team and the repo steward can't see your work.
+The coach (one session, `/loop 10m /coach`, see [coach/CLAUDE.md](coach/CLAUDE.md)) collects the tests of every branch and opens pull requests into `development-branch` for us to approve. Running `/watch` on your own branch is optional: it gets your results into the repo every 5 minutes instead of waiting for the coach's next cycle.
 
 1. Get the latest repo: `git pull`
 2. In HappyRobot, create your own branch from `development-branch`: `juan-<topic>`, `javier-<topic>` or `pablo-<topic>`.

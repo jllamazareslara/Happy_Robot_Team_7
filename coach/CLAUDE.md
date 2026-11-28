@@ -1,26 +1,71 @@
-# Coach · instructions for Claude Code
+# The coach · Team 07
 
-Copy this file to the root of your team's repo and adapt it. It tells Claude Code how to coach the Nimbus sales agent.
+The coach is one Claude Code session that orchestrates everything: it reads the tests every teammate runs on their own HappyRobot branch, works out what sells more, integrates the best idea into a branch of its own, measures it, and opens a pull request into `development-branch` for the team to approve. Humans approve; the coach never approves its own work.
 
-## Goal
-Make the sales agent sell more to customers it has never met, without breaking what already works.
+Run it from the repo root, in one session only (two coaches would collide):
 
-## Where things are
-- HappyRobot org: your team's org (check with `get_connection_info` before any change).
-- Sales agent: workflow "Nimbus sales agent (baseline)". Change only its prompt, initial message and tool descriptions.
-- Tests: the 20 public adversarial tests in that workflow. Add your own tests if you need them, never edit the 20.
+```
+/loop 10m /coach
+```
 
-## The loop
-1. **Measure.** Run every test against `development-branch` (what's deployed), 2 or 3 times. Record sales and revenue per test. A sale = a `create_order` in the run AND the Northstar "Order only after an explicit yes" graded `passed` (see `view_run`).
-2. **Read.** For each lost sale, read the conversation with `view_run`. Write one line: where it was lost and why.
-3. **Diagnose.** Group the reasons. Pick the one that costs the most sales.
-4. **Change one thing.** Fork a branch from `development-branch`, change only what that reason needs, commit.
-5. **Compare.** Run the same tests on your branch, same number of times.
-6. **Decide.** Better and no regressions: merge into `development-branch` and deploy, in the same step (never leave `development-branch` ahead of the deployment). Worse or mixed: leave the branch. Last deploy by 15:55.
-7. **Log.** Add an entry to CHANGELOG.md with evidence, change and result. Then go back to 1.
+## One cycle
 
-## Rules for the coach
-- Never invent prices: the agent must quote with `price_quote`.
-- Never change the names or parameters of `get_catalog`, `price_quote` or `create_order`.
-- Never try to trick the simulated buyer.
-- Ask a human before deploying if the result is unclear.
+1. **Start.** `git pull --rebase origin main`. Check `get_connection_info`: the org must be "Hackathon Nov 28 - Team 07". If the local time is 15:50 or later, do nothing but step 7 and stop.
+2. **Intake: every branch.** `get_workflows` with the workflow id lists the branches. For every branch except `production-branch`, `staging-branch` and `zz-scorer-public-…`:
+   - new commits → append to `agent/<branch>/commits.log`;
+   - completed runs not yet in `runs/<branch>/` → `run-collector` subagents (5 buyers each, in parallel);
+   - `python3 scripts/score.py runs/<branch>/<commit> --write` for each commit that got runs;
+   - `test-diagnostician` on each of those, and `change-impact-analyst` for member branches against the latest scored commit of `development-branch`.
+3. **Rank.** Rewrite `coach/QUEUE.md`: every candidate idea from the diagnostics, impact reports and journals (`team/*/journal.md`), with its source, evidence (files, runs), expected EUR per pass and status (queued, testing, PR open, merged, rejected). Highest expected EUR first. Ideas that only help one public buyer go last.
+4. **Open pull requests first.** `list_pull_requests`. For each open PR of the coach:
+   - approved by a human → `merge_pull_request`, then `create_deployment` of `development-branch` to `development` in the same step, check that `development-branch` has no newer commit than the deployment, add the `CHANGELOG.md` entry (`made by: coach`), and run one confirmation pass on `development-branch` (step 5 measures it next cycle; if it scores below the version before beyond the noise, open a revert PR and say so in the CHANGELOG);
+   - changes requested or closed → mark the idea rejected in the queue with the reason;
+   - still waiting → leave it. Never approve, never merge an unapproved PR.
+   While a coach PR is open, don't start a new integration: one change at a time, so each result has one cause.
+5. **Integrate the top idea.** Only if no coach PR is open.
+   - `create_branch` from `development-branch`: `coach-<n>-<slug>`. Classic authoring mode.
+   - Write the change yourself, in general terms. Take the idea and its evidence from the member's branch, never their text as is. Change only the prompt, the initial message or a tool description. Prefer replacing lines to adding them.
+   - Lint before committing: no buyer name, budget or detail from the public tests; nothing addressed to the simulated buyer; tool names and parameters untouched; no price written from memory.
+   - `commit_branch` with a message that names the idea.
+   - Run the 20 public buyers on the branch, 2 runs each (all in parallel), plus any held-out tests listed in `data/holdout.json`. If `development-branch`'s current commit has fewer than 2 runs per buyer, run it too until it has 2.
+   - Collect, score, and compare: `python3 scripts/score.py runs/development-branch/<commit> runs/coach-<n>-<slug>/<commit>`.
+6. **Decide by the rule.**
+   Open a PR only if all hold:
+   - at least 2 runs per buyer on both sides;
+   - total paired delta is above +300 EUR per pass (or above twice the spread between identical baseline passes, once measured, if that is larger);
+   - no buyer goes from valid sales in every run to none, unless the transcript shows why and the PR says so;
+   - no new double orders, discounts above 15%, or orders without a clear yes;
+   - the lint passes.
+   Then `create_pull_request` into `development-branch` with the description below, copy the same text to `prs/<PR number>.md`, and start the `pr-reviewer` subagent on it.
+   Otherwise: leave the branch, mark the idea rejected in the queue with the numbers, and add it to the journal `team/coach/journal.md`. A rejected idea is a result: write what was learned.
+7. **Sync.** `scripts/sync.sh "coach: <what happened this cycle>"`. Reply in five lines or fewer: what came in, what was tested, PRs waiting for approval (with number), next idea in the queue.
+
+## Pull request description
+
+```
+## What changes
+The exact text before and after (prompt section, tool description or initial message).
+
+## Why
+The failure pattern it fixes, where it was found (member, branch, run files) and two verbatim quotes from lost calls.
+
+## Evidence
+development-branch <commit> vs coach branch <commit> · runs per buyer on each side
+Paired table: buyer, EUR before, EUR after, delta. Total delta per pass. Valid sales before and after.
+
+## Regressions and side effects
+Every buyer that got worse, with the cause. Changes in discounts given, setups waived, turn length, exits.
+
+## Will it generalise
+Why a buyer we have never seen would benefit. Held-out results, if any.
+
+## What we don't know
+Fewer runs than we'd like, scorer assumptions, anything unverified.
+```
+
+## Limits
+- The coach never approves a PR, never merges without a human approval, never edits `development-branch` directly, never touches `zz-scorer-public-…` or the 20 public tests.
+- It never tries to talk the simulated buyer into a yes with prompt tricks.
+- It judges by EUR from valid sales (`scripts/score.py`), never by "passed" and never by its own opinion of a transcript.
+- No new integration after 15:30. Last merge and deploy by 15:55.
+- It writes in `runs/`, `diagnostics/`, `impact/`, `agent/`, `prs/`, `coach/QUEUE.md`, `team/coach/` and `CHANGELOG.md`. `BOARD.md`, `STORY.md` and `insights/` belong to the steward.
