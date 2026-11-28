@@ -104,3 +104,12 @@ saw:      - Buyers follow their script in H-001, 002, 003, 007, 009, 010 (budget
 change:   data/holdout.json now carries a `validation` note per test. H-002, H-003, H-008, H-009 are marked USED (no longer clean held-out).
 expect:   H-003 should move with a Phase 2 fix (smallest step, keep talking after a 30% ask) in my lane. H-002 and H-009 move only with the facts lever.
 next:     fix H-008; repeat baseline x5 for noise; compare score.py with the leaderboard when a deployment exists.
+
+## 12:27 · clean v1 result (60 runs, 3 per buyer, gpt-5.6-luna)
+result:   **6,367.2 EUR/pass** vs baseline 4,886.2 → **+1,481** (7 up, 4 down, 9 tied). Baseline repeat on juan-discovery is 4,397, so the two baseline passes average ~4,640 → v1 ≈ +1,700, beyond the ~1,200 noise floor. 0 audit_failed runs this time (passes run one at a time).
+          Sales in 3/3 runs: P-004, 007, 009, 015, 017, 018. New sales the baseline never made: P-001, P-009 (3/3), P-010, P-011, P-016, P-018 (3/3), P-020 (5% with disclosure).
+          Down vs baseline: P-003 −188, P-006 −116, P-012 −276, P-014 −120 (each 1 losing run of 3; diagnosis pending).
+          Still 0: P-002, P-013 (TV channels), P-008 (1 Gb + 1 line), P-005/P-019 (correct no-sale).
+watch out: one P-020 run walked after hearing the 12-month condition of the 5% discount, so honest disclosure has a cost; and P-018/P-005 had Spanish turns (Juan's language lane).
+tooling: `scripts/score.py` crashes on Windows (cp1252) when a transcript has a non-ASCII byte; run it with `PYTHONUTF8=1`. Not editing the shared script; flagging it here.
+next:     diagnosis + impact running; v2 (`pablo-close`) passes 1–2 running; compare v2 against this clean v1.
