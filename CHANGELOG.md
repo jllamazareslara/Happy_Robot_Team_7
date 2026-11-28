@@ -2,6 +2,12 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## offer-selection · 12:30 · deployed
+made by:  Javier's Claude session on `javier` (commit 01a221ed-661a), rebased as `javier-deploy` (01a22220-a8f7), PR #4, merge commit 01a22220-ccd0; deployed by Javier's request after the team asked for his best version
+evidence: `team/javier/journal.md` 13:05 table: lost sales came from quoting before comparing eligible plans and extras
+change:   prompt "Discover and recommend" section: rule out any option that misses a minimum or includes a ruled-out service, count included lines and data before extras, quote the lowest list-price option that fits. Javier's `price_quote`, `create_order` and `get_catalog` descriptions replace v2's (conflicts resolved to the tested state)
+result:   public 20: 6,670.80 EUR per pass (2 runs per buyer) vs v2 6,367 (3 runs per buyer): +304, inside the ~984 noise. No held-out score for this exact version: held-out runs on `javier`, `javier-v3`, `javier-v2plus` in flight. Risk: it drops v2's tool-description wording; revert by redeploying v2 head 01a221fc-5618
+
 ## v2 · 12:51 · deployed
 made by:  Pablo's Claude session on `pablo-pricing-v1` (member branch, not the coach); merged and deployed by Juan by team decision, before the pr-reviewer report finished
 evidence: baseline patterns 3 and 4 (`diagnostics/development-branch/01a21ea0-6f9a.md`): orders without a `price_quote` (P-018, 2 of 2 runs invalid); discounts at the first objection, with no reason or 12-month commitment (P-003, P-011, P-020)
