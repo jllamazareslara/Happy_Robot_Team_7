@@ -25,6 +25,12 @@ made by:  Juan's Claude session on `juan-d1-rules` (commit 01a22263-e896): d1 as
 evidence: d1 was the best measured text under the old rules (7,096, 3 runs per buyer); the question was whether it still beats the deployed d1-on-offer under the new rules
 result:   6,049 vs 6,519 EUR per pass (3 runs per buyer each side): -470, threshold 720; close rate 52% -> 48%; no discount above 10% · decision: rejected, deployed d1-on-offer stays (`team/juan/journal.md` 15:10)
 
+## d8 · 15:40 · deployed
+made by:  Juan's Claude improvement session on `juan-d8-pass3-fixes` (commit 01a22291-97e1, forked from the deployed d7); PR #8 (`prs/8.md`), approved, merged and deployed by Juan's decision, merge commit 01a22298-efad, deployment 01a22299-0dd4. Not a coach PR; no pr-reviewer report
+evidence: d7's third pass (4,657 EUR): `P-003__1c6fc2f5.json` ordered with the setup fee waived after quoting it unwaived (order not matching the last quote, 0 EUR); `P-015__cf716153.json` lost on "I can't guarantee future prices"; `P-009__866082fe.json` the agent ended the call over mesh installation terms. Also: the organizers' leaderboard showed Team 07 at 3,012 EUR after the d7 deploy
+change:   prompt only, on top of d7: "no other fees" also covers installation and equipment in the quote; a list price is the standard price, not a promotion with an end date; when a detail is missing, say what is known and ask for the decision, never end the call over it; order exactly what was last quoted (quote again before waiving setup or changing the discount)
+result:   one pass, 19 of 20 public buyers: 6,553 EUR, 11 orders, all valid; P-003 and P-015 sold, P-009 inconclusive. **Not proven** (one pass moves by ~880), no control runs. Revert = redeploy 01a2228f-d78e (d7) or 01a2223d-a48a (d1-on-offer)
+
 ## d7 · 15:30 · deployed
 made by:  Juan's Claude improvement session (member branches `juan-d7-d1d2-facts` 01a22275-695a, measured, and `juan-d7-deploy` 01a2228c-86d4, the same text ported onto the dev head); PR #7 (`prs/7.md`), approved, merged and deployed by Juan's decision, merge commit 01a2228f-d78e, deployment 01a22290-0b29. Not a coach PR; no pr-reviewer report
 evidence: d1 alone under the 13:45 rules (`juan-d6-d1-cap10`, 3 passes): 6,622, +103, with 2 orders without a clear yes (P-020, P-004) and 0 of 3 on P-016. d1 + d2 (`juan-d5-d1d2-cap10`, 3 passes): 6,466, -53, no orders without a yes but P-016/P-020 lost because the agent could not say "no commitment" (`P-020__1f7e884e.json`). d7 adds the company facts to d5

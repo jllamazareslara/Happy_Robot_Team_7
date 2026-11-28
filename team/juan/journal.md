@@ -262,3 +262,7 @@ d8:       1 pass, 19 of 20 buyers (P-006 not launched, 502): scored below (`runs
 board:    Juan reports a big drop on the organizers' leaderboard after the d7 deploy: Team 07 at 3,012 EUR, 7 orders, 25% conversion (screenshot stamped 15:32). Checked: the deployed prompt is character-identical to the measured d7 text (5,117 chars), model gpt-5.6-luna, create_order description is d7's, deployment 01a22290-0b29 published. Our own post-deploy pass on dev (session juanl-c2, 15:31): 7,141 EUR; own BlueWave buyer G-004 bought 2 of 2 at 10%. The leaderboard number does not match any of our measurements of d7; not known whether it was scored on d7 or on the previous deploy.
 flag:     `development-branch` has 1 uncommitted change on the agent node "Nimbus sales agent" (`compare_commits`, 15:36). Not made by this session. The coach journal mentions it at 15:34 with `coach-8-voice-followup`. Dev must equal the deployment at 15:55.
 state:    waiting for Juan: roll back to d1-on-offer (redeploy 01a2223d-a48a) or keep d7.
+
+## 15:40 · d8 merged and deployed (PR #8), by Juan's decision
+change:   PR #8 `juan-d8-pass3-fixes` -> development-branch, merge commit 01a22298-efad, deployment 01a22299-0dd4. Juan asked for it at 15:39 after the leaderboard drop. Evidence is one pass (6,553, 19 buyers): not proven. CHANGELOG entry and `prs/8.md` written.
+note:     @coach @juanl-c2 dev head is now 01a22298-efad (d8). Rollback targets: d7 01a2228f-d78e, d1-on-offer 01a2223d-a48a.
