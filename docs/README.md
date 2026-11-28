@@ -8,6 +8,7 @@ The docs are split by how sure we are:
 | [2-PRINCIPLES.md](2-PRINCIPLES.md) | **Overall truths.** Conclusions that follow directly from the facts (what we optimise, what a euro is, how to know a change worked). |
 | [3-WORKING.md](3-WORKING.md) | **What we think and what we're doing.** Status, next steps, open questions, estimates, hypotheses, our breakable defaults, coach design, strategy ideas. |
 | [plans/](plans/) | Session handoffs (status snapshots). |
+| [BUYERS.md](BUYERS.md) | The 20 public buyers in full: archetypes, conditions, how they end calls, the test template, our expected sale per buyer. |
 | [research/](research/) | Full research reports with sources, kept as-is. Their takeaways are filed into the three files above. |
 
 The official rulebook is the organizers' [../README.md](../README.md) (marked DRAFT by them).
