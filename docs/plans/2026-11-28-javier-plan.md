@@ -407,4 +407,4 @@ Clean on `javier` (matches `origin/javier`) except untracked `.DS_Store` files. 
 - Never `git show` a whole teammate commit: the coach leaked held-out transcripts that way. Use `--stat` first, then exact paths.
 - A worker claimed "the 12-month term isn't in price_quote output". That's wrong: the discount policy requires 12 months.
 
-**git status:** clean on `javier` apart from untracked `.DS_Store` files.
+**git status:** `team/javier/journal.md` (modified) and `runs/javier-reassure/` (untracked) are uncommitted. They belong to the other session working on B, so leave them to it. Also untracked `.DS_Store` files.
