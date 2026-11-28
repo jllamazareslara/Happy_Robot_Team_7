@@ -142,3 +142,6 @@ next:     recommend closing PR #10 unmerged; the voice paragraph is the first ch
 saw:      PR #10 (coach-8, source 01a22292-a08b) was forked from d7 (merge 01a2228f-d78e). At 15:46 PR #9 reverted d7 and d8; development-branch head = 01a2229e-3fe1 = d1-on-offer, deployed. Merging PR #10 would bring back the whole d7 text (leaderboard 3,012) plus the coach-8 paragraph.
 decision: PR #10 stays unmerged; recommend closing it. A port of the coach-8 paragraph onto d1-on-offer has no runs and the 15:55 deploy leaves no time for one, so nothing new is deployed by the coach. d1-on-offer stays the champion. PR #3 (Javier, offer-selection only, open since 12:27) is also stale: do not merge.
 next:     after the event, port the coach-8 paragraph onto d1-on-offer as coach-9 and run 3 passes under gate v2-ni.
+
+## 15:5x · correction: development-branch moved again (d10)
+saw:      at 15:49 Juan merged d10 into development-branch (merge 01a222a1-b183, 0 uncommitted): d7 + d8 text restored plus the BlueWave/competitor line from d1-on-offer. The 15:50 entry above ("d1-on-offer stays champion") is out of date: the head is d10. PR #10 stays not merged (Pablo reports it closed; the HappyRobot list still showed it open at 15:5x).
