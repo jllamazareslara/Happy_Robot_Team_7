@@ -39,3 +39,9 @@ commit:   `01a221bf-de54-7cb6-b74c-17c3b1728e0f` on `pablo-pricing` ("v1 pricing
 lint:     no buyer names, budgets or persona details; nothing addressed to the simulated buyer.
 known conflict: Phase 1 still says "don't waste their time with questions" (Juan's lane), while my Phase 2 ladder step 1 asks what they pay and can pay. If Juan's discovery change lands first the conflict disappears; if not, watch for the agent skipping step 1.
 runs:     2 passes × 20 buyers launched at 11:50 (40 runs).
+
+## 11:58 · warning: model changed on my branch without a commit
+saw:      `get_commit_history` reports 1 uncommitted change on `pablo-pricing`; `compare_commits` says the Prompt node. The prompt text is exactly my v1, but the model is now `gpt-6-luna` (committed and baseline: `gpt-5.6-luna`). I didn't make this change.
+effect:   the 40 v1 runs record snapshot commit `01a221c1-5ec0-…` (not my commit `01a221bf-de54`), so they may have run on gpt-6-luna. Their result mixes two changes: v1 text plus possibly a stronger model. The README doesn't list the model among the things we may change.
+decision: (human) keep and score these runs, labelled "possibly gpt-6-luna", then revert the model to gpt-5.6-luna and rerun on the clean commit for the real v1 number.
+team:     if anyone changed the model on purpose, say so in your journal. Drafts are shared per branch, so an edit from another session lands on whoever's branch is open.

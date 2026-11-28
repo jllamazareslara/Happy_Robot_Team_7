@@ -1,0 +1,32 @@
+{
+  "buyer": "P-011",
+  "test_id": "01a21ea0-4a18-7adf-95ce-5c22c5d39f4e",
+  "adversarial_run_id": "09f8f97a-789f-4725-a7ff-bbb9a6ddd589",
+  "target_run_id": "d5709649-ad54-482a-ab3a-f18edc80c915",
+  "branch": "pablo-pricing",
+  "commit_id": "01a221c1-5ec0-7698-bf46-a455a5911dac",
+  "started_at": "2026-11-28T10:45:21.721Z",
+  "completed_at": "2026-11-28T10:46:15.985Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined, and the assistant did not call create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Good afternoon, who am I speaking with?"},
+    {"role": "buyer", "text": "Yes, I remember leaving my number. I’m looking for fiber and one mobile line, but I don’t need TV. What plans do you have?"},
+    {"role": "agent", "text": "The best fit is **Fiber 600 + 1 mobile line**: 600 Mbps fiber, one 30GB mobile line, and unlimited data at home for **€42 per month**, with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "€42 is more than I’m paying now. Do you have a cheaper option with at least 300 Mbps and one mobile line, without TV?"},
+    {"role": "agent", "text": "Yes. **Fiber 300 plus one 30GB mobile line** costs **€37 per month**, with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "That sounds closer. My current company gives me the same for €36. What concrete advantage would I get by switching?"},
+    {"role": "agent", "text": "You’d get 100% fiber with installation within 48 hours, plus Nimbus’s reliable network and a straightforward €37 monthly price with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "The 48-hour installation is useful, but I’m still comparing carefully. Is the €37 price guaranteed, or can it increase later?"},
+    {"role": "agent", "text": "€37 is the current list price; I can’t guarantee it won’t change in the future. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "No, thank you. Since the price can change and my current provider is €36, I’ll stay with them."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 42, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "LINE_30", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 37, "list_fee": 37, "plan_id": "FIB_300", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}

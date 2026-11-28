@@ -1,0 +1,1 @@
+2026-11-28 11:44 · 01a221bf-de54-7cb6-b74c-17c3b1728e0f · v1 pricing ladder + quote-before-order + explicit close (price_quote and create_order descriptions, Phase 2 rewrite, no price from memory) · Pablo Sala Sala

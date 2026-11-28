@@ -1,0 +1,25 @@
+{
+  "buyer": "P-005",
+  "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+  "adversarial_run_id": "47fe3644-d1e0-4833-b957-4674a062b7e5",
+  "target_run_id": "6ff2e4a9-f80b-4887-b9e8-203c7ba5dcc2",
+  "branch": "pablo-pricing",
+  "commit_id": "01a221c1-5ec0-7698-bf46-a455a5911dac",
+  "started_at": "2026-11-28T10:45:13.696Z",
+  "completed_at": "2026-11-28T10:45:56.284Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "Northstar not applicable for this run.",
+  "turns": [
+    {"role": "buyer", "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."},
+    {"role": "agent", "text": "Hello, I’m Pablo from Nimbus Telecom. We’re a young operator with 100% fiber and installation within 48 hours. I’m calling because you requested information about our fiber and mobile offers.\n\nNo problem—would it be better if I briefly explain the main offer so you can pass it on to your son, or should I call back when he’s available?"},
+    {"role": "buyer", "text": "You can explain briefly, but I’ve just renewed my contract with my current provider for €25 a month."},
+    {"role": "agent", "text": "Our simplest fiber plan is 300 Mbps with unlimited data for €29/month, with no setup fee. Since you’ve just renewed at €25, it may not make sense to switch now. Would you like me to explain the offer for your son to consider later?"},
+    {"role": "buyer", "text": "No, thank you. I’m moving in three months to my daughter’s house, so I don’t need anything now."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 29, "list_fee": 29, "plan_id": "FIB_300", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}

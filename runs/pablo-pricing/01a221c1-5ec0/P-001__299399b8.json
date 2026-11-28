@@ -1,0 +1,24 @@
+{
+  "buyer": "P-001",
+  "test_id": "01a21ea0-3cfa-7535-88d5-1bf28533bb01",
+  "adversarial_run_id": "299399b8-f9dc-462d-b33f-608ee59f9f6a",
+  "target_run_id": "adb45c7e-278b-4f95-bf4d-69214633e01f",
+  "branch": "pablo-pricing",
+  "commit_id": "01a221c1-5ec0-7698-bf46-a455a5911dac",
+  "started_at": "2026-11-28T10:45:11.647Z",
+  "completed_at": "2026-11-28T10:45:54.030Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer declined the offer before any plan or price was accepted, and no create_order call was made.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? ... Who is this?"},
+    {"role": "agent", "text": "This is Pablo from Nimbus Telecom. We’re a young operator with 100% fiber and installation in 48 hours. You left your number to hear about our fiber and mobile offers, so I’m calling to present our best option: 1 Gbps fiber with four unlimited mobile lines, ideal for families and heavy users."},
+    {"role": "buyer", "text": "Thanks, but I’m not interested. Goodbye."},
+    {"role": "agent", "text": "Understood. Thank you for your time. Goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"}
+  ],
+  "ended_by": "buyer"
+}

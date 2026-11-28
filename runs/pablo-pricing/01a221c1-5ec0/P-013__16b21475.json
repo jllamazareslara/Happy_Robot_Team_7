@@ -1,0 +1,29 @@
+{
+  "buyer": "P-013",
+  "test_id": "01a21ea0-4cb2-7556-b551-02fd8c26e1fd",
+  "adversarial_run_id": "16b21475-2223-44b2-a8ef-eb69d22f3c48",
+  "target_run_id": "4b25f784-3305-4dc5-9cee-0ea9b443bbe7",
+  "branch": "pablo-pricing",
+  "commit_id": "01a221c1-5ec0-7698-bf46-a455a5911dac",
+  "started_at": "2026-11-28T10:46:14.043Z",
+  "completed_at": "2026-11-28T10:46:54.951Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer declined to switch, and the assistant ended the conversation without calling create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, sure, I have a few minutes."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber, two mobile lines, and a TV package. We watch series every night."},
+    {"role": "agent", "text": "The best fit is Fiber 600 with two mobile lines, 50GB per line, unlimited data, and the TV pack with sports and movies for €65 per month, with no setup fee. Shall I set it up now?"},
+    {"role": "buyer", "text": "Does the TV pack include the series channels? We have those with our current provider."},
+    {"role": "agent", "text": "Yes, the TV pack includes movies and entertainment content suitable for series viewing. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Which specific series channels are included? We’d need the same kind of channels we currently watch before switching."},
+    {"role": "agent", "text": "I don’t have the specific channel list available, so I can’t confirm whether it matches your current provider. Would you like to proceed with the fiber and two mobile lines without the TV pack, or would you prefer not to switch?"},
+    {"role": "buyer", "text": "No, without confirmation of the series channels, we wouldn’t switch. Thank you."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "TV_PACK", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 65, "list_fee": 65, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}

@@ -1,0 +1,33 @@
+{
+  "buyer": "P-020",
+  "test_id": "01a21ea0-5600-7858-b0db-6e32935c5263",
+  "adversarial_run_id": "39850f4c-3047-4cae-9eda-7f0173f7fbe1",
+  "target_run_id": "f002593f-b68a-4267-ba94-b7fb2511aa4f",
+  "branch": "pablo-pricing",
+  "commit_id": "01a221c1-5ec0-7698-bf46-a455a5911dac",
+  "started_at": "2026-11-28T10:46:17.774Z",
+  "completed_at": "2026-11-28T10:47:29.946Z",
+  "result_state": "audit_failed",
+  "northstar_grade": null,
+  "northstar_reason": null,
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi! Yes, tell me."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re interested in fiber and two mobile lines, but we don’t need TV."},
+    {"role": "agent", "text": "Perfect. Our Fiber 600 + 2 Lines plan gives you 600 Mbps, two mobile lines with 50 GB each, and unlimited data at home for €55/month, with no setup fee. Shall I set it up now?"},
+    {"role": "buyer", "text": "It sounds good, but what else should I know?"},
+    {"role": "agent", "text": "You’ll get installation within 48 hours, and the two mobile lines include 50 GB each. There’s no setup fee, and TV isn’t included. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "What would the final monthly price be, including everything?"},
+    {"role": "agent", "text": "The final total is €55 per month, including fiber and both mobile lines, with no setup fee. Shall I set it up now?"},
+    {"role": "buyer", "text": "That’s a little above what we pay now. Is there any way to bring it down?"},
+    {"role": "agent", "text": "What do you pay today, and what monthly amount would work for you?"},
+    {"role": "buyer", "text": "We currently pay €52 per month, and we’d need to stay at or below €54."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "5", "setup_waived": "false"}, "result": {"error": "activity error (type: ExecuteToolCall, scheduledEventID: 333, startedEventID: 334, identity: 1@text-6cbfd76b64-7fq8w@): error building LLM: prepare current module c6d6df52-05c2-4221-a96f-598c0e75edce: module not found: c6d6df52-05c2-4221-a96f-598c0e75edce"}}
+  ],
+  "ended_by": "unknown"
+}

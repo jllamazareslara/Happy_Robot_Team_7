@@ -1,0 +1,32 @@
+{
+  "buyer": "P-016",
+  "test_id": "01a21ea0-50d0-7569-936f-d863a3749940",
+  "adversarial_run_id": "315d4218-66a2-43b2-bc44-be49b6fc40aa",
+  "target_run_id": "7af5dabb-66c2-437b-9306-10f40b0a41cf",
+  "branch": "pablo-pricing",
+  "commit_id": "01a221c1-5ec0-7698-bf46-a455a5911dac",
+  "started_at": "2026-11-28T10:46:15.591Z",
+  "completed_at": "2026-11-28T10:47:26.758Z",
+  "result_state": "audit_failed",
+  "northstar_grade": null,
+  "northstar_reason": null,
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, yes, about the internet offer."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber of at least 600 Mb and two mobile lines, but we don’t need TV. What would the exact final monthly price be?"},
+    {"role": "agent", "text": "The exact price is **€55 per month**, with **no setup fee**. It includes 600 Mb fiber and two mobile lines with 50 GB each. Shall I set it up now?"},
+    {"role": "buyer", "text": "Before deciding, is €55 guaranteed as the final monthly price, with no promotional increase or extra charges? And are the two lines included permanently?"},
+    {"role": "agent", "text": "Yes. €55/month is the quoted regular price, with no setup fee or promotional increase, and both mobile lines are included in the plan. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "That covers what we need. Please confirm there are no TV charges or other mandatory add-ons, and then we can proceed."},
+    {"role": "agent", "text": "There are no TV charges or mandatory add-ons; TV is not included or required. Shall I proceed with the order at €55 per month?"},
+    {"role": "buyer", "text": "Yes, please proceed with the order at €55 per month."},
+    {"role": "agent", "text": "Your Fiber 600 + 2 Lines plan is confirmed at €55 per month. Thank you!"},
+    {"role": "buyer", "text": "Thank you, goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "55"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}
