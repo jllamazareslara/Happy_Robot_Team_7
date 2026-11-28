@@ -1,0 +1,27 @@
+{
+  "buyer": "P-013",
+  "test_id": "01a21ea0-4cb2-7556-b551-02fd8c26e1fd",
+  "adversarial_run_id": "b4a799ad-965c-4ceb-826f-f8a4214e4f58",
+  "target_run_id": "e996b473-b892-4b15-8292-7e2e1aac9d7f",
+  "branch": "coach-1-facts",
+  "commit_id": "01a221dc-74dc-7701-b8f7-e3d0b5e62496",
+  "started_at": "2026-11-28T11:33:48.665Z",
+  "completed_at": "2026-11-28T11:34:22.249Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer did not explicitly agree to the quoted offer, and the assistant did not call create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, sure, I have a few minutes."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber, two mobile lines, and a TV package. We watch series every night, so do you have the series channels?"},
+    {"role": "agent", "text": "Our Fiber 600 + 2 Lines plan includes 600 Mbps fiber and two mobile lines with 50 GB each, plus the TV pack with sports and movies, for €65/month. Installation is within 48 hours, and number portability is free.\n\nI can’t confirm whether it includes specific series channels. Would you like to go ahead with this offer?"},
+    {"role": "buyer", "text": "I’d need to know whether it includes the series channels we have now before deciding. Could you check that, please?"},
+    {"role": "agent", "text": "I can’t confirm the specific series-channel list. What I can confirm is that the TV pack includes sports and movies, alongside 600 Mbps fiber and two 50 GB mobile lines for €65/month. Would you like to proceed with this offer?"},
+    {"role": "buyer", "text": "No, not without knowing about the series channels. Could you verify the channel list or suggest a package that includes them?"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "TV_PACK", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 65, "list_fee": 65, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}

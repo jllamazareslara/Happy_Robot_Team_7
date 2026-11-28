@@ -99,7 +99,7 @@
           "test_id": "01a221e8-cf69-7ade-9944-10e6bbeba3f5"
         }
       },
-      "validation": "v1 broken (buyer hinted what to ask, baseline sold 4 of 4); persona v2 set 12:40, re-validating. v1 runs in runs/*/superseded/."
+      "validation": "guard only (v2, baseline 2 of 2 at best): the simulated buyer still prompts the agent to ask about the household despite the persona, so it can't tell good discovery from none. Kept to catch regressions, not as evidence for discovery."
     },
     {
       "code": "H-007",
@@ -185,7 +185,7 @@
           "test_id": "01a221e8-d161-74bb-9a4d-97290f08cfc9"
         }
       },
-      "validation": "v1 off-target (lost on a channel list the agent can't know); persona v2 set 12:40, re-validating. v1 runs in runs/*/superseded/."
+      "validation": "guard only (v2, baseline 2 of 2 sells; 1 of 2 with setup charged): too easy to discriminate, kept to catch regressions on TV extras."
     },
     {
       "code": "H-012",

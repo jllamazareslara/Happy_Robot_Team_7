@@ -41,3 +41,9 @@ result:   26 H runs on `juan-discovery` + 10 on `coach-holdout-base`, both basel
 validation: H-004 valid (guard against over-asking), H-012 valid, H-013 valid as guard (ceiling 0). H-006 v1 broken (buyer hinted the questions) and H-011 v1 off-target (lost on a channel list): both rewritten to v2 at 12:40, 2 baseline runs each relaunched on `coach-holdout-base`; v1 runs moved to `superseded/`.
 finding (general terms, held-out → needs public evidence before it touches the prompt): when nothing in the catalog fits the budget, the baseline agent can quote and order discounts above the 15% policy (cost -200 per order). Not seen yet in the public runs. It belongs to the pricing topic (Pablo), not discovery.
 next:     validate H-006 v2 and H-011 v2; then my first discovery change on `juan-discovery`, judged on the public 20 with H as veto.
+
+## 12:42 · held-out validation closed
+result:   H-006 v2 and H-011 v2 sell in 2 of 2 baseline runs: guard only. H-006 shows a simulator limit: told to hide its household until asked, the buyer still tells the agent what to ask. A "hidden need" can't be tested reliably with this buyer model, so discovery gains must be shown on the public 20.
+set:      13 held-out on juan-discovery. Discriminating: H-001, H-002, H-003, H-004, H-008, H-009, H-010, H-012 (baseline leaves EUR). Guards (baseline already at or near best, or ceiling 0): H-005, H-006, H-007, H-011, H-013.
+caution:  held-out per pass with the same agent text came out 2971 vs 1999 on two branches: the veto needs its noise measured (`score.py --noise` on both dirs, 'held-out' section) before it blocks a change.
+next:     first discovery change on juan-discovery, judged on the public 20 (3 runs per buyer), held-out as veto.
