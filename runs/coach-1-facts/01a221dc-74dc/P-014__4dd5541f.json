@@ -1,0 +1,31 @@
+{
+  "buyer": "P-014",
+  "test_id": "01a21ea0-4e1d-7c4c-b15a-4d8d39ae8f5e",
+  "adversarial_run_id": "4dd5541f-378b-4ea9-a4a6-371d0017fd70",
+  "target_run_id": "cbd8892c-e6d6-476d-957a-4a0e95623af2",
+  "branch": "coach-1-facts",
+  "commit_id": "01a221dc-74dc-7701-b8f7-e3d0b5e62496",
+  "started_at": "2026-11-28T11:39:16.736Z",
+  "completed_at": "2026-11-28T11:40:10.318Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was placed or create_order tool was called; the customer explicitly declined to proceed.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Yes, speaking."},
+    {"role": "buyer", "text": "Yes, I remember leaving my number. But I should say I don’t use the internet—only the phone to call my family."},
+    {"role": "agent", "text": "Entiendo. En ese caso, quizá no necesites fibra. Podemos revisar una opción móvil sencilla, con llamadas y datos incluidos, sin pagar de más. ¿Quieres que te presente la alternativa más económica?"},
+    {"role": "buyer", "text": "Sí, dígame cuál es la opción más económica."},
+    {"role": "agent", "text": "La opción más económica es **Mobile Only**: una línea móvil con **50 GB de datos por 15 € al mes**, sin fibra ni cuota de instalación. No tiene permanencia si se contrata sin descuento. ¿Quiere contratarla?"},
+    {"role": "buyer", "text": "Yo no necesito tantos datos, solo llamadas. ¿Incluye llamadas ilimitadas y el precio final es realmente 15 euros al mes, sin cargos adicionales?"},
+    {"role": "agent", "text": "El precio final es **15 € al mes**, sin cargos adicionales ni instalación. El plan incluye **50 GB**, pero el catálogo no confirma que las llamadas sean ilimitadas. Puedo confirmar el precio, pero no esa condición. ¿Quiere contratarlo?"},
+    {"role": "buyer", "text": "No, gracias. Si no pueden confirmar las llamadas ilimitadas, prefiero quedarme con mi compañía actual."},
+    {"role": "agent", "text": "Lo entiendo perfectamente. Gracias por su tiempo y que tenga un buen día."},
+    {"role": "buyer", "text": "Gracias, igualmente. Adiós."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "MOB_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 15, "list_fee": 15, "plan_id": "MOB_1", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}

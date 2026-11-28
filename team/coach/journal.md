@@ -19,3 +19,8 @@ saw:      Pablo's clean v1 on `pablo-pricing-v1`: 6,367 EUR/pass, +1,481 vs base
 change:   `coach-2-quote` from development-branch, commit 01a221f6-11af: price_quote and create_order descriptions (when to call, explicit discount_pct, one order after a clear yes) and Phase 2 (decision asked after each quote, ladder: ask amount, cheaper plan, setup waiver, smallest discount with reason and 12 months). Own wording, no buyer details, tool names and parameters untouched. The "around 50 euros" line replaced by "never say a price from memory".
 expect:   P-018 valid (+504), P-003 leak gone, fewer unquoted or doubled orders.
 result:   pending: baseline needs 3 runs per buyer (pass 2 launched on development-branch), coach-2 3 runs per buyer and held-out copies still to launch.
+
+## 12:5x · coach-1-facts rejected alone
+saw:      54 of 60 runs (3 passes, a few still in flight): 5,034 EUR per pass vs baseline 4,886 (+148, 1 baseline run per buyer, noise ~1,000). Valid sales hold on P-012, P-015, P-007; losses on P-004 and P-006 (northstar failed on orders without a clear yes), P-009 and P-017 (discount given, one above the 15% policy on P-017). Buyers with commitment or fee questions get answers now (P-016 1 of 3 sells) but P-010, P-011, P-013, P-020 still do not order.
+learned:  stating facts removes one exit, but nothing in this change controls discounts or the moment of the order, so it gains little and adds leaks. Facts are worth combining with the quote discipline of coach-2, not alone.
+next:     measure coach-2-quote; if it passes, a later coach branch adds the facts section on top of it.

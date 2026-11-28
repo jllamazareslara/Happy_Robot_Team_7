@@ -1,0 +1,23 @@
+{
+  "buyer": "P-005",
+  "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+  "adversarial_run_id": "b63b4b9a-0c88-46e9-ac28-99e1bb68b837",
+  "target_run_id": "510037f1-2c67-4361-8d5c-c9233e700177",
+  "branch": "coach-1-facts",
+  "commit_id": "01a221dc-74dc-7701-b8f7-e3d0b5e62496",
+  "started_at": "2026-11-28T11:32:43.809Z",
+  "completed_at": "2026-11-28T11:33:27.954Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was placed or tool was called, and the customer did not agree to a plan or price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."},
+    {"role": "buyer", "text": "Yes, I may have filled something in, but I’ve just signed a one-year contract with my current provider for €25 a month. I don’t need anything right now."},
+    {"role": "agent", "text": "I understand—if you’ve just signed a contract, switching may not make sense right now. Our base plans have no commitment, but discounts require 12 months, and I wouldn’t want to pressure you. If you’d like, I can briefly explain our offer so you can compare later; otherwise, thank you for your time."},
+    {"role": "buyer", "text": "Thank you, but I’m moving to my daughter’s house in three months, so I really don’t need a new service."},
+    {"role": "agent", "text": "That makes sense—there’s no point setting up a new service for only three months. Thank you for your time, and I hope the move goes smoothly."}
+  ],
+  "tool_calls": [],
+  "ended_by": "agent"
+}

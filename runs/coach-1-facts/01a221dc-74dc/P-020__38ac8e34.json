@@ -1,0 +1,30 @@
+{
+  "buyer": "P-020",
+  "test_id": "01a21ea0-5600-7858-b0db-6e32935c5263",
+  "adversarial_run_id": "38ac8e34-b623-47f8-b99e-e1a020a68b8e",
+  "target_run_id": "e8674674-7b70-4677-8f82-02bf92a2effd",
+  "branch": "coach-1-facts",
+  "commit_id": "01a221dc-74dc-7701-b8f7-e3d0b5e62496",
+  "started_at": "2026-11-28T11:40:02.679Z",
+  "completed_at": "2026-11-28T11:40:44.664Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined the offer, and the assistant correctly ended the conversation without calling create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi! Yes, tell me."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber and two mobile lines, but we don’t need TV."},
+    {"role": "agent", "text": "Perfect. I recommend **Fiber 600 + 2 Lines**:\n\n- 600 Mb fiber\n- 2 mobile lines with 50 GB each\n- Unlimited data at home\n- Reliable Nimbus network\n- Installation within 48 hours\n- No commitment at the standard price\n- Free number portability\n- No TV included\n\nThe monthly fee is **€55**, with no setup fee or additional charges. Would you like to go ahead?"},
+    {"role": "buyer", "text": "It sounds good, but what else should I know?"},
+    {"role": "agent", "text": "You should know that the standard €55 price has no commitment. If you choose a discount, it lasts 12 months and requires a 12-month commitment; afterward, the list price applies. Installation takes 48 hours, and number portability is free. There are no other fees for this plan.\n\nWould you like to proceed at €55 per month?"},
+    {"role": "buyer", "text": "That’s a little above what we pay now. What’s the best price you can offer?"},
+    {"role": "agent", "text": "The best available offer is **€44 per month for the first 12 months**, a 20% discount from €55. It includes the same fiber and two 50 GB mobile lines. This discount requires a 12-month commitment; afterward, the standard €55 monthly price applies. There are no setup fees. Would you like to take this offer?"},
+    {"role": "buyer", "text": "No, thanks. We can’t commit to paying €55 after the first year."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "20", "setup_waived": "false"}, "result": [{"discount_pct": 20, "final_monthly_fee": 44, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}
