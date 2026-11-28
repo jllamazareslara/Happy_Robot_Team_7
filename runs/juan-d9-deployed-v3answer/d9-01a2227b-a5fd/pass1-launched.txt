@@ -1,0 +1,6 @@
+# juan-d9-deployed-v3answer pass 1, batch a launched 15:10 local. code adversarial_run_id
+P-016 f5fa0d2a-c61f-4e2c-8c07-c6f73060b276
+P-010 0e303563-fef7-422a-84f6-c35c4306f617
+P-013 9b423670-72f8-44af-a85a-e166d6c0d0fb
+P-002 034e4d5b-aae9-449c-bb3d-5fc9c909e7e9
+P-020 c71bf805-4046-4f1e-80ea-c6adba53b159
