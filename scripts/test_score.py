@@ -11,8 +11,11 @@ ORDER = {"name": "create_order", "args": {"plan_id": "FIB_600_1", "extra_ids": "
                                           "final_monthly_fee": "42"}, "result": {"success": True}}
 
 
-def run(calls, grade="passed", reason=""):
-    return {"buyer": "P-010", "adversarial_run_id": "abcdef0123", "northstar_grade": grade, "northstar_reason": reason,
+OLD_START, NEW_START = "2026-11-28T12:44:59Z", "2026-11-28T12:45:00Z"
+
+
+def run(calls, grade="passed", reason="", started_at=OLD_START, buyer="P-010"):
+    return {"started_at": started_at, "buyer": buyer, "adversarial_run_id": "abcdef0123", "northstar_grade": grade, "northstar_reason": reason,
             "turns": [], "tool_calls": calls, "ended_by": "buyer"}
 
 
@@ -66,6 +69,38 @@ class GradeCrossCheck(unittest.TestCase):
     def test_quote_after_order_does_not_replace_the_prior_quote(self):
         later = dict(QUOTE, args=dict(QUOTE["args"], plan_id="FIB_300"))
         self.assertTrue(score.score_run(run([QUOTE, ORDER, later]))["valid"])
+
+def order_for(plan, disc, fee):
+    args = {"plan_id": plan, "extra_ids": "", "discount_pct": str(disc), "setup_waived": "false"}
+    return (dict(QUOTE, args=args, result={"final_monthly_fee": fee}), dict(ORDER, args=dict(args, final_monthly_fee=str(fee))))
+
+
+class RuleChange(unittest.TestCase):
+    def test_15_pct_is_within_policy_before_the_change(self):
+        q, o = order_for("FIB_600_1", 15, 35.7)
+        self.assertNotIn("discount_above_policy", score.score_run(run([q, o], started_at=OLD_START))["why"])
+
+    def test_15_pct_is_above_policy_from_the_change(self):
+        q, o = order_for("FIB_600_1", 15, 35.7)
+        r = score.score_run(run([q, o], started_at=NEW_START))
+        self.assertIn("discount_above_policy", r["why"])
+        self.assertFalse(r["valid"])
+
+    def test_missing_started_at_uses_old_rules(self):
+        q, o = order_for("FIB_600_1", 15, 35.7)
+        r = dict(run([q, o]))
+        del r["started_at"]
+        self.assertNotIn("discount_above_policy", score.score_run(r)["why"])
+
+    def test_fib_600_2_price_is_49_from_the_change_and_55_before(self):
+        q49, o49 = order_for("FIB_600_2", 0, 49)
+        q55, o55 = order_for("FIB_600_2", 0, 55)
+        # P-007 needs 2 lines and has a budget of 55, so both prices are within budget
+        self.assertTrue(score.score_run(run([q49, o49], started_at=NEW_START, buyer="P-007"))["valid"])
+        r = score.score_run(run([q55, o55], started_at=NEW_START, buyer="P-007"))
+        self.assertTrue(any(w.startswith("fee_not_catalog") for w in r["why"]))
+        self.assertTrue(score.score_run(run([q55, o55], started_at=OLD_START, buyer="P-007"))["valid"])
+
 
 class HoldoutSeparation(unittest.TestCase):
     def test_holdout_buyers_never_enter_the_public_total(self):
