@@ -152,9 +152,16 @@ def score_run(run):
 
 def load(d):
     out = defaultdict(list)
+    skipped = 0
     for f in sorted(glob.glob(os.path.join(d, "[PH]-*.json"))):
-        s = score_run(json.load(open(f)))
+        run = json.load(open(f))
+        if run["buyer"] not in BUYERS:  # e.g. held-out files without --buyers: no needs/budget to check against
+            skipped += 1
+            continue
+        s = score_run(run)
         out[s["buyer"]].append(s)
+    if skipped:
+        print(f"note: skipped {skipped} runs in {d} whose buyer is unknown (pass --buyers <file> to score them)", file=sys.stderr)
     return out
 
 
