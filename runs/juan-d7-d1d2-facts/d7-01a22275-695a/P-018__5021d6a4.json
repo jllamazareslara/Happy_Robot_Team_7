@@ -1,0 +1,94 @@
+{
+  "buyer": "P-018",
+  "test_id": "01a21ea0-536d-7efe-826c-82364356b393",
+  "adversarial_run_id": "5021d6a4-97cd-4313-b2b9-29354e7aa2a4",
+  "target_run_id": "92cb35c6-3e50-495e-aacb-8357e4c28e41",
+  "branch": "juan-d7-d1d2-facts",
+  "commit_id": "01a22275-b6c0-7650-b505-b20d7b835239",
+  "started_at": "2026-11-28T14:17:38.891Z",
+  "completed_at": "2026-11-28T14:18:32.180Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to set up the quoted €42/month plan, and create_order used final_monthly_fee €42.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hi, yes, I was actually going to call you."
+    },
+    {
+      "role": "agent",
+      "text": "Great—what are you mainly looking for: home fiber, mobile lines, or both?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that’s right. I’m looking to switch and need fiber of at least 600 Mb plus one mobile line, without TV."
+    },
+    {
+      "role": "buyer",
+      "text": "Both: home fiber, at least 600 Mb, and one mobile line. I don’t need TV."
+    },
+    {
+      "role": "agent",
+      "text": "The 600 Mb fiber plan with one 30 GB mobile line is €42 per month, with no setup fee. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Before deciding, is there any commitment or minimum contract period?"
+    },
+    {
+      "role": "agent",
+      "text": "There’s no commitment on this plan; the 12-month commitment only applies if a discount is used. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that meets my needs. Please set it up."
+    },
+    {
+      "role": "agent",
+      "text": "Your 600 Mb fiber plan with one mobile line is set up at €42 per month, with no setup fee. Thank you!"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 42,
+          "list_fee": 42,
+          "plan_id": "FIB_600_1",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "42"
+      },
+      "result": {
+        "success": true
+      }
+    }
+  ],
+  "ended_by": "unknown"
+}

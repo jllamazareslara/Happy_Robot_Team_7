@@ -1,0 +1,5 @@
+# juan-d7-d1d2-facts d7, public pass 2, the 4 buyers missing from pass2-launched.txt, launched 15:21 local. code adversarial_run_id
+P-001 d6a03c14-3cc5-4d32-9602-517120b3d2b2
+P-002 584e0bbf-d54d-456a-9d8d-793d9b2dc5d5
+P-004 24e77507-e549-4230-9c8b-6d5459780c88
+P-005 e96b0d6c-2fed-4c42-bf96-2007b5e18018

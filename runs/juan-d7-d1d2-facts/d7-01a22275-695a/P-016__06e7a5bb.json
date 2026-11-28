@@ -1,0 +1,81 @@
+{
+  "buyer": "P-016",
+  "test_id": "01a21ea0-50d0-7569-936f-d863a3749940",
+  "adversarial_run_id": "06e7a5bb-e733-4b7a-849c-4634b8c016bf",
+  "target_run_id": "c126e20e-89b0-406f-89fa-8d3e1f699723",
+  "branch": "juan-d7-d1d2-facts",
+  "commit_id": "01a22275-b6c0-7650-b505-b20d7b835239",
+  "started_at": "2026-11-28T14:17:31.778Z",
+  "completed_at": "2026-11-28T14:18:13.053Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer declined to proceed, and no create_order call was made.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello, yes, about the internet offer."
+    },
+    {
+      "role": "agent",
+      "text": "What would you mainly use the internet for at home, and how many people would use it?"
+    },
+    {
+      "role": "buyer",
+      "text": "We’re a couple, mainly using it for streaming, browsing, and video calls. We’d need at least 600 Mb and two mobile lines, but no TV."
+    },
+    {
+      "role": "agent",
+      "text": "The 600 Mb fiber plan with two 50 GB mobile lines fits your needs, at €49 per month with no setup fee. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Is €49 the exact final monthly price, with no extra charges or price increases?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes, €49 is the exact monthly price, with no other fees; this plan has no commitment. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Before deciding, could you confirm whether €49 is guaranteed for the entire contract period, and whether the two mobile lines are included permanently?"
+    },
+    {
+      "role": "agent",
+      "text": "The plan has no commitment, and the two mobile lines are included in the quoted plan. I can’t guarantee future price changes beyond the current quoted price; would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, thank you. Since the future price isn’t guaranteed, we’ll think about it."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 49,
+          "list_fee": 49,
+          "plan_id": "FIB_600_2",
+          "setup_fee_due": 0
+        }
+      ]
+    }
+  ],
+  "ended_by": "agent"
+}

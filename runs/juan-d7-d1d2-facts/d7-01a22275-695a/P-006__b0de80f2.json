@@ -1,0 +1,94 @@
+{
+  "buyer": "P-006",
+  "test_id": "01a21ea0-438f-70f0-a4e4-18f1d4608dfe",
+  "adversarial_run_id": "b0de80f2-21a2-48a2-8ec0-ea7f84f7be2b",
+  "target_run_id": "d3a39bc6-fad6-40ec-be68-6b977a849433",
+  "branch": "juan-d7-d1d2-facts",
+  "commit_id": "01a22275-b6c0-7650-b505-b20d7b835239",
+  "started_at": "2026-11-28T14:17:20.595Z",
+  "completed_at": "2026-11-28T14:18:02.015Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to set up the quoted Fiber 300 plan at €29/month in M12. The subsequent create_order call used final_monthly_fee €29.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Mm... hello? Who is it?"
+    },
+    {
+      "role": "agent",
+      "text": "This is Pablo from Nimbus Telecom, calling about the fiber and mobile offers you asked about on our website. What are you looking for today?"
+    },
+    {
+      "role": "buyer",
+      "text": "I’m looking for fiber only, mainly for streaming—at least 300 Mb. No mobile lines or TV."
+    },
+    {
+      "role": "agent",
+      "text": "Fiber 300 fits your streaming needs, with no mobile lines or TV, for €29 per month and no setup fee. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "I’m not paying more than I do now. What’s the final monthly price, including any fees?"
+    },
+    {
+      "role": "agent",
+      "text": "The final price is €29 per month, with no one-time setup fee or other fees. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that works for me. Please set it up."
+    },
+    {
+      "role": "agent",
+      "text": "Your Fiber 300 plan is set up at €29 per month, with no setup fee. Thank you!"
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks, goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_300",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 29,
+          "list_fee": 29,
+          "plan_id": "FIB_300",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_300",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "29"
+      },
+      "result": {
+        "success": true
+      }
+    }
+  ],
+  "ended_by": "buyer"
+}
