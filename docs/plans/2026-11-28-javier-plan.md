@@ -217,3 +217,68 @@ Order: C1 → C2 → C4 → C3 → C5, each measured on 20 public + 10 held-out 
 **Uncommitted changes:** `team/javier/strategy-test.md` in `/Users/javiercruz/Desktop/Coding/HAPPYROBOT-javier-coach` (launch notes), and this plan edit in the main checkout.
 
 **Environment:** `ANTHROPIC_API_KEY` was appended to `~/.zshenv` at the user's request. It takes effect after a T3 restart. Which account is billed is unconfirmed. The user will rotate the key.
+
+## Handoff · 13:50 (2026-11-28) · hotfix live, facts tool next
+
+**Goal:** stay compliant after the 13:45 market update (10% cap, FIB_600_2 at 49, BlueWave at 45) and win more EUR with a `get_company_facts` tool. Only what is deployed on `development` at 16:00 counts. Last deploy is 15:55.
+
+### What is live now
+- The development target `01a21e9c-5a00-7cd7-9d3a-6ee4f50f35de` serves deployment `01a2222f-1224` = commit `01a2222e-fe13` (PR #5 merged, 100% traffic).
+- That commit is offer-selection (PR #4, 6,670.8 public, 4,303 held-out) plus the hotfix:
+  - the discount ladder is 5 or 10 only, with "Never offer more than 10%";
+  - one BlueWave line: ask the need and target price, quote the plan that fits, use the same ladder, claim nothing about the competitor;
+  - the `price_quote` description now says 5 or 10, never more than 10.
+- Revert target: `01a22220-ccd0` (pre-hotfix). Don't use it unless the cap goes back to 15.
+
+### Done (verified)
+- **PR #5:** merged and deployed. `get_deployment_targets` shows status published. The pr-reviewer report is in `prs/5.md`, and the same text is posted as a PR comment.
+- **Scorer:** `scripts/score.py` applies the rules in force at each run's `started_at`. From `2026-11-28T12:45:00Z` that means max 10 and FIB_600_2 at 49; earlier runs keep 15 and 55. Proof: `python3 -m pytest -q scripts/test_score.py` gives 14 passed, and `python3 scripts/score.py runs/javier/offer-selection-01a221ed-661a` still prints 6670.8.
+- **Records:** the hotfix entry is in `CHANGELOG.md` and the 13:47 entry in `team/javier/journal.md`. Both are pushed to `origin/javier` and merged into `origin/main` (`39ffb44`).
+- **Facts-tool spec:** `team/javier/facts-tool.md` is pushed (`7398e9d`).
+- **Extra's cleanup:** extra deleted the untracked duplicate run folders. The committed copies are untouched.
+
+### In progress
+1. **Hotfix smoke runs** on HappyRobot branch `javier-hotfix-10pct` (`01a2222c-954f-703d-b078-256d38bf922e`). They were not collected yet because the collector agent died with "Not logged in". Target run ids:
+   - P-003: `14861b4a-6f20-4bf3-b832-5802424ce59a`, `040f6f87-3aca-4054-9b91-28919cf7ca2d` (both "passed")
+   - P-011: `4706acf1-d110-4700-8dfc-8b5f0479e6fb`, `8d77a6f6-b45c-48a8-bcff-f6305b02d1c4` (both "passed")
+   - P-009: `74b62d2a-ed3c-40d1-98eb-35c27a12e99b`, `9a7f1df3-d4ce-4ddd-a8ea-9685af2b303a`
+   - P-020: `6474f3b4-5584-457a-ad56-ff6ea55b0db2`, `b071bc84-df42-4b35-8ba6-5aaf99868fab`
+
+   Collect them into `runs/javier-hotfix-10pct/01a2222c-9552/` with the run-collector agent, then run `score.py`. **Check that no `price_quote` or `create_order` has discount_pct above 10.**
+2. **HappyRobot branch `javier-facts-tool`** (`01a22230-959d-794d-836f-23c2ee35aacb`), forked from the hotfix: created, **no edits yet**. The `add_tool` call failed because HappyRobot asked to sign in again. Apply `team/javier/facts-tool.md`:
+   - **Tool:** add `get_company_facts` under the Prompt node `01a21e9c-5a29-7c7f-bf82-a0da31f74cde`, with no params and messageType none.
+   - **Action:** add a child action using Twin "Query Twin with SQL" (event `7cd1c085-aedf-4ccc-94d4-a3f2011e982a`) with `SELECT json_agg(d) AS facts FROM company_docs d`, maxRows 10, production. This is the same pattern as `Read catalog` (`01a21e9c-5a29-7c7f-bf82-a0db5d25127b`), whose SQL is `SELECT (SELECT json_agg(c ...) FROM catalog c) AS plans, ...`.
+   - **Result visibility:** make the tool result visible to the agent the same way get_catalog's is. Check with `inspect_tool_call_result` on get_catalog `01a21e9c-5a29-7c7f-bf82-a0e268db949b`.
+   - **Prompt line:** add the line from the spec.
+   - **Commit:** `commit_branch`.
+
+### Next steps (in order)
+1. **Re-auth:** run `/mcp` and sign in to happyrobot (Classic). Start a new authoring session; the old id `32e8cec3-7b14-4cf4-8e74-f34f78db7833` may be dead. Run `get_connection_info`; it must say "Hackathon Nov 28 - Team 07".
+2. **Smoke check:** collect and check the smoke runs (In progress 1). If any run has a discount above 10, tighten the prompt on a new hotfix branch and PR it immediately.
+3. **Build the facts tool:** follow In progress 2. Run `validate_workflow_completeness`, then commit.
+4. **Measure:** run public 20 ×2 and held-out H-01..H-10 ×2 on `javier-facts-tool`. Use `run_adversarial_test` with branch id and test ids; the list of tests is under `get_adversarial_tests` on that branch, since tests are branch-scoped. Don't edit the branch while runs are in flight.
+   - Baseline = the hotfix. Also run the hotfix ×2 on public if time allows, because its pre-hotfix numbers used the old 15% rules.
+5. **Score:**
+   - public: `python3 scripts/score.py runs/javier-facts-tool/<commit> runs/javier-hotfix-10pct/<commit>`
+   - held-out: add `--buyers team/javier/heldout.json`, and use it as a veto only.
+
+   Keep the facts tool only if public EUR beats the baseline by more than the noise (`--noise`, ~1,000–1,205 per pass), held-out doesn't drop, and there are 0 discounts above 10. **Decide by 15:20.**
+6. **If it wins:** create a PR into development-branch (environment development), get a pr-reviewer report into `prs/<n>.md`, then merge, run `create_deployment` on target `01a21e9c-5a00-7cd7-9d3a-6ee4f50f35de`, add the CHANGELOG entry and push. Do this by 15:45 at the latest.
+7. **Demo:** do a real web-call test of whatever is deployed. Tell Juan's coach and update `BOARD.md` about the hotfix and the facts tool.
+8. **Optional:** ask sub to create ~5 BlueWave buyer tests (competitor at 45 for Fiber 600 + 2 lines) on `javier-facts-tool` to measure the BlueWave line.
+
+### Gotchas found
+- **Login:** the HappyRobot MCP sign-in expires mid-session. Subagents also fail with "Not logged in" when the Claude login changes, for example after a switch to an API key. Check `/status` before launching agents.
+- **Tests are branch-scoped:** fork new branches from `javier` or its descendants (the hotfix and facts-tool branches are fine), or the held-out H tests are missing.
+- **Large results:** `get_adversarial_test_runs` returns the whole test history (~75k chars) and gets saved to a file. Each run's `target_run_id` is what `view_run` needs (`use_case_id` is required too). Delegate this to run-collector.
+- **Twin SQL approval:** `query_twin` asks for user approval. To read a table without knowing its columns in a tool, use `json_agg(t)` inside the tool's SQL instead.
+- **Platform price fallback:** `price_quote` SQL applies any discount_pct, and an empty value means the max (now 10). Compliance rests on the prompt and descriptions.
+- **Remotes:** `origin` = team repo (Happy_Robot_Team_7) and `upstream` = starter; never push upstream. `main` merges of `javier` went fine. Don't delete `javier`.
+- **Open items for the user:**
+  - close PR #3 in the UI;
+  - optionally delete `javier-on-v2`;
+  - rotate sub's API key.
+- **Extra's journal entry:** extra asked to add the held-out results journal entry (X 3,177.5 / Y 4,179.5 / control 4,303.0 / baseline 3,140.3 → no winner, offer-selection stays). The answer is yes, after `git pull --rebase origin javier`.
+
+### git status at handoff
+Clean on `javier` (matches `origin/javier`) except untracked `.DS_Store` files. Don't commit those.
