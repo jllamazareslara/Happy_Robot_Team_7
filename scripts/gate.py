@@ -22,7 +22,13 @@ _own = os.path.join(ROOT, "data", "own_buyers.json")
 if os.path.exists(_own):
     score.BUYERS.update(json.load(open(_own, encoding="utf-8"))["buyers"])
 
-CURRENT = "v2"   # keep in sync with coach/GATE.md
+_mspec = importlib.util.spec_from_file_location("metrics", os.path.join(ROOT, "scripts", "metrics.py"))
+metrics = importlib.util.module_from_spec(_mspec)
+_mspec.loader.exec_module(metrics)
+
+CURRENT = "v2"
+# Soft-skill veto (any gate version): a challenger may not make the agent sound worse on the phone.
+SOFT_VETO = {"symbol_share": +0.10, "long_share": +0.10, "lang_mismatch": +0.05, "proactive_close": -0.20}   # keep in sync with coach/GATE.md
 PERMS = 2000
 
 
@@ -38,6 +44,7 @@ def load(dirs):
             seen.add(rid)
             s = score.score_run(run)
             s["started_at"] = run.get("started_at") or ""
+            s["soft"] = metrics.soft(run)
             out[s["buyer"]].append(s)
     return out
 
@@ -92,7 +99,18 @@ def guardrails(runs):
             "order_without_clear_yes": sum(any(w.startswith("northstar") for w in x["why"]) for x in xs) / n}
 
 
-def evaluate(A, B, version=CURRENT):
+def soft_summary(runs):
+    xs = [x["soft"] for v in runs.values() for x in v if "soft" in x]
+    turns = sum(x["agent_turn_count"] for x in xs) or 1
+    pc = [x["proactive_close"] for x in xs if x["proactive_close"] is not None]
+    lm = [x["language_mismatch"] for x in xs if x["language_mismatch"] is not None]
+    return {"symbol_share": round(sum(x["symbol_turns"] for x in xs) / turns, 3),
+            "long_share": round(sum(x["long_turns"] for x in xs) / turns, 3),
+            "lang_mismatch": round(sum(lm) / len(lm), 3) if lm else 0.0,
+            "proactive_close": round(sum(pc) / len(pc), 3) if pc else None}
+
+
+def evaluate(A, B, version=CURRENT, expect=None):
     pa, pb = cohort(A, "P"), cohort(B, "P")
     delta, common = total(pa, pb)
     sd = sd_of_delta(pa, pb, common) if common else 0.0
@@ -106,6 +124,21 @@ def evaluate(A, B, version=CURRENT):
     p_gain = permutation_p(pa, pb, common, delta) if common else 1.0
     p_loss = permutation_p(pb, pa, common, -delta) if common else 1.0
     vetoes = []
+    sa, sb = soft_summary(pa), soft_summary(pb)
+    for k, lim in SOFT_VETO.items():
+        if sa.get(k) is None or sb.get(k) is None:
+            continue
+        d = sb[k] - sa[k]
+        if (lim > 0 and d > lim) or (lim < 0 and d < lim):
+            vetoes.append(f"soft-skill regression: {k} {sa[k]} -> {sb[k]}")
+    expect_fail = []
+    for k, direction in (expect or {}).items():
+        if sa.get(k) is None or sb.get(k) is None:
+            expect_fail.append(f"{k}: no data")
+            continue
+        moved = sb[k] - sa[k]
+        if (direction == "down" and moved > -0.15) or (direction == "up" and moved < 0.15):
+            expect_fail.append(f"{k} {sa[k]} -> {sb[k]} (expected clearly {direction})")
     for prefix, name in (("G", "own buyers"), ("H", "held-out")):
         xa, xb = cohort(A, prefix), cohort(B, prefix)
         d2, c2 = total(xa, xb)
@@ -116,7 +149,7 @@ def evaluate(A, B, version=CURRENT):
     checks = {"delta": round(delta, 1), "sd": round(sd, 1), "p_gain": round(1 - p_gain, 3), "p_loss_test": round(p_loss, 3),
               "buyers_up": up, "buyers_down": down, "close_rate": (round(cra, 3), round(crb, 3)),
               "lost_always_sellers": lost_always, "new_guardrail_breaks": new_breaks, "vetoes": vetoes,
-              "min_runs_per_buyer": kmin, "buyers": len(common)}
+              "min_runs_per_buyer": kmin, "buyers": len(common), "soft": (sa, sb), "expect_fail": expect_fail}
     reasons = []
     if version == "v2-ni":  # non-inferiority, pre-registered for form changes (voice wording) that are not expected to move EUR
         if new_breaks or vetoes:
@@ -127,7 +160,9 @@ def evaluate(A, B, version=CURRENT):
             return "reject", [f"close rate down more than 5 points {cra:.0%} -> {crb:.0%}"], checks
         if kmin < 3:
             return "continue", ["non-inferiority needs 3 runs per buyer"], checks
-        ok = delta >= -sd
+        ok = delta >= -sd and not expect_fail
+        if expect_fail:
+            return "reject", ["form metric did not move: " + "; ".join(expect_fail)], checks
         return ("accept" if ok else "reject"), (["not worse than the champion within 1 sd; the form metric decides"] if ok else [f"delta {delta:+.0f} below -1 sd"]), checks
     if version == "v1":   # rule in coach/CLAUDE.md until 14:2x: delta above 1 sd, >=3 buyers, close rate not down
         better = delta > sd
@@ -204,7 +239,8 @@ def main():
     A = [x for x in argv[ia + 1:ib] if not x.startswith("--")] if ia < ib else [x for x in argv[ia + 1:] if not x.startswith("--")]
     B = [x for x in argv[ib + 1:] if not x.startswith("--")] if ib > ia else [x for x in argv[ib + 1:ia] if not x.startswith("--")]
     version = next((x.split("=")[1] for x in argv if x.startswith("--version=")), CURRENT)
-    v, why, ch = evaluate(load(A), load(B), version)
+    expect = dict(kv.split(":") for x in argv if x.startswith("--expect=") for kv in x.split("=", 1)[1].split(","))
+    v, why, ch = evaluate(load(A), load(B), version, expect)
     print(f"**Gate {version}: {v.upper()}**")
     for r in why:
         print(f"- {r}")
@@ -212,6 +248,10 @@ def main():
     print(f"\nPublic delta {ch['delta']:+.0f} EUR per pass (1 sd {ch['sd']:.0f}), P(gain) {ch['p_gain']:.2f}, "
           f"{ch['buyers_up']} up / {ch['buyers_down']} down of {ch['buyers']}, close rate (sellable) {ca:.0%} -> {cb:.0%}, "
           f"min runs per buyer {ch['min_runs_per_buyer']}.")
+    sa, sb = ch["soft"]
+    print("Soft skills (champion -> challenger): " + ", ".join(f"{k} {sa[k]} -> {sb[k]}" for k in sa))
+    if ch["expect_fail"]:
+        print("Expected form moves not met: " + "; ".join(ch["expect_fail"]))
 
 
 if __name__ == "__main__":

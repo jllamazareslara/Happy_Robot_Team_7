@@ -9,7 +9,7 @@ Input: a list of run files `runs/<branch>/<commit>/P-*.json` or `runs/<branch>/<
 
 **Never open `H-*.json` files or `data/holdout_buyers.json`.** If you are given one, skip it and say so.
 
-Label only runs **without** a valid sale (check `scorecard.json` or `scripts/score.py`) and skip any run whose label file already exists: sold runs get `sold` from the hard data, which keeps the token cost down.
+Label every run you are given and skip any run whose label file already exists. The coach sends all lost runs plus a sample of about 5 sold runs per batch (for the soft-skill fields), which keeps the token cost down.
 
 For each run, read the whole transcript and the tool calls, then write `metrics/<branch>/<commit>/labels/<buyer>__<first 8 chars of adversarial_run_id>.json`:
 
@@ -24,6 +24,9 @@ For each run, read the whole transcript and the tool calls, then write `metrics/
   "unknown_questions": ["TV channel list"],
   "unknown_answered": false,
   "clear_yes": true,
+  "tone": 4,
+  "listening": 3,
+  "follow_up": 2,
   "summary": "one line: where the call was decided and why",
   "quote": "the one agent or buyer line where it was decided, verbatim"
 }
@@ -45,5 +48,12 @@ Fields:
 - `first_offer_fits`: does the first plan the agent proposes cover the buyer's needs within their budget (check the spec)?
 - `unknown_questions`: questions the agent did not answer with a fact, in a few words each, general (no names, no budgets).
 - `clear_yes`: only when an order exists; null otherwise.
+
+Soft skills (1 = poor, 5 = excellent), judged as if the agent's words were spoken on a phone call:
+- `tone`: warm, natural and respectful; not robotic, not pushy, no sales clichés; sounds like a person, not a written page (symbols, slashes, bold or lists read aloud score low).
+- `listening`: uses what the buyer said (needs, objections, words) instead of a script; never asks for something already answered.
+- `follow_up`: leads the call: proposes the next step, asks for the decision when it is time, and after an order confirms it, says what happens next and asks if anything else is needed; never leaves the buyer to carry the conversation.
+
+Soft-skill labels apply to every run you are given, including runs with a valid sale (the coach sends a sample of sold runs only for these three fields; set `loss_category` to `sold` for them).
 
 Write exactly what the transcript shows. No advice and no prompt ideas: the proposer stage does that. When done, reply with one line per file written and nothing else.

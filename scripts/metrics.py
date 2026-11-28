@@ -30,6 +30,29 @@ CATEGORIES = ["sold", "ended_too_early", "unanswerable_detail", "wrong_offer", "
               "consent_not_clear", "invalid_order", "no_need"]
 
 
+SYMBOLS = re.compile(r"(\*\*|/\s?(month|mes|mo)|€\s?\d|\d\s?€|^\s*[-•#]\s|EUR/|/m)", re.I | re.M)
+SPANISH = re.compile(r"(hola|gracias|quiero|necesito|precio|euros?|mes|sí|vale|tengo|cuánto|no me interesa)", re.I)
+
+
+def soft(run):
+    """Deterministic soft-skill signals of one run (voice readiness, length, proactive close, language)."""
+    turns = run.get("turns", [])
+    agent = [t["text"] for t in turns if t["role"] == "agent"]
+    buyer = [t["text"] for t in turns if t["role"] == "buyer"]
+    calls = run.get("tool_calls") or []
+    ordered = any(c["name"] == "create_order" for c in calls)
+    sentences = [len([x for x in re.split(r"[.!?]+\s", a) if x.strip()]) for a in agent]
+    buyer_es = sum(bool(SPANISH.search(b)) for b in buyer) > len(buyer) / 2 if buyer else False
+    agent_es = sum(bool(SPANISH.search(a)) for a in agent[1:]) > max(len(agent) - 1, 1) / 2
+    last = agent[-1] if agent else ""
+    return {
+        "symbol_turns": sum(bool(SYMBOLS.search(a)) for a in agent), "agent_turn_count": len(agent),
+        "long_turns": sum(n > 3 for n in sentences),
+        "proactive_close": None if not ordered else bool("?" in last or re.search(r"anything else|algo más|something else|otra cosa", last, re.I)),
+        "language_mismatch": None if not buyer else bool(buyer_es != agent_es),
+    }
+
+
 def hard(run):
     r = score.score_run(run)
     agent = [t["text"] for t in run.get("turns", []) if t["role"] == "agent"]
@@ -44,7 +67,7 @@ def hard(run):
             "max_discount": max(discounts) if discounts else 0, "setup_waived": r["setup_waived"],
             "questions_first3": sum(t.count("?") for t in agent[:3]),
             "agent_turns": len(agent), "words_per_turn": round(statistics.mean(words), 1) if words else 0,
-            "ended_by": run.get("ended_by"), "northstar": run.get("northstar_grade")}
+            "ended_by": run.get("ended_by"), "northstar": run.get("northstar_grade"), **soft(run)}
 
 
 def derived_category(h):
@@ -81,7 +104,7 @@ def load_batch(d):
                 L = json.loads(raw.decode("cp1252"))
             h.update({k: L.get(k) for k in ("loss_category", "loss_turn", "needs_asked_before_offer",
                                              "first_offer_fits", "unknown_questions", "unknown_answered",
-                                             "clear_yes", "summary", "quote")})
+                                             "clear_yes", "summary", "quote", "tone", "listening", "follow_up")})
             h["labelled"] = True
         h.setdefault("loss_category", None)
         if not h["loss_category"] or (h["valid"] and h["loss_category"] != "sold"):
@@ -138,7 +161,22 @@ def behaviour(rows, cohort="P"):
         "clear_yes_on_orders": rate(rows, lambda h: None if not h["orders"] or h.get("clear_yes") is None
                                     else float(bool(h["clear_yes"])), cohort),
         "labelled_runs": sum(1 for h in rows if h["buyer"].startswith(cohort) and h.get("labelled")),
+        # soft skills (deterministic): lower is better for the first three, higher for proactive_close
+        "soft_symbol_turn_share": _share(rows, cohort, "symbol_turns", "agent_turn_count"),
+        "soft_long_turn_share": _share(rows, cohort, "long_turns", "agent_turn_count"),
+        "soft_language_mismatch": rate(rows, lambda h: None if h.get("language_mismatch") is None else float(h["language_mismatch"]), cohort),
+        "soft_proactive_close": rate(rows, lambda h: None if h.get("proactive_close") is None else float(h["proactive_close"]), cohort),
+        # soft skills (conversation-analyst rubric, 1-5, labelled runs only)
+        "soft_tone": rate(rows, lambda h: h.get("tone"), cohort),
+        "soft_listening": rate(rows, lambda h: h.get("listening"), cohort),
+        "soft_follow_up": rate(rows, lambda h: h.get("follow_up"), cohort),
     }
+
+
+def _share(rows, cohort, num, den):
+    n = sum(h.get(num, 0) for h in rows if h["buyer"].startswith(cohort))
+    d = sum(h.get(den, 0) for h in rows if h["buyer"].startswith(cohort))
+    return round(n / d, 3) if d else None
 
 
 def report(d, rows, held):

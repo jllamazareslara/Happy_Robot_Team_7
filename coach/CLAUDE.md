@@ -34,6 +34,7 @@ Counters live in `coach/BUDGET.md`; the coach updates them every cycle and check
   | Public 20 (`P-xxx`) | `runs/<b>/<c>/P-*.json` | **Decide**: EUR per pass, paired, above noise |
   | Own test buyers (`G-xxx`) | `runs/<b>/<c>/own/G-*.json`, specs `data/own_buyers.json`, ids `data/own_tests.json` | **Generalise and check the mechanism**: stand in for buyers we never see (35% of the score); a clear drop blocks; the predicted metric must move |
   | Held-out (`H-xxx`) | `runs/<b>/<c>/H-*.json` | **Veto only, blind** (see below) |
+  | Soft skills (all public and G runs) | `scripts/metrics.py` `soft_*` rows; `conversation-analyst` `tone`, `listening`, `follow_up` (1-5) | **Veto any regression; decide form changes.** How the agent sounds on a phone: prices and numbers said as spoken (no symbols, slashes, bold), turns of 3 sentences or fewer, the buyer's language, a proactive close after the order (confirm, next step, "anything else?"), warm tone, real listening. A challenger that sells the same but sounds worse is rejected; a form change (wording, tone, follow-up) is judged by non-inferiority on EUR (`coach/GATE.md` v2-ni) plus its declared soft metric moving (`--expect`) |
 
 ## One cycle
 
@@ -52,7 +53,7 @@ Counters live in `coach/BUDGET.md`; the coach updates them every cycle and check
 2. **Stage 1 · Analyse** (new runs only).
    - Collect completed runs not yet in `runs/` on the champion and on open `coach-*` branches (`run-collector` subagents, 5 buyers each, in parallel; G runs go to `own/`). Member branches: collect only if `coach/PLAN.md` or the ledger points to them; their ideas reach the coach through their journals.
    - `python3 scripts/score.py runs/<b>/<c> --write`.
-   - `conversation-analyst` subagents in parallel, about 10 public or G runs each (never `H-*`), then `python3 scripts/metrics.py runs/<b>/<c> --write`. This gives `metrics/<b>/<c>/summary.md`: EUR per pass per layer, behaviour metrics (close rate, discounts, questions, turn length, who ends the call, needs asked, clear yes) and **where the money is lost**, by loss category, in EUR per pass.
+   - `conversation-analyst` subagents in parallel, about 10 public or G runs each (never `H-*`): all lost runs plus about 5 sold runs per batch for the soft-skill fields, then `python3 scripts/metrics.py runs/<b>/<c> --write`. This gives `metrics/<b>/<c>/summary.md`: EUR per pass per layer, behaviour metrics (close rate, discounts, questions, turn length, who ends the call, needs asked, clear yes) and **where the money is lost**, by loss category, in EUR per pass.
    - `buyer-designer` when the top-3 loss categories of the champion have no G buyer yet (at most 3 new per cycle, balanced archetypes), and to copy the G suite onto every new `coach-*` branch (tests live per branch).
 3. **Stage 2 · Propose and implement** (only when no challenger is being measured, and before 15:30).
    - Idea source, in order: `coach/PLAN.md` steps; else the champion's loss map: the category with most EUR per pass that is general (hits at least 3 public runs or 1 G buyer), whose mechanism is not `rejected` in the ledger (or the proposal cites what changed since); member journals and `insights/LEARNINGS.md` give evidence and wording ideas, but the coach writes the change itself (only coach-made changes count for the coach mark: credit the member).

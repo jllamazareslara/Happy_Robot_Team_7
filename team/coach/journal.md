@@ -113,3 +113,8 @@ runs:     pass 1 launched ~15:12; passes 2-3 must start before 15:30.
 
 ## 15:1x · coach loop stopped by Pablo
 state:    no cycle scheduled. coach-7-voice-close: pass 1 (20 public, launched ~15:12) is running on HappyRobot and is not collected (ids in runs/coach-7-voice-close/01a22278-7218/pass1-launched.txt); pass 2 was not launched. No PR open by the coach, no branch half-edited. coach-6 rejected and frozen. Ledger row 10 stays `testing` until someone collects pass 1 or the idea is dropped.
+
+## 15:2x · soft-skill layer added to the coach (Pablo's request)
+why:      EUR and conversion miss how the agent sounds. Pablo's live call: prices read literally ("29 euros slash month") and no proactive close after the order.
+change:   scripts/metrics.py `soft()` per run: symbol_share (written symbols read aloud), long_share (>3 sentences), lang_mismatch, proactive_close (order -> agent asks "anything else?"). conversation-analyst scores tone, listening, follow_up (1-5), also on a sample of sold runs. scripts/gate.py: soft-skill veto on every comparison (coach/GATE.md table) and `--expect=key:up|down` for form changes under v2-ni. coach/CLAUDE.md: soft skills are the 4th benchmark layer.
+champion: symbol_share 0.48, long_share 0.04, lang_mismatch 0.0, proactive_close 0.0 (0 of 41 orders).

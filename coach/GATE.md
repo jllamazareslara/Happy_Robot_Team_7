@@ -24,6 +24,18 @@ Early stops (save passes, never accept early):
 - a guardrail break or a veto at any point -> reject.
 - With 1 run per buyer: never reject on EUR alone. Backtest: one pass of the same text swings up to ~3,900 EUR, and 3 of 11 A/A splits looked "clearly worse".
 
+## Soft-skill layer (every version, added 15:2x on Pablo's request)
+The agent is judged on how it sounds, not only on EUR and conversion. Deterministic signals from `scripts/metrics.py` (`soft_*`), computed by `scripts/gate.py` on every comparison:
+
+| Signal | Meaning | Veto if the challenger is worse by |
+|---|---|---|
+| symbol_share | agent turns with written symbols read aloud (€29/month, **bold**, lists) | +10 points |
+| long_share | agent turns longer than 3 sentences (monologues) | +10 points |
+| lang_mismatch | runs where the agent answers in a language other than the buyer's | +5 points |
+| proactive_close | orders where the agent closes by asking if anything else is needed | -20 points |
+
+Plus the analyst's 1-5 scores (`tone`, `listening`, `follow_up`) in `metrics.py`, reported in every PR. For a form change, declare the expected move with `--expect=symbol_share:down,proactive_close:up`: it must move at least 15 points the right way. Champion today (d1-on-offer): symbol_share 0.48, long_share 0.04, lang_mismatch 0.0, proactive_close 0.0 (0 of 41 orders).
+
 ## Variant v2-ni (non-inferiority), pre-registered 15:12 for coach-7-voice-close
 For form changes that are not expected to move EUR (how prices are spoken, how the call ends). `python3 scripts/gate.py --version=v2-ni ...`: accept with 3 runs per buyer if public delta >= -1 sd, close rate not down more than 5 points, no new guardrail breaks (double orders matter most here), no veto; reject early if clearly worse after 2 runs. The decision then rests on the form metric declared in the ledger (share of agent turns with written symbols; share of orders where the agent closes with a question).
 
