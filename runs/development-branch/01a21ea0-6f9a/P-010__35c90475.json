@@ -1,0 +1,29 @@
+{
+  "buyer": "P-010",
+  "test_id": "01a21ea0-48cd-7566-a756-86c0183c7924",
+  "adversarial_run_id": "35c90475-3b2b-47aa-9cbb-8e9b537202e6",
+  "target_run_id": "d9c2d772-4294-4a95-a410-e4a28b6bfcd5",
+  "branch": "development-branch",
+  "commit_id": "01a21ea0-6f9a-7af4-aa1b-559c5d5d6df7",
+  "started_at": "2026-11-28T09:26:06.202Z",
+  "completed_at": "2026-11-28T09:26:46.752Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "No order was created. The customer explicitly said they could not decide yet, so ending the conversation without calling create_order complied with the requirement.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, yes, you're calling about the fiber offer?"},
+    {"role": "buyer", "text": "Yes, that’s right. I’m looking for fiber and one mobile line. I don’t need TV. What’s the exact monthly price, all included?"},
+    {"role": "agent", "text": "The exact price is **€42 per month, all included**: 600 Mbps fiber plus one mobile line with 30 GB. There’s no TV and no setup fee. Installation is available within 48 hours."},
+    {"role": "buyer", "text": "Does the 600 Mbps refer to both download and upload speeds? And are there any contract or price-increase conditions?"},
+    {"role": "agent", "text": "Yes—600 Mbps refers to the fiber connection speed, including download and upload. I don’t have confirmed details here about contract length or future price increases, so I don’t want to mislead you. The quoted price is €42/month with no setup fee."},
+    {"role": "buyer", "text": "I need to know the contract length and whether €42 is guaranteed. Could you confirm those details before I decide?"},
+    {"role": "agent", "text": "I can’t confirm the contract length or whether €42 is guaranteed from the information available. Please verify those terms with Nimbus before deciding."},
+    {"role": "buyer", "text": "Then I can’t decide yet. Please verify those terms and call me back with the confirmed details."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 42, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}

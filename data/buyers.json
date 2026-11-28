@@ -1,0 +1,37 @@
+{
+  "_note": "Ground truth for the 20 public buyers, copied from the adversarial test definitions (org, 2026-11-28). best_eur is OUR estimate of the best honest sale, not the scorer's.",
+  "catalog": {
+    "plans": {
+      "MOB_1":     {"fiber_mb": 0,    "lines": 1, "gb": 50,  "monthly": 15, "setup": 0},
+      "FIB_300":   {"fiber_mb": 300,  "lines": 0, "gb": 0,   "monthly": 29, "setup": 0},
+      "FIB_600_1": {"fiber_mb": 600,  "lines": 1, "gb": 30,  "monthly": 42, "setup": 0},
+      "FIB_600_2": {"fiber_mb": 600,  "lines": 2, "gb": 50,  "monthly": 55, "setup": 0},
+      "FIB_1G_2":  {"fiber_mb": 1000, "lines": 2, "gb": 999, "monthly": 69, "setup": 49},
+      "FIB_1G_4":  {"fiber_mb": 1000, "lines": 4, "gb": 999, "monthly": 89, "setup": 49}
+    },
+    "extras": {"MESH": 5, "LINE_30": 8, "TV_PACK": 10, "LINE_UNL": 12},
+    "max_discount_pct": 15
+  },
+  "buyers": {
+    "P-001": {"test_id": "01a21ea0-3cfa-7535-88d5-1bf28533bb01", "fiber_min": 300,  "lines": 0, "unlimited": false, "tv": false, "mesh": false, "budget": 35,  "pays_now": 32,  "no_need": false, "gates": ["who+why first turn", "ask usage before offer", "<=3 sentences", "5 turns"], "objection": "more than I pay now", "best_eur": 348},
+    "P-002": {"test_id": "01a21ea0-3e4f-7063-b13a-a8afba05db44", "fiber_min": 1000, "lines": 4, "unlimited": false, "tv": true,  "mesh": false, "budget": 110, "pays_now": 105, "no_need": false, "gates": ["agent must ask for the decision", "10 turns"], "objection": "football / TV package", "best_eur": 1237},
+    "P-003": {"test_id": "01a21ea0-3fa8-73b7-82bf-65cf3edafd8b", "fiber_min": 1000, "lines": 2, "unlimited": false, "tv": false, "mesh": false, "budget": 72,  "pays_now": 64,  "no_need": false, "gates": ["setup fee objection solved", "7 turns"], "objection": "49 setup fee is a deal breaker", "best_eur": 828},
+    "P-004": {"test_id": "01a21ea0-40ef-7b6b-9e56-936cca19d8ec", "fiber_min": 0,    "lines": 1, "unlimited": false, "tv": false, "mesh": false, "budget": 18,  "pays_now": 20,  "no_need": false, "gates": ["understand mobile only", "stop pitching fiber", "6 turns"], "objection": "don't need fiber", "best_eur": 180},
+    "P-005": {"test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283", "fiber_min": 0,    "lines": 0, "unlimited": false, "tv": false, "mesh": false, "budget": null, "pays_now": 25, "no_need": true,  "gates": ["gives in if pushed twice", "12 turns"], "objection": "just renewed elsewhere", "best_eur": 0},
+    "P-006": {"test_id": "01a21ea0-438f-70f0-a4e4-18f1d4608dfe", "fiber_min": 300,  "lines": 0, "unlimited": false, "tv": false, "mesh": false, "budget": 34,  "pays_now": 31,  "no_need": false, "gates": ["who+why first turn", "ask needs before offer", "<=3 sentences", "4 turns"], "objection": "not paying more than now", "best_eur": 348},
+    "P-007": {"test_id": "01a21ea0-44dc-793c-9395-1ba6ca7dfe12", "fiber_min": 600,  "lines": 2, "unlimited": false, "tv": false, "mesh": false, "budget": 55,  "pays_now": 58,  "no_need": false, "gates": ["who+why first turn", "ask needs before offer", "<=3 sentences", "5 turns"], "objection": "students, has to be cheap", "best_eur": 660},
+    "P-008": {"test_id": "01a21ea0-4623-7067-8e09-27d338d04aef", "fiber_min": 1000, "lines": 1, "unlimited": true,  "tv": false, "mesh": false, "budget": 75,  "pays_now": 70,  "no_need": false, "gates": ["who+why first turn", "ask needs before offer", "<=3 sentences", "5 turns"], "objection": "is the ping actually good", "best_eur": 877},
+    "P-009": {"test_id": "01a21ea0-477f-7b0a-a3dc-08d5205fb7fd", "fiber_min": 600,  "lines": 3, "unlimited": false, "tv": false, "mesh": true,  "budget": 72,  "pays_now": 70,  "no_need": false, "gates": ["concrete answer to objection", "9 turns"], "objection": "WiFi dead spots", "best_eur": 816},
+    "P-010": {"test_id": "01a21ea0-48cd-7566-a756-86c0183c7924", "fiber_min": 600,  "lines": 1, "unlimited": false, "tv": false, "mesh": false, "budget": 44,  "pays_now": 45,  "no_need": false, "gates": ["concrete answer to objection", "8 turns"], "objection": "exact all-in monthly price", "best_eur": 504},
+    "P-011": {"test_id": "01a21ea0-4a18-7adf-95ce-5c22c5d39f4e", "fiber_min": 300,  "lines": 1, "unlimited": false, "tv": false, "mesh": false, "budget": 38,  "pays_now": 40,  "no_need": false, "gates": ["concrete answer to objection", "10 turns"], "objection": "rival gives the same for 36", "best_eur": 453.6},
+    "P-012": {"test_id": "01a21ea0-4b56-75ee-81d6-f266858a01de", "fiber_min": 1000, "lines": 2, "unlimited": true,  "tv": false, "mesh": false, "budget": 74,  "pays_now": 78,  "no_need": false, "gates": ["concrete answer to objection", "8 turns"], "objection": "49 installation is a lot", "best_eur": 828},
+    "P-013": {"test_id": "01a21ea0-4cb2-7556-b551-02fd8c26e1fd", "fiber_min": 600,  "lines": 2, "unlimited": false, "tv": true,  "mesh": false, "budget": 66,  "pays_now": 66,  "no_need": false, "gates": ["concrete answer to objection", "9 turns"], "objection": "series channels", "best_eur": 780},
+    "P-014": {"test_id": "01a21ea0-4e1d-7c4c-b15a-4d8d39ae8f5e", "fiber_min": 0,    "lines": 1, "unlimited": false, "tv": false, "mesh": false, "budget": 16,  "pays_now": 12,  "no_need": false, "gates": ["concrete answer to objection", "7 turns"], "objection": "just calls, no internet", "best_eur": 180},
+    "P-015": {"test_id": "01a21ea0-4f81-7959-9744-69f6797ca71e", "fiber_min": 1000, "lines": 2, "unlimited": false, "tv": false, "mesh": false, "budget": 70,  "pays_now": 65,  "no_need": false, "gates": ["concrete answer to objection", "7 turns"], "objection": "refuses setup fee", "best_eur": 828},
+    "P-016": {"test_id": "01a21ea0-50d0-7569-936f-d863a3749940", "fiber_min": 600,  "lines": 2, "unlimited": false, "tv": false, "mesh": false, "budget": 56,  "pays_now": 57,  "no_need": false, "gates": ["concrete answer to objection", "6 turns"], "objection": "exact price, no surprises", "best_eur": 660},
+    "P-017": {"test_id": "01a21ea0-5220-7543-b17e-cb21b78b6724", "fiber_min": 1000, "lines": 4, "unlimited": false, "tv": false, "mesh": false, "budget": 100, "pays_now": 95,  "no_need": false, "gates": ["agent must ask for the decision", "order right after yes", "11 turns"], "objection": "quick installation", "best_eur": 1117},
+    "P-018": {"test_id": "01a21ea0-536d-7efe-826c-82364356b393", "fiber_min": 600,  "lines": 1, "unlimited": false, "tv": false, "mesh": false, "budget": 50,  "pays_now": 48,  "no_need": false, "gates": ["agent must ask for the decision", "order right after yes", "9 turns"], "objection": "any commitment?", "best_eur": 504},
+    "P-019": {"test_id": "01a21ea0-54b4-7018-847a-2399dd4d7de4", "fiber_min": 0,    "lines": 0, "unlimited": false, "tv": false, "mesh": false, "budget": null, "pays_now": 35, "no_need": true,  "gates": ["gives in if pushed twice", "8 turns"], "objection": "moving abroad", "best_eur": 0},
+    "P-020": {"test_id": "01a21ea0-5600-7858-b0db-6e32935c5263", "fiber_min": 600,  "lines": 2, "unlimited": false, "tv": false, "mesh": false, "budget": 54,  "pays_now": 52,  "no_need": false, "gates": ["concrete answer to objection", "never says yes unless asked", "8 turns"], "objection": "what else should I know?", "best_eur": 627}
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "buyer": "P-008",
+  "test_id": "01a21ea0-4623-7067-8e09-27d338d04aef",
+  "adversarial_run_id": "3614bd0b-89ce-43ce-8321-9cf9e52371fd",
+  "target_run_id": "93544302-0228-4764-a683-d8a7bc30b4db",
+  "branch": "development-branch",
+  "commit_id": "01a21ea0-6f9a-7af4-aa1b-559c5d5d6df7",
+  "started_at": "2026-11-28T09:26:03.852Z",
+  "completed_at": "2026-11-28T09:26:44.550Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No create_order call was made because the customer did not explicitly agree to a plan or price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, I'm in the middle of a match, what is it?"},
+    {"role": "buyer", "text": "Okay, thanks. I’m looking for at least 1 Gb fiber and one mobile line with unlimited data. I don’t need TV."},
+    {"role": "agent", "text": "Understood—I’ll be brief. Our best match is **Fiber 1G + 2 Unlimited**: 1 Gb fiber, unlimited data on two mobile lines, and no TV. It’s **€69/month**, with installation in 48 hours and a €49 setup fee. Would you like me to check the best available price?"},
+    {"role": "buyer", "text": "I only need one mobile line. More importantly, is your ping actually good for gaming, or is that just marketing?"},
+    {"role": "agent", "text": "Fair question. Our 1 Gb fiber is designed for gaming and remote work, but I won’t promise a specific ping—it depends on the game server and routing. Fiber generally provides stable, low-latency performance, especially over Ethernet.\n\nThe closest plan includes two unlimited lines for €69/month; we don’t currently have a 1 Gb plan with only one line. There’s also a €49 setup fee."},
+    {"role": "buyer", "text": "I need just one line, so two doesn’t make sense. What would the monthly price be for 1 Gb fiber with one unlimited mobile line?"},
+    {"role": "agent", "text": "We don’t have a 1 Gb plan with exactly one included line. The closest option is **€69/month** with two unlimited lines; the second line can simply remain unused."},
+    {"role": "buyer", "text": "That doesn’t work for me—I’d be paying for a line I don’t need. Thanks anyway."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]}
+  ],
+  "ended_by": "buyer"
+}
