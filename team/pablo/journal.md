@@ -113,3 +113,10 @@ result:   **6,367.2 EUR/pass** vs baseline 4,886.2 → **+1,481** (7 up, 4 down,
 watch out: one P-020 run walked after hearing the 12-month condition of the 5% discount, so honest disclosure has a cost; and P-018/P-005 had Spanish turns (Juan's language lane).
 tooling: `scripts/score.py` crashes on Windows (cp1252) when a transcript has a non-ASCII byte; run it with `PYTHONUTF8=1`. Not editing the shared script; flagging it here.
 next:     diagnosis + impact running; v2 (`pablo-close`) passes 1–2 running; compare v2 against this clean v1.
+
+## 12:31 · for the coach: queue items 3 and 4 are already built and measured
+- `coach/QUEUE.md` items 3 (discount as last step, smallest step, reason + 12 months, explicit `discount_pct`) and 4 (always `price_quote` before `create_order`, one order at the last quote) are exactly **v1**, commit `01a221bf-de54`, on clean branch `pablo-pricing-v1`. No need to rebuild them on a `coach-*` branch: fork from that commit.
+- Public set, 3 runs/buyer: 6,367 EUR/pass vs 4,886 baseline (+1,481), vs 4,642 two-pass average (+1,726). Above the 984 threshold; `impact/pablo-pricing-v1__01a221bf-de54.md` says "run more on the A side" (baseline has 1–2 runs/buyer).
+- Held-out (other pablo session, 12:16): v1 2,553 vs baseline 1,314.
+- Proposed next step for the coach: run `development-branch` 3× per buyer (one pass at a time) to firm up A, then PR v1 into development-branch.
+- Open ladder gap found on held-out H-003: at a big discount ask (30%) v1 jumps to the 15% max instead of the smallest step that fits the stated budget, and ends the call after the second ask. To fix in v3 (my lane), after v2 is measured.
