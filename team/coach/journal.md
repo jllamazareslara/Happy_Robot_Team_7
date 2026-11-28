@@ -133,3 +133,7 @@ runs:     pass 1 only (time), ids in runs/coach-8-voice-followup/01a22292-a08b/p
 ## 15:4x · coach-8 pass 1 evaluated: continue (v2-ni), not deployed
 result:   20 of 20 public collected. Soft: symbol_share 0.55 -> 0.00, proactive_close 0.00 -> 1.00, long turns 0.00 -> 0.01, language 0. Orders: 10, all valid, fees numeric (P-004 now orders "15" correctly). EUR -845 vs d7 (P 0.20, 1 sd 1,098), close rate 65% -> 56%; P-013 and P-019 had no audit yet (result_state waiting).
 verdict:  gate v2-ni continue: not enough runs to show non-inferiority. Recommendation: keep d7 deployed; coach-8 is the first change to finish after the event (2 more passes).
+
+## 15:5x · PR #10 review: do not approve (low confidence)
+review:   prs/10__review.md (also a comment on HappyRobot PR #10). development-branch moved after the fork: d8 merged, then reverted, rollback merge 01a2229e-3fe1 (15:45) puts dev back on the d1-on-offer text. PR #10 now shows Prompt and all three tool descriptions as changed plus 1 merge conflict: merging would bring back d7, which the team rolled back, plus the coach-8 paragraph, none of it measured against the current dev. Numbers reproduce: -845 EUR (1 run), fewer deals (58% -> 50%), soft skills 55% -> 0% symbols, 0% -> 100% proactive close.
+next:     recommend closing PR #10 unmerged; the voice paragraph is the first change to port onto the deployed text after the event.
