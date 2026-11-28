@@ -26,7 +26,7 @@ Everything here is a guess, a calculation, a plan or an open question. None of i
 - How does the scorer treat a sale to a buyer with no need (P-005, P-019 style)?
 - How many tests can run in parallel before the platform throttles?
 - Which `orders` rows are ours vs the organizers'? Our guess from timestamps: 09:15–09:16 = organizers' scorer, 09:26 = ours.
-- What do Classic and Turbo authoring modes change (model, latency, editable fields), and which do the scorer and the live demo use? (We know the MCP requires choosing one; the report found no public docs.)
+- ~~What do Classic and Turbo change?~~ Answered from HappyRobot's docs, see 1-KNOWN.md. Our pick: **Classic**, since our edits are a prompt and a few tool descriptions (not confirmed until we try one edit on a branch).
 - Does the Northstar or policy check require the agent to *say* the discount reason and the 12-month commitment?
 - Is a test's duration a wall-clock or turn limit, or just typical length? The README only says a test takes "about 40 seconds" (20–70 s). The report treats it as a hard 40 s limit; **we haven't confirmed any limit**. Watch for cut-off conversations in transcripts.
 - Are hidden buyers drawn from the same persona distribution as the public ones? Which languages? Scored once or averaged over several runs?

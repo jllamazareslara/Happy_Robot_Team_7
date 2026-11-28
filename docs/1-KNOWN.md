@@ -93,6 +93,7 @@ Rules:
 - `get_prompt_editing_context` returns `forbidden (component.view)` for our user. `get_node_schema` on the prompt node does return the prompt.
 - The agent config shows no greeting set.
 - The HappyRobot MCP requires choosing **Classic or Turbo** authoring mode and starting an authoring session before any authoring call.
+- **Classic vs Turbo** [HappyRobot docs, Prisma MCP page]: an *authoring method for our MCP client only*. Classic = edit with one node mutation at a time (the default; tools like `update_prompt`, `update_tool`). Turbo = our client's model edits the whole workflow as Python in a shared code workspace, then saves it with validation. It doesn't change the agent's model or what gets scored. Sessions last 24 h; drafts and write locks are shared per workflow version.
 - `query_twin` on `company_docs` needed a permission approval in Claude Code.
 - The `orders` table has no run id column.
 
