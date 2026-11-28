@@ -60,3 +60,7 @@ saw:      pass of the deployed text (runs on `coach-4-d1-on-offer`, same commit 
 change:   none to the agent. CHAMPION.md updated, ledger row 8 closed as `kept`. A pass on development-branch (d1-on-offer text) launched 14:21 to put its own runs in the benchmark.
 learned:  all collectors saw that `get_adversarial_test_runs` lists only 25 runs per test across all branches, so collect each batch soon after it ends. Run pools differ in size (many runs on the same shared tests), which makes a clean paired comparison depend on collecting by branch + time window.
 next:     collect the 14:21 dev pass; G buyers (buyer-designer) and conversation-analyst labels still not done; candidate B (reassure on unverifiable details, PLAN step 3) is the next proposal, only once nothing else is under measurement.
+
+## 14:3x · coach loop stopped on Juan's request
+what:     the recurring /coach cron (every 15 min) of this session was deleted; no new cycles, collectors, branches or deployments. Requested by Juan through another of his sessions (relayed by message, not typed here).
+state:    champion = d1-on-offer (PR #6, deployed 14:00 by Juan). One pass of 20 runs on development-branch (d1 text) was launched at 14:21 and is not collected; the hotfix pass and the coach-4 pass are scored (5,329 vs 6,207). Nothing half-edited, no open coach PR, no rollback needed. Candidate B (PLAN step 3) and the G buyers were not started.
