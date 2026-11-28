@@ -24,6 +24,9 @@ Early stops (save passes, never accept early):
 - a guardrail break or a veto at any point -> reject.
 - With 1 run per buyer: never reject on EUR alone. Backtest: one pass of the same text swings up to ~3,900 EUR, and 3 of 11 A/A splits looked "clearly worse".
 
+## Variant v2-ni (non-inferiority), pre-registered 15:12 for coach-7-voice-close
+For form changes that are not expected to move EUR (how prices are spoken, how the call ends). `python3 scripts/gate.py --version=v2-ni ...`: accept with 3 runs per buyer if public delta >= -1 sd, close rate not down more than 5 points, no new guardrail breaks (double orders matter most here), no veto; reject early if clearly worse after 2 runs. The decision then rests on the form metric declared in the ledger (share of agent turns with written symbols; share of orders where the agent closes with a question).
+
 ## Backtest (14:3x, `coach/gate_backtest.json` + split-half A/A of every batch with 2+ runs per buyer)
 | Version | Right | A/A accepted (false positives) | Known win (start -> v1, +1,216, P 0.94) | Known loss (v1 -> pablo-close, -2,597) |
 |---|---|---|---|---|

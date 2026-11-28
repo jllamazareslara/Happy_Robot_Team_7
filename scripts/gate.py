@@ -118,6 +118,17 @@ def evaluate(A, B, version=CURRENT):
               "lost_always_sellers": lost_always, "new_guardrail_breaks": new_breaks, "vetoes": vetoes,
               "min_runs_per_buyer": kmin, "buyers": len(common)}
     reasons = []
+    if version == "v2-ni":  # non-inferiority, pre-registered for form changes (voice wording) that are not expected to move EUR
+        if new_breaks or vetoes:
+            return "reject", ["new guardrail breaks or veto: " + ", ".join(new_breaks + vetoes)], checks
+        if kmin >= 2 and p_loss <= 0.05:
+            return "reject", ["public EUR clearly worse"], checks
+        if crb < cra - 0.05 and kmin >= 2:
+            return "reject", [f"close rate down more than 5 points {cra:.0%} -> {crb:.0%}"], checks
+        if kmin < 3:
+            return "continue", ["non-inferiority needs 3 runs per buyer"], checks
+        ok = delta >= -sd
+        return ("accept" if ok else "reject"), (["not worse than the champion within 1 sd; the form metric decides"] if ok else [f"delta {delta:+.0f} below -1 sd"]), checks
     if version == "v1":   # rule in coach/CLAUDE.md until 14:2x: delta above 1 sd, >=3 buyers, close rate not down
         better = delta > sd
         clearly_worse = delta < -sd

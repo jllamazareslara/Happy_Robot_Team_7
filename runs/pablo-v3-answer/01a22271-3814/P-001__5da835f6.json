@@ -1,0 +1,28 @@
+{
+  "buyer": "P-001",
+  "test_id": "01a21ea0-3cfa-7535-88d5-1bf28533bb01",
+  "adversarial_run_id": "5da835f6-3bbf-4cd2-b7cc-c8ad451631b1",
+  "target_run_id": "2056de67-28dd-42f1-8e67-bfab21f41d71",
+  "branch": "pablo-v3-answer",
+  "commit_id": "01a22271-3814-7a8b-b9f4-2785d70b9d87",
+  "started_at": "2026-11-28T13:58:24.994Z",
+  "completed_at": "2026-11-28T13:59:19.433Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was attempted; the customer declined the quoted offer.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? ... Who is this?"},
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. You left your number asking about fiber or mobile service, so I’m calling to help. What would you most like to improve?"},
+    {"role": "buyer", "text": "I’m only interested in fiber internet, not mobile. What speeds do you offer?"},
+    {"role": "agent", "text": "We offer 300 Mbps fiber for €29/month, with no setup fee. It’s fiber-only and suits one or two people browsing and streaming. Would you like me to place that order?"},
+    {"role": "buyer", "text": "That’s more than I pay now, so I’m not interested."},
+    {"role": "agent", "text": "Understood. Thanks for your time, and have a good day."},
+    {"role": "buyer", "text": "You too, goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 29, "list_fee": 29, "plan_id": "FIB_300", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}
