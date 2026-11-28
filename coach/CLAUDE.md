@@ -22,14 +22,21 @@ Run it from the repo root, in one session only (two coaches would collide):
    - changes requested or closed → mark the idea rejected in the queue with the reason;
    - still waiting → leave it. Never approve, never merge an unapproved PR.
    While a coach PR is open, don't start a new integration: one change at a time, so each result has one cause.
-5. **Integrate the top idea.** Only if no coach PR is open.
+5. **Fast path: a member branch that already wins goes first.** Before integrating anything new, check every member branch (`impact/`, scorecards). If one has, on a single commit:
+   - at least 3 runs per buyer on the 20 public buyers,
+   - a paired delta above the noise threshold against the baseline (A = all runs of agent text identical to `development-branch`: `development-branch` plus any untouched branch, like `juan-discovery` at 11:28),
+   - held-out tests (if any) not worse, and the lint below clean,
+   then open the PR from that branch into `development-branch` now, as it is. Don't rewrite it, don't re-measure it on a `coach-*` branch, and don't wait for more baseline runs: the PR says how many runs each side has and the reviewer judges the confidence. Credit the member in the PR and the CHANGELOG. Cancel any `coach-*` test that was re-measuring the same idea.
+   Only if no member branch qualifies, go to step 6.
+
+6. **Integrate the top idea.** Only if no coach PR is open.
    - `create_branch` from `development-branch`: `coach-<n>-<slug>`. Classic authoring mode.
-   - Write the change yourself, in general terms. Take the idea and its evidence from the member's branch, never their text as is. Change only the prompt, the initial message or a tool description. Prefer replacing lines to adding them.
+   - Write the change yourself, in general terms, on top of what's already merged. When combining a member's idea with others, take the idea and its evidence, not their text as is. Change only the prompt, the initial message or a tool description. Prefer replacing lines to adding them.
    - Lint before committing: no buyer name, budget or detail from the public tests; nothing addressed to the simulated buyer; tool names and parameters untouched; no price written from memory.
    - `commit_branch` with a message that names the idea.
-   - Run the 20 public buyers on the branch, 3 runs each (all in parallel), plus any held-out tests listed in `data/holdout.json`. If `development-branch`'s current commit has fewer than 3 runs per buyer, run it too until it has 3.
+   - Run the 20 public buyers on the branch, 3 runs each (all in parallel), plus any held-out tests listed in `data/holdout.json`. If the baseline side has fewer than 3 runs per buyer, counting every run of identical agent text (see step 5), run `development-branch` until it has 3.
    - Collect, score, and compare: `python3 scripts/score.py runs/development-branch/<commit> runs/coach-<n>-<slug>/<commit>`.
-6. **Decide by the rule.**
+7. **Decide by the rule.**
    Open a PR only if all hold:
    - at least 3 runs per buyer on both sides;
    - total paired delta is above the noise threshold: `python3 scripts/score.py --noise <every batch of the same agent text as development-branch>` (the 'Accept threshold' line for the runs per buyer you used). Recompute it whenever new runs of an unchanged agent arrive. Measured at 12:05 on 2 baseline passes: about 1,200 EUR per pass with 2 runs per buyer per side, about 1,000 with 3;
@@ -53,7 +60,7 @@ Run it from the repo root, in one session only (two coaches would collide):
    ```
    One issue per PR, never more. When the PR is merged or rejected, close the issue with a one-line comment saying which.
    Otherwise: leave the branch, mark the idea rejected in the queue with the numbers, and add it to the journal `team/coach/journal.md`. A rejected idea is a result: write what was learned.
-7. **Sync.** `scripts/sync.sh "coach: <what happened this cycle>"`. Reply in five lines or fewer: what came in, what was tested, PRs waiting for approval (with number), next idea in the queue.
+8. **Sync.** `scripts/sync.sh "coach: <what happened this cycle>"`. Reply in five lines or fewer: what came in, what was tested, PRs waiting for approval (with number), next idea in the queue.
 
 ## Held-out buyers: how not to bias the agent
 
