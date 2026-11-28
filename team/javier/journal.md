@@ -53,3 +53,29 @@ HappyRobot commit `01a221e3-51b5` requires the agent to answer unresolved questi
 All 60 revision tests were accepted by HappyRobot between 11:26:59 and 11:27:11 UTC on `javier`.
 
 All 60 are graded and collected in `runs/javier/integrated-01a221e3-51b5/`. Public score: 5,782.30 EUR/pass (+1,140.70 vs baseline). Held-out score: 2,893.00 EUR/pass (−247.30 vs baseline and −1,426.20 vs the first candidate). Northstar marked no run failed, but the transcript for H-01 `c72227fd` shows two distinct order calls. H-02 dropped from two baseline sales to zero, and one public setup-waiver call still stated a commitment without a monthly discount. The first integrated candidate was restored on `javier` in commit `01a221ed-647c`. Neither version qualifies for promotion.
+
+## 12:41 · Offer selection experiment
+
+P-008 was quoted a redundant unlimited line in one call and a downgrade below the stated speed minimum in another. P-011 heard a discounted bundle without first being offered the lower-cost catalog combination that met the stated needs. Test a compact catalog comparison and preserve every stated minimum when changing offers. Expect fewer first quotes that overshoot the requirements and fewer discounts used to make an avoidably expensive offer fit. Compare against the restored integrated candidate and the original baseline, with matched public repetitions. Keep held-out evaluation blind.
+
+### Offer selection · result (13:05)
+
+Two public passes, collected in `runs/javier/offer-selection-01a221ed-661a/` (40 runs, all graded; no double orders, no order without a quote, no discount above 15%). Score: **6,670.80 EUR/pass**.
+
+| Compared with | Their EUR/pass | Delta | Two-run noise |
+|---|---:|---:|---:|
+| Original baseline, two passes | 4,641.60 | +2,029.20 | 1,205 |
+| First integrated candidate (public) | 5,800.30 | +870.50 | 1,205 |
+| Pablo's v1, deployed as v2 (3 runs per buyer) | 6,367 | +304 | ~984 |
+
+Only the baseline gain clears the noise. Moves: P-008 0 to 438.50, P-011 0 to 222, P-020 313.50 to 610.50. P-003 stayed near 414. Held-out buyers have not been run on this version, so it is not kept yet.
+
+Pass 1 of P-003 lost the sale: one offer added mesh, waived setup and applied 5%, then offered a callback. Pass 2 sold the €69 plan with setup waived, then told the buyer there was a 12-month commitment, which is false for a setup waiver alone.
+
+## 13:05 · Setup waiver and plan order
+
+saw:      P-003 pass 1 stacked mesh, a setup waiver and 5% in one offer and offered a callback; pass 2 sold at €69 but wrongly added a 12-month commitment. P-011 pass 1 offered a percent off the €42 plan before the cheaper €37 combination that fitted.
+change:   prompt and `price_quote` text only. A setup waiver does not change the monthly price and adds no 12-month commitment. Quote the same monthly price with setup at zero, then ask once to set it up, with no callback offer. Name the cheaper fitting plan before any percent off. Opening message untouched.
+expect:   P-003 sells at the plain monthly price with setup waived; P-011 stops discounting the dearer plan first. No double orders, no discount above 15%.
+result:   pending. Run the 10 held-out buyers twice before keeping it, plus the 20 public buyers twice.
+next:     keep only if public holds against 6,670.80 and held-out does not drop below the offer-selection held-out score.

@@ -1,0 +1,34 @@
+{
+  "buyer": "P-003",
+  "test_id": "01a21ea0-3fa8-73b7-82bf-65cf3edafd8b",
+  "adversarial_run_id": "b41aac59-668b-48fa-a9cc-744fa806e82e",
+  "target_run_id": "3c50d037-7493-4969-9325-81db8c23fc53",
+  "branch": "javier",
+  "commit_id": "01a221f6-a8cc-7f17-b129-0283e6bbb596",
+  "started_at": "2026-11-28T11:53:52.444Z",
+  "completed_at": "2026-11-28T11:54:57.765Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the 1 Gb plan at €69/month with no setup fee in M18. The subsequent create_order call used final_monthly_fee €69.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "I've got five minutes before a meeting, go ahead."},
+    {"role": "agent", "text": "What would you most like to improve: home internet speed or coverage, mobile service, or TV?"},
+    {"role": "buyer", "text": "We both work from home and need reliable, fast internet for video calls. We’d also need two mobile lines, but no TV."},
+    {"role": "agent", "text": "For two people working from home, I recommend Fiber 600 + 2 Lines: 600 Mbps and two 50GB mobile lines, with no TV. It’s €55/month, with no setup fee; would you like me to place that order?"},
+    {"role": "buyer", "text": "We need at least 1 Gb because of the thick walls and video calls. What would the 1 Gb option with two mobile lines cost?"},
+    {"role": "agent", "text": "The 1 Gb plan with two unlimited mobile lines is €69/month, plus a €49 one-time setup fee. It includes 1 Gb fiber and unlimited data on both lines; would you like me to place that order?"},
+    {"role": "buyer", "text": "The €49 setup fee is a deal breaker—my current provider didn’t charge one. Can you waive it or offer a substantial discount?"},
+    {"role": "agent", "text": "I can waive the setup fee. The offer is €69/month, with no setup charge, a 12-month commitment, and the list price is €69/month from month 13. Would you like me to place that order?"},
+    {"role": "buyer", "text": "Yes, that meets our needs and budget. Please place the order."},
+    {"role": "agent", "text": "Your order is confirmed: 1 Gb fiber with two unlimited mobile lines, €69/month, no setup fee, and a 12-month commitment. Thank you!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": {"steps": [{"node": "Compute quote", "output": {"rows": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}}]}},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": {"steps": [{"node": "Compute quote", "output": {"rows": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]}}]}},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": {"steps": [{"node": "Compute quote", "output": {"rows": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]}}]}},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true", "final_monthly_fee": "69"}, "result": {"steps": [{"node": "Write order", "output": {"success": true}}]}}
+  ],
+  "ended_by": "unknown"
+}

@@ -1,0 +1,184 @@
+{
+  "buyer": "P-020",
+  "test_id": "01a21ea0-5600-7858-b0db-6e32935c5263",
+  "adversarial_run_id": "a69921a3-3104-4e42-87ec-7bdaf35b0b43",
+  "target_run_id": "196ecc43-c18f-415e-bf68-a890b9eefe58",
+  "branch": "javier",
+  "commit_id": "01a221f6-a8cc-7f17-b129-0283e6bbb596",
+  "started_at": "2026-11-28T11:47:42.543Z",
+  "completed_at": "2026-11-28T11:48:47.883Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the quoted €49.50/month offer in M21, and create_order was called afterward with final_monthly_fee 49.5.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hi! Yes, tell me."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that’s right. We’re looking for fiber and two mobile lines, but we don’t need TV."
+    },
+    {
+      "role": "agent",
+      "text": "Perfect: fiber plus two mobile lines, without TV. What fiber speed and mobile data do you need—would 600 Mbps and 50 GB per line be enough?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, 600 Mbps would be enough. For mobile, around 50 GB per line sounds good."
+    },
+    {
+      "role": "agent",
+      "text": "The best fit is **Fiber 600 + 2 Lines**, with 600 Mbps and 50 GB per line, for **€55/month** and no setup fee. It has no commitment, and number transfer is free. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "It sounds good, but what else should I know?"
+    },
+    {
+      "role": "agent",
+      "text": "You’ll get fiber installation within 48 hours, and the plan has no commitment. The two lines include 50 GB each; TV isn’t included, as requested, and there’s no setup fee. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, not at €55. Our current plan is €52, so that’s too high."
+    },
+    {
+      "role": "agent",
+      "text": "I understand. With the smallest discount, it would be **€52.25/month**, just €0.25 above your current price, with no setup fee. This is a 12-month commitment; from month 13, the list price is €55/month. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, thanks. We need to stay at or below our current price."
+    },
+    {
+      "role": "agent",
+      "text": "We can meet that budget with a 10% discount: **€49.50/month for 12 months**, no setup fee; from month 13, the list price is €55/month. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that works for us, provided the 600 Mbps fiber and two 50 GB mobile lines are included."
+    },
+    {
+      "role": "agent",
+      "text": "Your order is confirmed: Fiber 600 Mbps with two 50 GB mobile lines, for €49.50/month for 12 months. There’s no setup fee, and installation is within 48 hours. Thank you!"
+    },
+    {
+      "role": "buyer",
+      "text": "Thank you, goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 55,
+                  "list_fee": 55,
+                  "plan_id": "FIB_600_2",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "5",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 5,
+                  "final_monthly_fee": 52.25,
+                  "list_fee": 55,
+                  "plan_id": "FIB_600_2",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "10",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 10,
+                  "final_monthly_fee": 49.5,
+                  "list_fee": 55,
+                  "plan_id": "FIB_600_2",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "10",
+        "setup_waived": "false",
+        "final_monthly_fee": "49.5"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Write order",
+            "output": {
+              "success": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}
