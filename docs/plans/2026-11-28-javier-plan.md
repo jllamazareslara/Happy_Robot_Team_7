@@ -312,3 +312,43 @@ Clean on `javier` (matches `origin/javier`) except untracked `.DS_Store` files. 
 - `get_prompt_editing_context` now returns `forbidden: component.view` for this user, so the full prompt can't be read. Edit with `update_prompt` find_replace on a known sentence and verify with `compare_commits`. No local copy of the deployed prompt exists in the repo.
 - Scorer cutover: the platform already priced FIB_600_2 at 49 at 12:41:56Z, but `scripts/score.py` switches at 12:45Z, so a valid 49 order from 12:41-12:45Z is marked `fee_not_catalog`. Affects only that window; fix the cutover if someone edits the scorer.
 - Smoke runs split across two commit ids (9552, f341): the pending-commit quirk again. Select by branch and time.
+
+## Handoff · cross-branch loss scan (`team/javier/losses-main.md`)
+
+**Goal:** one file with every lost public sale on every branch: buyer, run, turn, why and EUR (the buyer's `best_eur`), largest first. It shows which loss patterns are common to all branches.
+
+**Done**
+- `team/javier/notes-losses-2.md` (P-011..P-020 on offer selection), committed as `7e24c10`.
+- `team/javier/losses-main.md`: 9 folders merged, 158 lost runs, 102,623.6 EUR. The "Folders done" table lists them.
+- Every merge goes through `python3 -I /tmp/hr-merge/merge_losses.py team/javier/losses-main.md <rows.txt> "<folder label>" <P-run count>`. It dedupes rows by folder and run, keeps the table sorted by EUR, normalises the number format and adds the folder to "Folders done".
+- Skipped, because they already have a per-run loss analysis: `javier/baseline-public-2` (`loss-patterns.md`) and the 4 folders in `diagnostics/`.
+
+**In progress:** nothing half-done. The 6 folders under "Still to scan" in `losses-main.md` haven't started.
+
+**Next steps**
+1. Run one Sonnet `worker` per remaining folder, using the same read-only brief:
+   - Run `scripts/score.py` on the folder.
+   - Open exact `P-*` filenames only, never `H-*`.
+   - Turns are 1-based.
+   - EUR is `best_eur` per lost run; skip P-005 and P-019.
+   - Re-read the turns before claiming anything unusual.
+   - Return rows only.
+2. Spot-check surprising rows before merging (see gotchas), then merge with the script.
+3. Add a short "Patterns" section at the top of `losses-main.md`. Candidates so far:
+   - "Can't confirm" on facts that exist: no other fees, no commitment on base plans, 12 months only with a discount.
+   - "Can't confirm" on facts that don't exist: football and series channels, taxes, ping, call allowance.
+   - Orders without an explicit yes, or with no order after a yes.
+   - P-011: a discount with a 12-month term offered before the €37 plan that fits.
+   - Buyers hanging up after the opener (P-001, P-006).
+4. Commit `team/javier/losses-main.md` and `team/javier/notes-losses-1.md` with Conventional Commits, after asking Javier.
+
+**Gotchas found**
+- Workers made confident mistakes:
+  - They claimed a language mismatch twice. Once it was false (P-016 `7aac56e1`, where the buyer also spoke Spanish). Once it was half true (P-013 `3332fef7`, where Pablo switched to Spanish after the buyer spoke English).
+  - One doubled the EUR (P-006 at 696 instead of 348).
+  - One counted ungraded runs as losses.
+  Check these kinds of claims against the JSON.
+- `javier/01a221c1` P-003 `1b8a5ad3` and P-012 `1ef052ce` were collected while still "waiting" (no grade), after the buyer said "go ahead". They're listed under "Left out", not as losses.
+- Juan's newest batch `juan-discovery/d2-01a22200-ae0d` exists only on `origin/main`. It was extracted to `/tmp/hr-d2` with `git archive`, so no rebase was needed on `javier`.
+- One worker opened an `H-*` file through a glob typo and printed only its grading line, which wasn't used. Tell workers to use exact `P-*` filenames.
+- `/tmp/hr-merge` and `/tmp/hr-d2` don't survive a reboot. Rebuild them from this note if they're gone.
