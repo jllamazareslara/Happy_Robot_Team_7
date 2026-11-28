@@ -1,0 +1,3 @@
+Source: HappyRobot UI, read-only browser copy at 14:10 CET (team/javier/browser-dump-1410.md).
+
+Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.
