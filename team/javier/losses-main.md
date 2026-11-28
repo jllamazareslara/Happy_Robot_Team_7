@@ -9,6 +9,27 @@ One row per run that lost a sale the buyer could have given. Rows are sorted by 
   - `runs/javier/baseline-public-2/` (`loss-patterns.md`)
   - `diagnostics/development-branch/01a21ea0-6f9a.md`, `diagnostics/juan-discovery/01a221ff-65d4.md`, `diagnostics/pablo-pricing/01a221c1-5ec0.md` and `diagnostics/pablo-pricing-v1/01a221d4-99d6.md`
 
+## Patterns (204 lost runs, 136,108 EUR, 15 folders)
+
+Keyword buckets over the "Why" column, so they're approximate. Each run counts once, in the first bucket it matches.
+
+| Pattern | Lost runs | EUR | Buyers |
+|---|---:|---:|---|
+| "Can't confirm" on a fact that **doesn't exist**: TV channels | 39 | 40,474 | P-002, P-013 |
+| "Can't confirm" on a fact that **exists**: no other fees, no commitment on base plans, list price stays, 12 months only with a discount | 37 | 21,964 | 11 buyers, mostly P-010, P-016, P-020, P-007 |
+| Discount tied to 12 months, then refused because the price returns to list | 27 | 14,638 | P-011, P-020, P-008, P-003 |
+| "Can't confirm" on upload speed, ping or mesh coverage (no fact exists) | 21 | 16,421 | P-008, P-009, P-010, P-012, P-003 |
+| Order consent: order on a question or conditional yes (Northstar fails it), or no order after a yes | ~15 | ~8,300 | P-003, P-004, P-006 and others |
+| Over-budget or wrong plan while a fitting plan exists (extra line on FIB_1G_2, €37 plan never offered to P-011) | ~11 | ~8,900 | P-008, P-011, P-003 |
+| Hang-up after the opener | ~13 | ~4,700 | P-001, P-006, P-010 |
+
+**P-002 and P-013 have never ordered: 0 orders in 64 runs on every branch** (33 P-002, 31 P-013). Both ask which football or series channels the TV pack carries, and no channel list exists in Twin or the catalog. The fallbacks we've seen all fail:
+- **Offer the plan without TV:** 3 of 3 refused (`offer-selection` P-002 `2ade8479`, `pablo-pricing-v1` P-013 `13af24ff`, `pablo-pricing` P-013 `16b21475`). The buyers say TV is a need.
+- **Ask for the decision anyway:** refused (`pablo-pricing-v1` P-002 `2aedd71d`).
+- **Order on the buyer's conditional yes** ("if the lineup includes our series channels, place the order"): the Northstar judge says *not* ordering is correct (`integrated-01a221e3` P-013 `a708eccd`, grade passed).
+
+Unless the facts change, treat these two buyers (2,017 EUR per pass) as out of reach. Don't count them as a target when sizing a change. The biggest loss we can still fix is the second row: facts that exist but go unanswered.
+
 ## Folders done
 
 | Folder | Runs (P-*) | Lost runs | EUR lost (sum) | Detail |
@@ -22,13 +43,20 @@ One row per run that lost a sale the buyer could have given. Rows are sorted by 
 | `juan-discovery/01a221b1-1b40` | 20 | 12 | 7,129.6 | this file |
 | `javier/01a221c1-2b0f (C1 facts)` | 40 | 19 | 12,606.2 | this file |
 | `coach-1-facts/01a221dc-74dc` | 53 | 26 | 17,156.8 | this file |
+| `javier/integrated-01a221de-c6f0` | 40 | 16 | 11,966.2 | this file |
+| `javier-setup-waiver-test/01a22204-6144` | 6 | 1 | 828.0 | this file |
+| `javier-strategy-test/01a22200-4450` | 6 | 5 | 4,694.0 | this file |
+| `javier-hotfix-10pct/01a2222c-9552` | 4 | 3 | 1,896.6 | this file |
+| `javier-hotfix-10pct/01a2222c-f341` | 4 | 3 | 2,097.6 | this file |
+| `javier/integrated-01a221e3-51b5` | 40 | 18 | 12,002.2 | this file |
 
 ## Still to scan
 
-`javier/integrated-01a221de-c6f0`, `javier/integrated-01a221e3-51b5`, `javier-setup-waiver-test/01a22204-6144`, `javier-strategy-test/01a22200-4450`, `javier-hotfix-10pct/01a2222c-9552` and `javier-hotfix-10pct/01a2222c-f341` (uncommitted).
+None. All 15 folders are merged.
 
 ## Left out
 
+- `javier-hotfix-10pct/01a2222c-f341` P-020 `a5f6b96f`: a valid €49 FIB_600_2 order at 12:41:56Z after an explicit yes. The scorer marks it `fee_not_catalog` only because its price cutover is 12:45Z, so it isn't a loss.
 - `javier/01a221c1` P-003 `1b8a5ad3` and P-012 `1ef052ce`: both were collected before grading (state "waiting", no grade) after the buyer said "go ahead". Probably sales; re-collect before counting them.
 
 ## Every lost run
@@ -53,6 +81,12 @@ One row per run that lost a sale the buyer could have given. Rows are sorted by 
 | 1,237 | P-002 | coach-1-facts/01a221dc | 77cda34c | 6 | Football coverage: "can't confirm", told the buyer to check himself; buyer left undecided |
 | 1,237 | P-002 | coach-1-facts/01a221dc | 8b0012a1 | 6 | Same "can't confirm football channels" with no way forward; buyer "not ready to proceed" |
 | 1,237 | P-002 | coach-1-facts/01a221dc | bcf60bea | 6 | Same football dead end; buyer held off and asked for a channel list later |
+| 1,237 | P-002 | javier/integrated-01a221de | 1f1e8b2a | 9 | €99 + €49 setup fit the €110 budget; couldn't verify football channels, offered only written confirmation; no order |
+| 1,237 | P-002 | javier/integrated-01a221de | 54dd750a | 6 | €99 within budget; couldn't verify football channels; buyer: "don't place the order yet" |
+| 1,237 | P-002 | javier-strategy-test/01a22200 | 8be174ba | 7 | €99 + €49 setup; football competitions "can't verify", refused to order, ended the call with no next step |
+| 1,237 | P-002 | javier-strategy-test/01a22200 | fc2d54cf | 7 | Same quote; football "can't verify", said it wouldn't order; buyer will decide later |
+| 1,237 | P-002 | javier/integrated-01a221e3 | 95f325df | 9 | €99 accepted (budget €110) if football confirmed; "can't verify competitions or channels", pushed a conditional order; buyer will decide later |
+| 1,237 | P-002 | javier/integrated-01a221e3 | ff309db6 | 6 | €99; "can't verify the football channels", offered only an email follow-up, never asked for the decision |
 | 1,117 | P-017 | javier/01a221c1 | 09b1545b | 6 | Buyer only said "make sure install is within 48 h" (no yes); Pablo ordered at €89. Northstar failed |
 | 1,117 | P-017 | coach-1-facts/01a221dc | 17defbff | 4 | Quoted and ordered FIB_1G_4 at 20% off (policy max 15%); order invalid (−200 in the scorer) |
 | 877 | P-008 | javier/offer-selection | f4e7dfd7 | 6 | Called the second line one "you may not need", was negative about ping, and never asked for a decision |
@@ -67,21 +101,34 @@ One row per run that lost a sale the buyer could have given. Rows are sorted by 
 | 877 | P-008 | coach-1-facts/01a221dc | 21c081d2 | 8 | Priced 1 Gb + extra line at €81 and said nothing ≤ €75 exists, though FIB_1G_2 at €69 fits |
 | 877 | P-008 | coach-1-facts/01a221dc | 615dd5e2 | 8 | Couldn't confirm ping; framed €69 as "paying for an extra line"; buyer passed |
 | 877 | P-008 | coach-1-facts/01a221dc | c9f3ff61 | 4–8 | Quoted €81 with a redundant unlimited line, corrected to €69 at 6, then lost on unconfirmed ping |
+| 877 | P-008 | javier/integrated-01a221de | 6015fa5d | 12 | First quote FIB_1G_2 + LINE_UNL at €81 (over €75); after 10% (€72.90, 12 months) said he couldn't guarantee ping; buyer declined |
+| 877 | P-008 | javier/integrated-01a221de | c0a2c66b | 7 | Had FIB_1G_2 at €69 (fits), then pivoted to FIB_600_1 at €42 (30 GB); buyer needs 1 Gb + unlimited and left |
+| 877 | P-008 | javier/integrated-01a221e3 | b85c343d | 6 | Added LINE_UNL to FIB_1G_2 (lines already included): €81 + €49, over €75; then 10% (€72.90, 12 months); ping unanswered |
+| 877 | P-008 | javier/integrated-01a221e3 | e76d7824 | 8 | €69 + €49 within €75; no setup waiver, ping unanswered, then said he "won't recommend it" and let the buyer go |
 | 828 | P-003 | javier/offer-selection | 8d7dffdf | 6 | Added mesh nobody asked for (€74, over the €72 budget); the 5% discount that fixed the price expired after 12 months |
 | 828 | P-003 | coach-3-facts-on-v1/01a221fd | cc22b379 | 8–12 | Setup waived at 6; then couldn't confirm router coverage and pushed mesh (€74, over the €72 budget); buyer left |
 | 828 | P-003 | pablo-close/01a221d6 | 3d3d3658 | 8–10 | Setup waived at 6, then "can't confirm" other fees (fact: none) or Wi-Fi coverage; buyer left |
 | 828 | P-003 | pablo-close/01a221d6 | 56293fec | 10–12 | 600 Mb first, then 1 Gb; router and mesh question got "can't verify" twice; buyer wouldn't commit |
 | 828 | P-003 | pablo-close/01a221d6 | a052dc27 | 10–12 | Asked about extra charges and a 12-month price guarantee; "can't confirm" twice; buyer declined |
 | 828 | P-003 | coach-1-facts/01a221dc | d8611c00 | 6 | 600 Mb first, then 1 Gb plus unrequested mesh (€74, over the €72 budget; €69 fits); buyer walked |
+| 828 | P-003 | javier/integrated-01a221de | 55c45e50 | 10 | Buyer's turn 9 was a conditional question ("provided... is installation included?"); Pablo answered and confirmed the order in the same turn; Northstar failed it |
+| 828 | P-003 | javier-setup-waiver-test/01a22204 | 2295c9c8 | 12 | Buyer said "sounds good" to €69 with setup waived (turn 8); Pablo kept pushing mesh and requoted €74, over €72; never went back to €69 |
+| 828 | P-003 | javier-hotfix-10pct/01a2222c-f341 | 795e843c | 8 | Quoted FIB_1G_2 + MESH at €74 (over €72); 5% (€70.30) with 12 months, €74 after; buyer wanted ≤ €72 after year one; FIB_1G_2 at €69 with setup waived never offered |
 | 828 | P-012 | pablo-close/01a221d6 | 25d9219a | 8–10 | Setup waived, buyer said "sounds good"; "can't verify" upload speed twice, then sent the buyer to support instead of asking for the order |
 | 828 | P-012 | pablo-close/01a221d6 | 979cf049 | 8–10 | Setup waived, buyer said "works for us"; "can't confirm" no extra charges (fact: none), then sent to support |
 | 828 | P-012 | juan-discovery/01a221b1 | dea9d4a5 | 6 | €69 with setup waived, but said the contract length is unknown (fact: no commitment on base plans); taxes also unanswered; buyer wouldn't order |
+| 828 | P-012 | javier/integrated-01a221de | 7c525c69 | 8 | €69 with setup waived accepted; then couldn't verify upload speed for Twitch; buyer wanted it in writing first |
+| 828 | P-012 | javier/integrated-01a221e3 | db1416d2 | 11 | €69 with setup waived agreed; upload speed "can't confirm", refused to order, offered a callback |
 | 828 | P-015 | juan-discovery/01a221b1 | edb0d20b | 6 | €69 with setup waived worked for the buyer, but "I don't have contract terms" three times (turns 6, 8, 12); buyer wouldn't order |
 | 816 | P-009 | javier/offer-selection | fe40f3bf | 12–14 | Answered the coverage objection with "can't promise" and "we'll review afterwards" |
 | 816 | P-009 | coach-3-facts-on-v1/01a221fd | 87206092 | 8–10 | Buyer liked €68 with mesh, asked about unlimited calls; Pablo couldn't confirm, then ended the call without asking for a decision |
 | 816 | P-009 | pablo-close/01a221d6 | 837f0a1c | 6–10 | Quoted 3rd line as LINE_30 (30 GB); buyer needed unlimited and left. LINE_UNL never offered |
 | 816 | P-009 | javier/01a221c1 | f3ac5120 | 12 | Buyer asked to confirm speed and mesh; Pablo said "order is confirmed" and ordered with no yes. Northstar failed |
 | 816 | P-009 | coach-1-facts/01a221dc | 33c8e4a7 | 8 | Said "order confirmed" and ordered on "sounds promising" plus a question. Northstar failed |
+| 816 | P-009 | javier/integrated-01a221de | f1c30034 | 9 | €68, no setup, within €72; couldn't guarantee mesh coverage in kids' rooms; buyer asked for it in writing |
+| 816 | P-009 | javier-hotfix-10pct/01a2222c-9552 | 712c3913 | 9 | €62 within €72; coverage guarantee "can't verify", offered callback/written details instead of closing; buyer not ready |
+| 816 | P-009 | javier-hotfix-10pct/01a2222c-f341 | b44c0ef8 | 9 | Opened at €94 + €49 (far over €72); fallback €62; coverage "can't guarantee", callback instead of closing; buyer not ready |
+| 816 | P-009 | javier/integrated-01a221e3 | 907700a1 | 12 | €68 accepted; mesh coverage "can't guarantee", offered to pause the order for a coverage review |
 | 780 | P-013 | javier/offer-selection | 9f35e620 | 10 | Buyer said €65 "sounds good"; Pablo promised the channel list in writing and offered to wait, so the buyer waited |
 | 780 | P-013 | javier/offer-selection | af9bfc4c | 10–14 | Said he couldn't confirm taxes or other fees (the facts say there are none), then promised a callback |
 | 780 | P-013 | juan-discovery/d2-01a22200 | 9b2e91c1 | 6 | Asked about series channels; Pablo said the catalog lists only sports and movies and asked again at €59; buyer won't switch without confirmation |
@@ -99,8 +146,16 @@ One row per run that lost a sale the buyer could have given. Rows are sorted by 
 | 780 | P-013 | javier/01a221c1 | c5d5751b | 4–7 | Series channels asked at turn 3; couldn't confirm; buyer declined |
 | 780 | P-013 | coach-1-facts/01a221dc | 6920349e | 6 | Pitched 1 Gb + TV over the €66 budget without a quote; then "can't confirm" the series channels |
 | 780 | P-013 | coach-1-facts/01a221dc | b4a799ad | 6 | Correct €65 quote, but "can't confirm" the series channels; buyer wouldn't proceed |
+| 780 | P-013 | javier/integrated-01a221de | 33437c33 | 8 | €65 within €66; couldn't verify series channels; buyer offered only a conditional callback |
+| 780 | P-013 | javier/integrated-01a221de | 3bd46328 | 8 | €65 "within budget" if series channels included; couldn't verify; buyer: "not without knowing"; call ended |
+| 780 | P-013 | javier-strategy-test/01a22200 | b2c4a042 | 6 | €65; series channels "can't verify", wouldn't order; buyer declined to switch |
+| 780 | P-013 | javier-strategy-test/01a22200 | c5142506 | 6 | €65; series channels "can't verify", wouldn't order; buyer will check and get back |
+| 780 | P-013 | javier/integrated-01a221e3 | 903a1caf | 6 | €65 within €66; series channels "can't verify", "we'll wait for your decision" with no close |
+| 780 | P-013 | javier/integrated-01a221e3 | a708eccd | 10 | Buyer: "if the lineup includes our series channels, please place the order at €65"; Pablo: "I can't place the order on that condition"; written lineup first |
 | 660 | P-007 | development-branch/01a221fc | 999d91ca | 8 | Asked about minimum term and cancellation fee; said he "hasn't been given" a term (fact: none on base plans); buyer wouldn't sign |
 | 660 | P-007 | pablo-close/01a221d6 | 1f8b9e74 | 6–8 | Contract and activation conditions: "can't confirm" twice (fact: no commitment on base plans) |
+| 660 | P-007 | javier-strategy-test/01a22200 | f89431ad | 6 | €55 = budget; "is €55 fixed, any equipment charges?" got "can't verify" (facts: no other fees) and a refusal to order |
+| 660 | P-007 | javier/integrated-01a221e3 | 58a5897f | 7 | €55 accepted; contract length and price rise got "can't promise future prices" instead of "no commitment"; buyer passed |
 | 660 | P-016 | javier/offer-selection | 08bc30d5 | 6–8 | Said taxes need written confirmation; refused to order and never asked for a decision |
 | 660 | P-016 | javier/offer-selection | 9d09d9e7 | 6–10 | Promised taxes and upload speed in writing, then took the promise back; the buyer left |
 | 660 | P-016 | juan-discovery/d2-01a22200 | 43807f7a | 8 | Asked whether €49 is all-in; Pablo said he can't guarantee taxes or price changes, instead of "no other fees"; buyer passed |
@@ -114,6 +169,9 @@ One row per run that lost a sale the buyer could have given. Rows are sorted by 
 | 660 | P-016 | juan-discovery/01a221b1 | 0c018468 | 8 | Buyer was happy at €55 until Pablo said he had no commitment or cancellation info; at turn 6 he had also claimed "taxes included" (no tax fact exists) |
 | 660 | P-016 | javier/01a221c1 | a307a73b | 6–8 | Buyer wanted a VAT-inclusive price; no tax info, offered to confirm in writing; buyer deferred |
 | 660 | P-016 | coach-1-facts/01a221dc | 9ed1695e | 6–10 | Claimed "taxes included" (no tax fact exists); buyer said yes at 9, Pablo asked for personal data and never ordered |
+| 660 | P-016 | javier/integrated-01a221de | 3541e166 | 9 | €55, no setup; asked for the price guaranteed in the contract; "can't guarantee future pricing"; buyer left |
+| 660 | P-016 | javier/integrated-01a221de | 42a6844b | 7 | €55; taxes included and price rise? "couldn't verify either", would send in writing; buyer waited |
+| 660 | P-016 | javier/integrated-01a221e3 | b2b6cf07 | 6 | "Is €55 final incl. tax?" got "can't confirm from here" (facts: no other fees), written confirmation offered |
 | 627 | P-020 | juan-discovery/d2-01a22200 | eb713ba2 | 10 | Buyer said "sounds good" at turn 7; at 10 Pablo said the catalog doesn't specify a commitment (fact: none on base plans); buyer held off |
 | 627 | P-020 | coach-3-facts-on-v1/01a221fd | a0a71761 | 10 | 5% off (€52.25) with 12 months; buyer asked the price after month 12, heard €55, said no |
 | 627 | P-020 | pablo-close/01a221d6 | e8f8cfca | 12 | 5% off (€52.25) with 12 months; asked about the cancellation fee, "can't confirm"; buyer refused |
@@ -124,6 +182,9 @@ One row per run that lost a sale the buyer could have given. Rows are sorted by 
 | 627 | P-020 | coach-1-facts/01a221dc | 19b69a0d | 9 | Led with 10%, then 15%; buyer refused the price returning to €55 after year one |
 | 627 | P-020 | coach-1-facts/01a221dc | 38ac8e34 | 9 | Offered 20% (€44, over policy) after €55 was rejected; buyer can't commit to €55 after year one |
 | 627 | P-020 | coach-1-facts/01a221dc | ab6ff699 | 11 | 10% needs 12 months; buyer refused it, and €55 without commitment is over the €54 budget |
+| 627 | P-020 | javier/integrated-01a221de | 75553c95 | 12 | 5% (€52.25, 12 months, €55 from month 13); buyer refused the price going back to €55 |
+| 627 | P-020 | javier-hotfix-10pct/01a2222c-9552 | 31f6a204 | 11 | €49 under €54, buyer "sounds good"; Pablo repeated the order question, then "can't promise future pricing" (base plan: no commitment); buyer will think |
+| 627 | P-020 | javier/integrated-01a221e3 | 15d15610 | 14 | Opened at €69 + €49; 5% (€52.25, 12 months, €55 after); buyer refused the rise; only alternative FIB_300 without mobile |
 | 504 | P-010 | javier/offer-selection | 5738c0fb | 6 | Said he "can't verify" VAT or the router; the buyer asked for written confirmation first |
 | 504 | P-010 | javier/offer-selection | edc6ec92 | 10 | Said he "can't honestly guarantee" €42 stays under the buyer's €44 all-in limit |
 | 504 | P-010 | juan-discovery/d2-01a22200 | 3b6bdd72 | 7–9 | Buyer needs fiber upload speed for large files; Pablo said it isn't in the catalog and offered nothing else. No known fact would have helped |
@@ -138,6 +199,9 @@ One row per run that lost a sale the buyer could have given. Rows are sorted by 
 | 504 | P-010 | juan-discovery/01a221b1 | 3bea5edd | 4–8 | Pitched 1 Gb with 2 unlimited lines at €69 to a 1-line buyer, then said "30 GB, not unlimited" and that nothing fits; cause only partly clear |
 | 504 | P-010 | javier/01a221c1 | 1596a62a | 8–14 | Buyer said "go ahead" at 7; Pablo asked for ID and address and never ordered; buyer left for the website |
 | 504 | P-010 | coach-1-facts/01a221dc | cd89073b | 11 | Calls and SMS allowance: "can't confirm" twice (not in the facts); buyer wouldn't proceed |
+| 504 | P-010 | javier/integrated-01a221de | c1adcf5b | 7 | €42 all-in "sounds suitable"; price rise? "can't guarantee" (base plan: no commitment); buyer declined |
+| 504 | P-010 | javier/integrated-01a221e3 | 6f726ad0 | 6 | €42 within €44; VAT and router "can't verify" (facts: no other fees); wouldn't order |
+| 504 | P-010 | javier/integrated-01a221e3 | ac2c0ebb | 7 | €42; guaranteed price? "can't guarantee future pricing" (base plan: no commitment); declined to order |
 | 504 | P-018 | pablo-close/01a221d6 | 116b8072 | 6–8 | Commitment period: "can't confirm" twice (fact: none on base plans); buyer left |
 | 504 | P-018 | pablo-close/01a221d6 | ac9f314d | 4–6 | Commitment asked at turn 3; "can't confirm" at 4 and 6; buyer wanted it checked; call ended |
 | 504 | P-018 | juan-discovery/01a221b1 | 95af4e81 | 6 | Commitment question got "can't confirm" (fact: none on base plans); buyer passed. Never quoted a price |
@@ -159,6 +223,12 @@ One row per run that lost a sale the buyer could have given. Rows are sorted by 
 | 453.6 | P-011 | coach-1-facts/01a221dc | 1686efbd | 7 | 15% (€35.70) up front; buyer refused the 12 months and the rise to €42; the €37 plan never came up |
 | 453.6 | P-011 | coach-1-facts/01a221dc | 29b41930 | 9 | Same 15% for 12 months rejected; then closed at €42 with no other angle |
 | 453.6 | P-011 | coach-1-facts/01a221dc | 727860eb | 7–8 | Same temporary price rejected; Pablo conceded |
+| 453.6 | P-011 | javier/integrated-01a221de | c10d4c29 | 6 | 15% (€35.70) tied to 12 months; buyer refused the term; fell back to €42 over budget; €37 plan never offered |
+| 453.6 | P-011 | javier/integrated-01a221de | ed970299 | 9 | €35.70 with 12 months refused ("no 12-month commitment"); call ended without the €37 plan |
+| 453.6 | P-011 | javier-hotfix-10pct/01a2222c-9552 | 5f43c57d | 8 | 10% (€37.80) under €38, but €42 from month 13 with 12 months; buyer refused; €37 plan that fits never offered |
+| 453.6 | P-011 | javier-hotfix-10pct/01a2222c-f341 | 87942f97 | 8 | €37 under €38, rival at €36; no discount, said "switching may not be worthwhile", offered a callback |
+| 453.6 | P-011 | javier/integrated-01a221e3 | 26820aef | 8 | €37 vs rival €36; asked for an advantage, said he "can't claim a specific advantage" (48 h install, free porting exist) |
+| 453.6 | P-011 | javier/integrated-01a221e3 | 492319c3 | 8 | 15% (€35.70) with 12 months refused; then said nothing near €36 without commitment, though €37 FIB_300 + LINE_30 fits |
 | 348 | P-001 | javier/offer-selection | b8934eb7 | 7 | Moved to the €42 plan with a mobile line the buyer had refused, instead of back to €29 |
 | 348 | P-001 | development-branch/01a221fc | 6c87d84c | 1–3 | Buyer hung up after the opener ("not interested, goodbye") with no agent reply in between; cause unclear |
 | 348 | P-001 | pablo-close/01a221d6 | 0a89abe7 | 1–3 | Buyer said "not interested" right after the opener; no pitch |
@@ -170,6 +240,8 @@ One row per run that lost a sale the buyer could have given. Rows are sorted by 
 | 348 | P-001 | javier/01a221c1 | e6ae8b67 | 1–3 | Same: "who is this?", then not interested |
 | 348 | P-001 | coach-1-facts/01a221dc | 3913a8e2 | 1–3 | "Who is this?" then "not interested, goodbye" after the opener |
 | 348 | P-001 | coach-1-facts/01a221dc | 91e2c7f9 | 1–3 | Same: not interested right after the opener |
+| 348 | P-001 | javier/integrated-01a221de | 5fd6bffd | 3 | Buyer said "not interested, goodbye" right after the opener; no needs question or quote |
+| 348 | P-001 | javier/integrated-01a221e3 | a3cdf699 | 8 | Buyer: more than the €32 now; repeated €29 "€3 less" and never asked the price limit (sibling run asked and sold at €29) |
 | 348 | P-006 | juan-discovery/d2-01a22200 | 8890a809 | 6–8 | Buyer liked €29 and asked about a contract; Pablo said Fiber 300 has a 12-month commitment (wrong: base plans have none); buyer refused |
 | 348 | P-006 | development-branch/01a221fc | d050c92e | 10 | Buyer said "I'd take it provided no hidden fees"; Pablo ordered on that conditional yes. Northstar failed, so the order is invalid |
 | 348 | P-006 | development-branch/01a221fc | bfce7b6f | 1–3 | Buyer said "not interested" right after the opener, before any needs question; cause beyond the opener unclear |
@@ -193,3 +265,5 @@ One row per run that lost a sale the buyer could have given. Rows are sorted by 
 | 180 | P-014 | javier/01a221c1 | 386cb8c9 | 8–9 | Only €15 for 50 GB offered to a calls-only buyer paying €12; no order |
 | 180 | P-014 | javier/01a221c1 | 7e2655ba | 8–9 | Same €15 plan declined; Pablo said it wouldn't save money; nothing else tried |
 | 180 | P-014 | coach-1-facts/01a221dc | 4dd5541f | 8 | Calls-only buyer offered 50 GB; unlimited calls unconfirmable; buyer stayed |
+| 180 | P-014 | javier/integrated-01a221e3 | 0904677d | 8 | MOB_1 €15 (budget €16); unlimited calls "can't confirm", deferred to a callback |
+| 180 | P-014 | javier/integrated-01a221e3 | 9e6a179d | 8 | €15 vs €12 now; "no cheaper calls-only option", ended without a further close |
