@@ -1,12 +1,12 @@
 # Benchmark · every branch against the same reference
 
-_Written by `scripts/benchmark.sh` at 13:32. Reference: `runs/development-branch/01a221fc-5621` (6814.0 EUR per pass). Same scorer, same 20 public buyers. Re-run it whenever a batch gets new runs._
+_Written by `scripts/benchmark.sh` at 13:41. Reference: `runs/development-branch/01a221fc-5621` (6814.0 EUR per pass). Same scorer, same 20 public buyers. Re-run it whenever a batch gets new runs._
 
 Noise on the reference: Accept threshold with 2 runs per buyer per side (1 sd of the difference): 789 EUR per pass
 
 | Batch | Runs | EUR per pass | Delta vs reference | Close rate (ref -> batch) | Beyond noise? |
 |---|---|---|---|---|---|
-| `runs/juan-discovery/01a221ff-65d4` | 40 | 6890.8 | +76.8 | 50% -> 55% | no |
+| `runs/juan-discovery/01a221ff-65d4` | 58 | 7096.0 | +282.0 | 50% -> 57% | no |
 | `runs/javier-strategy-test/01a22200-4450` | 6 | 330.0 | +0.0 | 17% -> 17% | no |
 | `runs/pablo-pricing/01a221eb-2d4d` | 20 | 3961.0 | -78.0 | 46% -> 40% | no |
 | `runs/javier/offer-selection-01a221ed-661a` | 40 | 6670.8 | -143.2 | 50% -> 52% | no |

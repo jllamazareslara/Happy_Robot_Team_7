@@ -10,7 +10,7 @@ Run it from the repo root, in one session only (two coaches would collide):
 
 ## One cycle
 
-1. **Start.** `git pull --rebase origin main`. Check `get_connection_info`: the org must be "Hackathon Nov 28 - Team 07". If the local time is 15:50 or later, do nothing but step 8 and stop.
+1. **Start.** `git pull --rebase origin main`. Then read `coach/PLAN.md`: while it exists and it is before 15:30, follow its steps in order instead of choosing ideas from the queue, and tick each box when done. Check `get_connection_info`: the org must be "Hackathon Nov 28 - Team 07". If the local time is 15:50 or later, do nothing but step 8 and stop.
 2. **Intake: every branch.** `get_workflows` with the workflow id lists the branches. For every branch except `production-branch`, `staging-branch`, `zz-scorer-public-…`, `javier-facts` (unused; Javier works on `javier`) and the branches in `coach/frozen_branches.txt`:
    - new commits → append to `agent/<branch>/commits.log`;
    - completed runs not yet in `runs/<branch>/` → `run-collector` subagents (5 buyers each, in parallel);
