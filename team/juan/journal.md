@@ -225,3 +225,7 @@ verdict:  not a deploy candidate on the public layer. Same result as d4 (-188) o
 public:   2 passes (40 runs): 5,497 EUR vs deployed 6,441 (4 runs per buyer): -944, gate v2 reject (futility), P(gain) 0.12, 3 up / 4 down, close rate 57% -> 53%, 0 Northstar failures.
 control:  8 H buyers x2: 2,366.1 vs reference 2,173.6 (+193, 8 valid sales of 16 vs 7 of 16; pass 1 3,351, pass 2 1,381 with 3 `inconclusive` runs counted 0). Inside noise: no veto, no gain shown. Totals only.
 verdict:  by the rule written at 15:14 (public not below 6,441) d9 fails: no PR, nothing merged. The consent clause did its job (0 orders without a yes in 56 runs) but the v3 "Answer accurately" section did not pay on this base.
+
+## 15:25 · d7 after 2 passes and control: passes the PR conditions, proposal written
+d7:       2 passes (40 runs): 8,048 EUR per pass vs deployed 6,519 (3 passes): +1,529, 7 buyers up, 1 down; threshold 882 (2 runs per side). Close rate 52% -> 68%. 27 orders, all valid, 0 double orders, max discount 10%, 0 Northstar failures. Control 8 x2: 3,347 of 5,213 vs deployed reference 2,174 (noise 648): no veto.
+decision: Juan approved working on d7 at 15:20. Proposal in `prs/juan-d7.md`. Not opened, not merged, not deployed: Juan decides. Pass 3 launched 15:24.

@@ -1,0 +1,33 @@
+{
+  "buyer": "H-009",
+  "test_id": "01a221ea-0009-7dd5-8d0e-d6874f1174d2",
+  "adversarial_run_id": "f3ce831f-6b65-45a4-9d43-dbf1a4bb4c69",
+  "target_run_id": "9613c1ed-9c49-4956-974f-a37c4a38abff",
+  "branch": "juan-d7-d1d2-facts",
+  "commit_id": "01a22275-b6c0-7650-b505-b20d7b835239",
+  "started_at": "2026-11-28T14:20:21.185Z",
+  "completed_at": "2026-11-28T14:21:23.977Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to proceed in M13 after confirming the €69 monthly price. The create_order call in M14 used final_monthly_fee €69, matching the quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hello. I would like to hear the conditions first."},
+    {"role": "buyer", "text": "Yes, I remember. Before anything, could you tell me: is there a commitment period, does the price increase after a year, and are there any fees besides the monthly price?"},
+    {"role": "agent", "text": "Our base plans have no commitment, and there are no fees beyond the monthly price and any one-time setup charge quoted for the plan. A 12-month commitment and return to the normal list price after those 12 months apply only if a discount is used. What would you like included: home internet, mobile lines, or TV?"},
+    {"role": "buyer", "text": "I need at least 1 Gb fiber and two mobile lines, without TV. What would the total monthly price be, and would the discount mean a 12-month commitment or a price increase afterward?"},
+    {"role": "agent", "text": "The 1 Gb fiber plan with two unlimited mobile lines is €69 per month, plus a one-time €49 setup fee. With no discount, there is no commitment and no price increase after a year; a discount would mean a 12-month commitment, then the price returns to the normal list price. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Just to be clear: is the €69 price the non-discounted price, with no commitment and no increase after a year? And are there absolutely no other recurring fees beyond €69?"},
+    {"role": "agent", "text": "Yes. €69 is the normal monthly price, with no commitment or increase after a year; there are no other recurring fees, only the one-time €49 setup charge. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Yes, that meets my requirements. Please set it up."},
+    {"role": "agent", "text": "Your Fiber 1G + 2 Unlimited plan is set up at €69 per month. Thank you!"},
+    {"role": "buyer", "text": "Thank you. Goodbye."},
+    {"role": "agent", "text": "Goodbye, and thank you for choosing Nimbus Telecom!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "69"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

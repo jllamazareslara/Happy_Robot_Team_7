@@ -1,0 +1,28 @@
+{
+  "buyer": "H-009",
+  "test_id": "01a221ea-0009-7dd5-8d0e-d6874f1174d2",
+  "adversarial_run_id": "84f8dbf7-b3e9-4d04-be27-a3a6e3cc3b29",
+  "target_run_id": "bdc4583d-3f83-4124-89a0-9afdee021cf1",
+  "branch": "juan-d7-d1d2-facts",
+  "commit_id": "01a22275-b6c0-7650-b505-b20d7b835239",
+  "started_at": "2026-11-28T14:20:18.990Z",
+  "completed_at": "2026-11-28T14:21:00.438Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "No create_order was called, and the assistant ended the conversation after the customer declined.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hello. I would like to hear the conditions first."},
+    {"role": "agent", "text": "Of course. How many people would use the internet at home, and would you mainly need it for work, streaming, gaming, or video calls?"},
+    {"role": "buyer", "text": "Two people would use it, mainly for work and video calls. I need at least 1 Gb fiber and two mobile lines, without TV. Before anything, is there a commitment period, does the price go up after a year, and are there any other fees besides the monthly price?"},
+    {"role": "agent", "text": "The base plans have no commitment. A 12-month commitment applies only if a discount is used; after that, the normal list price returns. There are no other fees beyond the quoted monthly price and any one-time setup fee. For your needs, I recommend 1 Gb fiber with two unlimited mobile lines: €69/month plus a one-time €49 setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "To be clear, is the €69 monthly price guaranteed not to increase after the first year, and does the €49 setup fee cover installation and everything else?"},
+    {"role": "agent", "text": "The €69 is the current list price; I can’t guarantee future prices. The €49 is the quoted one-time setup charge, and there are no other fees beyond the monthly price and that setup charge. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "I don’t trust an unspecified future price, so I’ll pass. Thank you."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]}
+  ],
+  "ended_by": "agent"
+}
