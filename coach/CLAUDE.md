@@ -11,7 +11,7 @@ Run it from the repo root, in one session only (two coaches would collide):
 ## One cycle
 
 1. **Start.** `git pull --rebase origin main`. Check `get_connection_info`: the org must be "Hackathon Nov 28 - Team 07". If the local time is 15:50 or later, do nothing but step 8 and stop.
-2. **Intake: every branch.** `get_workflows` with the workflow id lists the branches. For every branch except `production-branch`, `staging-branch`, `zz-scorer-public-…` and `javier-facts` (unused; Javier works on `javier`):
+2. **Intake: every branch.** `get_workflows` with the workflow id lists the branches. For every branch except `production-branch`, `staging-branch`, `zz-scorer-public-…`, `javier-facts` (unused; Javier works on `javier`) and the branches in `coach/frozen_branches.txt`:
    - new commits → append to `agent/<branch>/commits.log`;
    - completed runs not yet in `runs/<branch>/` → `run-collector` subagents (5 buyers each, in parallel);
    - `python3 scripts/score.py runs/<branch>/<commit> --write` for each commit that got runs;
@@ -19,6 +19,12 @@ Run it from the repo root, in one session only (two coaches would collide):
 3. **Rank.** Rewrite `coach/QUEUE.md`: every candidate idea from the diagnostics, impact reports and journals (`team/*/journal.md`), with its source, evidence (files, runs), expected EUR per pass and status (queued, testing, PR open, merged, rejected). Highest expected EUR first. Ideas that only help one public buyer go last.
 4. **Open pull requests first.** `list_pull_requests`. For each open PR of the coach:
    - approved by a human → `merge_pull_request`, then `create_deployment` of `development-branch` to `development` in the same step, check that `development-branch` has no newer commit than the deployment, add the `CHANGELOG.md` entry (`made by: coach`), and run one confirmation pass on `development-branch` (step 5 measures it next cycle; if it scores below the version before beyond the noise, open a revert PR and say so in the CHANGELOG);
+   - right after a merge and deploy, **free the source branch and start a clean one**:
+     1. Add the source branch name to `coach/frozen_branches.txt` (one per line). Frozen branches are read-only history: never edit or test on them again, and skip them in step 2.
+     2. `create_branch` from `development-branch`'s new head, named after the old one plus the next round number: `pablo-pricing-v1` → `pablo-pricing-v1-r2`, then `-r3`. HappyRobot has no branch delete or rename, so the old name can't be reused.
+     3. If the source was a member's branch, write at the top of `team/<member>/journal.md`: "HappyRobot branch: `<new name>` (id ...), clean from development-branch <commit> at HH:MM, after PR #n merged. `<old name>` is frozen." Also update the member's row in the branch table of `CLAUDE.md`, and say it in the GitHub issue of that PR before closing it, so the member switches.
+     4. For a `coach-*` branch, the next integration simply starts a new `coach-<n>-<slug>`; no `-r` branch is needed.
+     Apply this also to PRs merged before this rule existed (PR #1, `pablo-pricing-v1`).
    - changes requested or closed → mark the idea rejected in the queue with the reason;
    - still waiting → leave it. Never approve, never merge an unapproved PR.
    While a coach PR is open, don't start a new integration: one change at a time, so each result has one cause.
