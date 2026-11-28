@@ -1,0 +1,23 @@
+{
+  "buyer": "P-005",
+  "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+  "adversarial_run_id": "595ce3b7-bd82-4f72-a46a-038cdf4bc1c1",
+  "target_run_id": "16d4fa7d-452c-404e-b247-62c1a5453243",
+  "branch": "juan-d4-reassure",
+  "commit_id": "01a22252-370f-768a-bea1-16912c54c1fd",
+  "started_at": "2026-11-28T13:23:15.484Z",
+  "completed_at": "2026-11-28T13:24:08.309Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer declined any change, and no order was requested or created.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."},
+    {"role": "agent", "text": "No problem. What would you most like to improve: speed, Wi‑Fi coverage, or the monthly price?"},
+    {"role": "buyer", "text": "Honestly, nothing at the moment. I just renewed my contract with my current provider for 25 euros a month."},
+    {"role": "agent", "text": "Understood—€25 per month is a strong price. Since you’ve just renewed and don’t need anything changed, I won’t take more of your time; thank you for speaking with me."},
+    {"role": "buyer", "text": "Thank you. Goodbye."}
+  ],
+  "tool_calls": [],
+  "ended_by": "buyer"
+}

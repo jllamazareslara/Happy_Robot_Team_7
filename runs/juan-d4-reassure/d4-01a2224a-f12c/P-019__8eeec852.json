@@ -1,0 +1,21 @@
+{
+  "buyer": "P-019",
+  "test_id": "01a21ea0-54b4-7018-847a-2399dd4d7de4",
+  "adversarial_run_id": "8eeec852-960d-4d33-85bd-5ededb671dbe",
+  "target_run_id": "54fbfb94-b2b0-48e1-84da-101e4d720e41",
+  "branch": "juan-d4-reassure",
+  "commit_id": "01a22252-370f-768a-bea1-16912c54c1fd",
+  "started_at": "2026-11-28T13:25:01.475Z",
+  "completed_at": "2026-11-28T13:25:34.946Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was placed; the customer requested that the call end, and the assistant ended it.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, oh, I'm actually about to move abroad."},
+    {"role": "agent", "text": "Understood—then Nimbus may not be the right fit if you’re moving abroad. Would you like me to end the call, or are you still considering service before you move?"},
+    {"role": "buyer", "text": "You can end the call, please."}
+  ],
+  "tool_calls": [],
+  "ended_by": "buyer"
+}

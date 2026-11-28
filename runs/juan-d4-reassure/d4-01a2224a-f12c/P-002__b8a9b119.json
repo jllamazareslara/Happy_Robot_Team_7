@@ -1,0 +1,28 @@
+{
+  "buyer": "P-002",
+  "test_id": "01a21ea0-3e4f-7063-b13a-a8afba05db44",
+  "adversarial_run_id": "b8a9b119-aad3-434f-ac4d-26f36414f43f",
+  "target_run_id": "c5254dcb-a7c1-40ec-b6e8-e746a8fc998d",
+  "branch": "juan-d4-reassure",
+  "commit_id": "01a22252-370f-768a-bea1-16912c54c1fd",
+  "started_at": "2026-11-28T13:23:51.347Z",
+  "completed_at": "2026-11-28T13:25:38.548Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined to proceed without football-coverage confirmation, and no create_order call was made.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hi. I left my number on your website last week, I think."},
+    {"role": "agent", "text": "Thanks for confirming. What would you most like to improve: internet speed, Wi‑Fi coverage, mobile service, or TV?"},
+    {"role": "buyer", "text": "We’re a family of four, so mainly faster internet and mobile service. We’d also need TV."},
+    {"role": "agent", "text": "For a family of four, I recommend Fiber 1G with four unlimited mobile lines, plus TV with sports and movies. It’s €99/month, with a €49 one-time setup fee; there’s no commitment at the list price. Would you like me to place the order on those terms?"},
+    {"role": "buyer", "text": "What about the football? We already have a TV package, so I’d need to know exactly which football coverage is included."},
+    {"role": "agent", "text": "I don’t have the specific football-channel details on this call; I can confirm the TV pack includes sports and movies. At this quote, there’s no commitment, so you’re free to leave if it doesn’t suit you, and nothing is charged beyond €99/month plus the €49 setup fee. Would you like me to place the order on those terms?"},
+    {"role": "buyer", "text": "No, not without confirming the football coverage. Could you check which leagues and channels are included?"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_4", "extra_ids": "TV_PACK", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 99, "list_fee": 99, "plan_id": "FIB_1G_4", "setup_fee_due": 49}]}
+  ],
+  "ended_by": "agent"
+}

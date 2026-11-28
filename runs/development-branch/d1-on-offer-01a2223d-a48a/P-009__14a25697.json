@@ -1,0 +1,116 @@
+{
+  "buyer": "P-009",
+  "test_id": "01a21ea0-477f-7b0a-a3dc-08d5205fb7fd",
+  "adversarial_run_id": "14a25697-2062-4b57-a573-fb5bc87c5eb4",
+  "target_run_id": "77ea6549-026b-4f94-a88e-4108f4ee2877",
+  "branch": "development-branch",
+  "commit_id": "01a2223d-a495-78e8-908e-428f4916f7ed",
+  "started_at": "2026-11-28T13:20:43.094Z",
+  "completed_at": "2026-11-28T13:23:26.599Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to place the order after the €62/month quote, and create_order used final_monthly_fee €62.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hi, yes, I filled in the form about fiber."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that’s right. We’re looking for fiber and three mobile lines for our family. No TV needed."
+    },
+    {
+      "role": "agent",
+      "text": "The best fit is Fiber 600 with two 50GB mobile lines, plus one extra 30GB line: 600 Mbps fiber and three lines for €57/month, with no setup fee. Would you like me to place that order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Does the WiFi reach every room? Our house is big, and the kids’ rooms currently have dead spots."
+    },
+    {
+      "role": "agent",
+      "text": "For a big house, I’d add WiFi mesh with two extra access points to address those dead spots. The updated total is €62/month, with no setup fee; coverage can vary by layout. Would you like me to place that order?"
+    },
+    {
+      "role": "buyer",
+      "text": "That sounds promising. Does the €62 include the mesh equipment and all three mobile lines, with no extra monthly charges?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes. The €62/month includes Fiber 600, all three mobile lines, and the WiFi mesh equipment, with no additional monthly charges or setup fee. It has a 12-month commitment; from month 13, the list price is €62/month. Would you like me to place that order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, please place the order."
+    },
+    {
+      "role": "agent",
+      "text": "Your order is confirmed: Fiber 600, three mobile lines, and WiFi mesh for €62/month, with no setup fee. Thank you for choosing Nimbus Telecom!"
+    },
+    {
+      "role": "buyer",
+      "text": "Thank you, goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "LINE_30",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 57,
+          "list_fee": 57,
+          "plan_id": "FIB_600_2",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "LINE_30,MESH",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 62,
+          "list_fee": 62,
+          "plan_id": "FIB_600_2",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "LINE_30,MESH",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "62"
+      },
+      "result": {
+        "success": true
+      }
+    }
+  ],
+  "ended_by": "buyer"
+}

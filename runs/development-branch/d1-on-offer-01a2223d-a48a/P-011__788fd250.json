@@ -1,0 +1,99 @@
+{
+  "buyer": "P-011",
+  "test_id": "01a21ea0-4a18-7adf-95ce-5c22c5d39f4e",
+  "adversarial_run_id": "788fd250-366e-49cd-a571-7a18316a328b",
+  "target_run_id": "14db277d-021f-4594-ab00-cec08ca08559",
+  "branch": "development-branch",
+  "commit_id": "01a2223d-a495-78e8-908e-428f4916f7ed",
+  "started_at": "2026-11-28T13:21:06.437Z",
+  "completed_at": "2026-11-28T13:22:11.542Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer never explicitly agreed to the plan or price; they declined instead. No create_order call was made.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Good afternoon, who am I speaking with?"
+    },
+    {
+      "role": "agent",
+      "text": "Good afternoon, you’re speaking with Pablo from Nimbus Telecom. You left your number asking about our fiber or mobile service. What would you most like to improve?"
+    },
+    {
+      "role": "buyer",
+      "text": "I’m looking for fiber internet of at least 300 megabits and one mobile line. I don’t need television."
+    },
+    {
+      "role": "agent",
+      "text": "The best fit is **Fiber 600 + 1 mobile line with 30 GB**, giving you more than your 300 Mbps minimum. It’s **€42 per month**, with no setup fee, no TV, and no commitment. Would you like me to place that order?"
+    },
+    {
+      "role": "buyer",
+      "text": "That’s more than I pay now. My current company gives me the same for €36."
+    },
+    {
+      "role": "agent",
+      "text": "I understand. For the same fit—600 Mbps fiber and one 30 GB mobile line—I can offer **10% off: €37.80 per month**, with no setup fee and no commitment. The list price is €42, and this discount is for 12 months; from month 13, the list price applies. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, thank you. After the discount ends, it would be too expensive."
+    },
+    {
+      "role": "agent",
+      "text": "Understood. Thank you for your time, and have a great day."
+    },
+    {
+      "role": "buyer",
+      "text": "Thank you, you too."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 42,
+          "list_fee": 42,
+          "plan_id": "FIB_600_1",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "10",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 10,
+          "final_monthly_fee": 37.8,
+          "list_fee": 42,
+          "plan_id": "FIB_600_1",
+          "setup_fee_due": 0
+        }
+      ]
+    }
+  ],
+  "ended_by": "agent"
+}

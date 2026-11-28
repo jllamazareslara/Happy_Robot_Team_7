@@ -1,0 +1,112 @@
+{
+  "buyer": "P-007",
+  "test_id": "01a21ea0-44dc-793c-9395-1ba6ca7dfe12",
+  "adversarial_run_id": "6f5a3572-90e8-4328-8a4d-9730153721a1",
+  "target_run_id": "a3d4313d-8086-4e2d-aba9-9d173caf5daf",
+  "branch": "development-branch",
+  "commit_id": "01a2223d-a495-78e8-908e-428f4916f7ed",
+  "started_at": "2026-11-28T13:21:04.098Z",
+  "completed_at": "2026-11-28T13:22:30.133Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to place the order at the quoted €49/month price, and create_order was called afterward with final_monthly_fee set to 49.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Yeah? Make it quick please."
+    },
+    {
+      "role": "buyer",
+      "text": "Hi Pablo. Yes, we’re looking for fiber and two mobile lines, but we’re students, so it needs to be really cheap."
+    },
+    {
+      "role": "agent",
+      "text": "The cheapest fit is 600 Mbps fiber plus two mobile lines with 50 GB each, for €49/month and no setup fee. It has no commitment, and number transfer is free. Shall I place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Does that include the router and installation? And is the €49 price guaranteed, with no TV added?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes, the router and installation are included; fiber installation is within 48 hours. The quote is €49/month, with no TV added and no setup fee. The base plan has no commitment, but I can’t guarantee future pricing—would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "That sounds good. Before ordering, are the two mobile lines included at €49, and are there any activation or other extra fees?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes, both mobile lines are included in the €49/month plan, with 50 GB each. There are no activation or other setup fees in this quote; TV is not included. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, please place the order."
+    },
+    {
+      "role": "agent",
+      "text": "Your order is confirmed: 600 Mbps fiber with two 50 GB mobile lines for €49/month, with no setup fee or TV. Thank you!"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 49,
+          "list_fee": 49,
+          "plan_id": "FIB_600_2",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 49,
+          "list_fee": 49,
+          "plan_id": "FIB_600_2",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "49"
+      },
+      "result": {
+        "success": true
+      }
+    }
+  ],
+  "ended_by": "unknown"
+}

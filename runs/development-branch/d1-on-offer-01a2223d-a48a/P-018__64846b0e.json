@@ -1,0 +1,94 @@
+{
+  "buyer": "P-018",
+  "test_id": "01a21ea0-536d-7efe-826c-82364356b393",
+  "adversarial_run_id": "64846b0e-4951-4d29-9e92-4c02016c703f",
+  "target_run_id": "011cf701-fadc-43fb-a285-7c36b15f321b",
+  "branch": "development-branch",
+  "commit_id": "01a2223d-a495-78e8-908e-428f4916f7ed",
+  "started_at": "2026-11-28T13:21:18.459Z",
+  "completed_at": "2026-11-28T13:23:51.930Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to place the order at €42 per month, and create_order was then called with final_monthly_fee 42.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hi, yes, I was actually going to call you."
+    },
+    {
+      "role": "agent",
+      "text": "Great—what would you most like to improve: internet speed, coverage, mobile service, or TV?"
+    },
+    {
+      "role": "buyer",
+      "text": "I’m mainly looking for fiber of at least 600 Mb and one mobile line. I don’t need TV."
+    },
+    {
+      "role": "agent",
+      "text": "The best fit is Fiber 600 with one mobile line including 30 GB, for €42 per month. There’s no setup fee, no TV, and no commitment on the base plan. Would you like me to place that order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Before deciding, is there any commitment?"
+    },
+    {
+      "role": "agent",
+      "text": "The base plan has no commitment, so you can cancel without a fixed-term obligation. Would you like me to place the order at €42 per month?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, please place the order."
+    },
+    {
+      "role": "agent",
+      "text": "Your order is confirmed: Fiber 600 with one 30 GB mobile line for €42 per month, with no setup fee or commitment. Thank you for choosing Nimbus Telecom!"
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks, goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 42,
+          "list_fee": 42,
+          "plan_id": "FIB_600_1",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "42"
+      },
+      "result": {
+        "success": true
+      }
+    }
+  ],
+  "ended_by": "buyer"
+}

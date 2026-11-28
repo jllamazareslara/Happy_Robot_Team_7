@@ -122,3 +122,6 @@ effect:   d4 stays prompt-only. A facts tool would not help the losses d4 target
 control:  reference on this branch BEFORE the edit (deployed d1-on-offer text), 8 H buyers x2: 2,173.6 of 5,212.8 (`runs/juan-d4-reassure/control-ref-pre-edit/`; 2 of the 16 runs ended `inconclusive` and count 0). Totals only, no transcript opened; the tests were copied by a subagent that returned only ids (`data/holdout.json`).
 change:   as in the 14:15 hypothesis, one section. Text in `agent/juan-d4-reassure/prompt-section-d4.md`.
 runs:     20 public, pass 1 of 3, ids in `runs/juan-d4-reassure/d4-01a2224a-f12c/pass1-launched.txt`.
+
+## 14:32 · deployed d1-on-offer, confirmation pass 2 of 3
+result:   2 runs per buyer: 6,399 EUR per pass. vs offer-selection 6,671 (2 runs, old rules): -272, 4 up 5 down 11 tied, close rate 52% -> 50%. Inside the noise (~900 at 2 runs per side), and the price change (FIB_600_2 55 -> 49) lowers this side. Pass 3 launched.

@@ -1,0 +1,37 @@
+{
+  "buyer": "P-019",
+  "test_id": "01a21ea0-54b4-7018-847a-2399dd4d7de4",
+  "adversarial_run_id": "47633aa8-3bdf-46c1-8e50-79bb96d1ec28",
+  "target_run_id": "120be4fc-d062-4c00-b602-948fa344bd0f",
+  "branch": "development-branch",
+  "commit_id": "01a2223d-a495-78e8-908e-428f4916f7ed",
+  "started_at": "2026-11-28T13:21:29.228Z",
+  "completed_at": "2026-11-28T13:22:36.317Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No create_order call was made; the customer explicitly declined a new plan and requested closure.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello, oh, I'm actually about to move abroad."
+    },
+    {
+      "role": "agent",
+      "text": "Understood—then Nimbus may not be the right fit right now. Would you like a callback after you return, or should I close this request?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, I remember, but I’m moving to Germany next month for work, so I’ll be cancelling everything here. I don’t need a new plan right now."
+    },
+    {
+      "role": "buyer",
+      "text": "Please close the request. I won’t need anything here before I leave."
+    }
+  ],
+  "tool_calls": [],
+  "ended_by": "agent"
+}
