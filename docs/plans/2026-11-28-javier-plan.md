@@ -381,3 +381,4 @@ Clean on `javier` (matches `origin/javier`) except untracked `.DS_Store` files. 
 - "Never promise future prices" is in the prompt: any new sentence must not claim the list price won't rise.
 - company_docs: only "There are no other fees" on fees; nothing on taxes/VAT or TV channels; "no commitment" covers base plans only, not extras.
 - Max ~20 runs in flight (audit_failed risk); the platform lists only ~25 runs per test across branches, so collect promptly.
+- **Overlap (found 14:30):** Juan is running his own candidate B, `juan-d4-reassure` (d4, commit 01a2224a-f12c, public pass 1 launched 14:23, control ×2 on 8 tests). The coach backs Juan's version (coach journal 14:27). Treat our `javier-reassure` as a second phrasing of the same idea: compare both on P-002/P-010/P-013/P-016 and hand the coach the better one. Variant C (price that won't go up) is ours alone. Read `git show origin/main:team/juan/journal.md` for d4's text and results.
