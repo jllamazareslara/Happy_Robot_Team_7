@@ -81,3 +81,11 @@ change:   one closing family, prompt Phase 2 only (sections "When price is the o
 expect:   P-003 Northstar-safe; P-008 and P-011 keep list price (+~890/pass if they still buy); some of the 6 "unknown" losses become sales. The v1 mechanics hold. Behavioural, no buyer-specific text.
 risk:     (3) could read as pushy for buyers who said a clear no; the existing "clear no ends it" rule stays.
 commit:   v2 = `01a221d6-2ad9-7bd0-b591-a277472c97f3` on `pablo-close`. Only the Prompt's Phase 2 changed (new sections "Choosing what to quote", "When you can't confirm something"; ladder step 2 "already fits"; stricter yes in "Placing the order"). Tool descriptions as in v1. Runs start after v1's clean pass 1 finishes, one pass at a time.
+
+## 11:58 · 8 held-out buyers H-001..H-010 created and launched
+saw:      public 20 miss: discount that closes a sale, refusing the 12-month commitment, 30% haggling, 2 mobile lines, line added after a yes, vague yes, fine-print questions, Spanish-speaking buyer.
+change:   none to the agent. 8 new adversarial tests (specs `data/holdout_buyers.json`, ids `data/holdout.json`); `scripts/score.py` now reads H-xxx. Tests live per branch: copied to `coach-holdout-base` (fork of development-branch, baseline agent).
+runs:     2 per test on `pablo-pricing` (v1, commit 01a221bf-de54) and 2 per test on `coach-holdout-base` (baseline) launched 11:57 (32 runs). Not collected yet.
+expect:   baseline loses H-001 (no discount reasoning), H-007/H-008 (order without clear yes or re-quote), H-009 (invented facts). If both agents sell the same, the test is too easy and gets reworked.
+result:   pending
+next:     collect, score H-xxx with score.py, check the buyers behave as written before using them to decide anything.

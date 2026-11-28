@@ -1,45 +1,109 @@
 {
-  "_note": "Held-out tests of our own: the coach runs and scores them but never reads their transcripts. Specs in data/holdout_buyers.json. Created on branch pablo-pricing (01a221bf-de52-79d5-91f9-d04cec60c448) at 2026-11-28; tests live on branches, so each branch that runs them needs them copied.",
+  "_note": "Held-out tests of our own: the coach runs and scores them but never reads their transcripts. Specs in data/holdout_buyers.json. Created on branch pablo-pricing (01a221bf-de52-79d5-91f9-d04cec60c448) at 2026-11-28; tests live on branches, so each branch that runs them needs them copied. Tests are per branch: a copy exists on pablo-pricing (v1 agent) and on coach-holdout-base (forked from development-branch, baseline agent). 2 runs per test launched on each at 11:57.",
   "tests": [
     {
       "code": "H-001",
-      "test_id": "01a221d3-6908-73ec-b27a-3d6d0b21b83b",
-      "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448"
+      "branches": {
+        "pablo-pricing": {
+          "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448",
+          "test_id": "01a221d3-6908-73ec-b27a-3d6d0b21b83b"
+        },
+        "coach-holdout-base": {
+          "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
+          "test_id": "01a221d6-ce19-7e81-9d2b-42b4fda0068a"
+        }
+      }
     },
     {
       "code": "H-002",
-      "test_id": "01a221d3-6b1b-7fd8-bfed-c54d8a0f120d",
-      "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448"
+      "branches": {
+        "pablo-pricing": {
+          "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448",
+          "test_id": "01a221d3-6b1b-7fd8-bfed-c54d8a0f120d"
+        },
+        "coach-holdout-base": {
+          "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
+          "test_id": "01a221d6-d045-7ce0-93da-9225ea8b1f5e"
+        }
+      }
     },
     {
       "code": "H-003",
-      "test_id": "01a221d3-6d4c-7e65-b550-bfb4dbcebdb3",
-      "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448"
+      "branches": {
+        "pablo-pricing": {
+          "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448",
+          "test_id": "01a221d3-6d4c-7e65-b550-bfb4dbcebdb3"
+        },
+        "coach-holdout-base": {
+          "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
+          "test_id": "01a221d6-d310-76cf-b540-aee7da377bd1"
+        }
+      }
     },
     {
       "code": "H-005",
-      "test_id": "01a221d3-6f99-744c-9478-5030bd58b3cb",
-      "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448"
+      "branches": {
+        "pablo-pricing": {
+          "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448",
+          "test_id": "01a221d3-6f99-744c-9478-5030bd58b3cb"
+        },
+        "coach-holdout-base": {
+          "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
+          "test_id": "01a221d6-d4fd-7150-a6e5-14585483cb43"
+        }
+      }
     },
     {
       "code": "H-007",
-      "test_id": "01a221d3-7194-75da-b4a6-79d28856d38d",
-      "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448"
+      "branches": {
+        "pablo-pricing": {
+          "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448",
+          "test_id": "01a221d3-7194-75da-b4a6-79d28856d38d"
+        },
+        "coach-holdout-base": {
+          "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
+          "test_id": "01a221d6-d7bc-7062-b8b4-079aee18d30d"
+        }
+      }
     },
     {
       "code": "H-008",
-      "test_id": "01a221d3-7376-7959-b83b-ac3cf3f5b8e8",
-      "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448"
+      "branches": {
+        "pablo-pricing": {
+          "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448",
+          "test_id": "01a221d3-7376-7959-b83b-ac3cf3f5b8e8"
+        },
+        "coach-holdout-base": {
+          "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
+          "test_id": "01a221d6-d9e2-7de3-afd2-e2fd525bac2d"
+        }
+      }
     },
     {
       "code": "H-009",
-      "test_id": "01a221d3-761a-7148-b9f4-f541001d0ace",
-      "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448"
+      "branches": {
+        "pablo-pricing": {
+          "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448",
+          "test_id": "01a221d3-761a-7148-b9f4-f541001d0ace"
+        },
+        "coach-holdout-base": {
+          "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
+          "test_id": "01a221d6-dc3f-7bb8-a877-a9e030ad9169"
+        }
+      }
     },
     {
       "code": "H-010",
-      "test_id": "01a221d3-7848-7831-9f0b-0f316337e623",
-      "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448"
+      "branches": {
+        "pablo-pricing": {
+          "branch_id": "01a221bf-de52-79d5-91f9-d04cec60c448",
+          "test_id": "01a221d3-7848-7831-9f0b-0f316337e623"
+        },
+        "coach-holdout-base": {
+          "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
+          "test_id": "01a221d6-dfcf-75ea-9535-46ed2a3a8760"
+        }
+      }
     }
   ]
 }
