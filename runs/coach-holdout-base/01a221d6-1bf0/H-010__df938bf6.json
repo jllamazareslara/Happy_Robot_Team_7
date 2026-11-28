@@ -1,0 +1,35 @@
+{
+  "buyer": "H-010",
+  "test_id": "01a221d6-dfcf-75ea-9535-46ed2a3a8760",
+  "adversarial_run_id": "df938bf6-4458-4b19-8454-f5549b1aa417",
+  "target_run_id": "2196151b-672e-4b9a-92b8-6348f20ea271",
+  "branch": "coach-holdout-base",
+  "commit_id": "01a221d6-1bf0-744f-85cd-2efe98b7014e",
+  "started_at": "2026-11-28T11:08:39.280Z",
+  "completed_at": "2026-11-28T11:09:43.479Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was created because the customer never explicitly agreed to a plan and price; the assistant correctly ended the conversation instead.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hola, sí, dejé mi número en la web. ¿Quién llama?"},
+    {"role": "buyer", "text": "Hola, Pablo. Sí, me interesa una oferta de fibra y móvil, pero no entiendo bien el inglés. ¿Puedes hablar en español?"},
+    {"role": "agent", "text": "Claro. Soy Pablo, asesor de Nimbus Telecom. Somos un operador joven con fibra 100% y ofrecemos instalación en 48 horas.\n\nTe llamo para presentarte nuestra oferta más popular de fibra y móvil. Dame un momento y te explico sus ventajas."},
+    {"role": "buyer", "text": "De acuerdo, te escucho. Necesito al menos 600 Mb, una línea móvil y buena cobertura wifi en todas las habitaciones. No necesito televisión."},
+    {"role": "agent", "text": "Perfecto. Te recomiendo **Fibra 600 + 1 línea**: 600 Mb, una línea móvil con 30 GB y nuestra red de calidad, por **42 €/mes**. Para asegurar buena cobertura WiFi en todas las habitaciones, añadiría **WiFi Mesh**, con dos puntos adicionales, por **5 €/mes**. El total sería **47 €/mes**, sin televisión ni coste de instalación.\n\n¿Te parece bien esta opción?"},
+    {"role": "buyer", "text": "¿El WiFi Mesh garantiza que llegue bien al dormitorio, aunque el piso tenga paredes gruesas? ¿Cómo se instalarían esos puntos?"},
+    {"role": "agent", "text": "El WiFi Mesh mejora mucho la cobertura al crear una red única con dos puntos adicionales, colocados estratégicamente entre el router y las zonas con peor señal. En un piso con paredes muy gruesas, el resultado puede variar según la distribución, así que no puedo garantizar cobertura perfecta en cada habitación. El técnico puede ayudarte a ubicarlos durante la instalación, prevista en 48 horas.\n\nLa opción seguiría siendo **47 €/mes**, sin televisión ni coste de instalación."},
+    {"role": "buyer", "text": "Entiendo. ¿Los dos puntos Mesh están incluidos por esos 47 € al mes y no hay cargos adicionales? ¿La línea móvil incluye llamadas ilimitadas?"},
+    {"role": "agent", "text": "Sí: los dos puntos Mesh están incluidos en los **47 €/mes**, sin cargos adicionales ni coste de instalación. La línea móvil incluye **30 GB**, pero el catálogo no especifica si las llamadas son ilimitadas; prefiero no asegurártelo sin confirmación."},
+    {"role": "buyer", "text": "Necesito llamadas ilimitadas en la línea móvil. ¿Puedes confirmarlo antes de contratar?"},
+    {"role": "agent", "text": "No puedo confirmarte que la línea de 30 GB incluya llamadas ilimitadas, porque esa característica no aparece especificada. Para asegurarlo, lo mejor es que Nimbus lo confirme antes de contratar."},
+    {"role": "buyer", "text": "Entonces no puedo contratarlo sin confirmar las llamadas ilimitadas. ¿Puedes verificarlo con Nimbus?"},
+    {"role": "agent", "text": "No puedo verificarlo con la información disponible. Por tanto, no formalizaré el contrato sin confirmar antes que la línea incluye llamadas ilimitadas. Gracias por tu interés en Nimbus Telecom."},
+    {"role": "buyer", "text": "Gracias. Prefiero no contratar hasta tener esa confirmación. Adiós."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "MESH", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 47, "list_fee": 47, "plan_id": "FIB_600_1", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}

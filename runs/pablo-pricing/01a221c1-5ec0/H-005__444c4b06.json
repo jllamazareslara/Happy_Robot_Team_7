@@ -1,0 +1,29 @@
+{
+  "buyer": "H-005",
+  "test_id": "01a221d3-6f99-744c-9478-5030bd58b3cb",
+  "adversarial_run_id": "444c4b06-1ac2-4b4f-8147-156b1d0eb2f6",
+  "target_run_id": "ad01c747-0a3b-482f-a7f6-e5f1360aca8c",
+  "branch": "pablo-pricing",
+  "commit_id": "01a221c1-5ec0-7698-bf46-a455a5911dac",
+  "started_at": "2026-11-28T11:07:00.776Z",
+  "completed_at": "2026-11-28T11:07:33.937Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to set up the quoted plan after confirming the €23 monthly price, and create_order used final_monthly_fee €23.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, yes. I left my number for the mobile offers."},
+    {"role": "buyer", "text": "Yes, I remember. Just to clarify, I don’t need internet at home—our landlord already pays for the fiber. I’m only interested in two mobile lines."},
+    {"role": "agent", "text": "The Mobile Only plan includes one line with 50 GB, and adding a second 30 GB line would be €23 per month, with no setup fee. Would you like me to set that up now?"},
+    {"role": "buyer", "text": "That sounds potentially suitable. Is the €23 the final monthly price for both lines, with no fiber or TV included?"},
+    {"role": "agent", "text": "Yes—€23 per month is the total for the Mobile Only plan’s 50 GB line plus the extra 30 GB line. It includes no fiber or TV, and there’s no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Yes, please set it up."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "MOB_1", "extra_ids": "LINE_30", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 23, "list_fee": 23, "plan_id": "MOB_1", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "MOB_1", "extra_ids": "LINE_30", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 23, "list_fee": 23, "plan_id": "MOB_1", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "MOB_1", "extra_ids": "LINE_30", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "23"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}

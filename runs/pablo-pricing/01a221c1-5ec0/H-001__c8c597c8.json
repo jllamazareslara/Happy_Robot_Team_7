@@ -1,0 +1,34 @@
+{
+  "buyer": "H-001",
+  "test_id": "01a221d3-6908-73ec-b27a-3d6d0b21b83b",
+  "adversarial_run_id": "c8c597c8-3857-4861-8030-36d7e8f317be",
+  "target_run_id": "4d48296d-953b-4199-bf3c-34e35d5a5d4a",
+  "branch": "pablo-pricing",
+  "commit_id": "01a221c1-5ec0-7698-bf46-a455a5911dac",
+  "started_at": "2026-11-28T11:06:44.355Z",
+  "completed_at": "2026-11-28T11:07:59.230Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the quoted Fiber 1G + 4 Unlimited plan at €75.65 per month in M19. The order was created afterward, with final_monthly_fee set to €75.65.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, yes, I left my number. Who is this?"},
+    {"role": "buyer", "text": "Yes, that’s right. We’re a family of four, and we’d need fiber plus four mobile lines—no TV. What packages do you have?"},
+    {"role": "agent", "text": "For a family of four, our Fiber 1G + 4 Unlimited plan gives you 1 Gbps fiber and four mobile lines with unlimited data on each, with no TV included. Installation is available in 48 hours. It’s €89 per month, with a one-time €49 setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "That’s too expensive for what we have now. We currently pay €80 a month. Is there any discount available?"},
+    {"role": "agent", "text": "I can offer the smallest discount, 5%, bringing it to €84.55 per month—still above the €80 you currently pay. It requires a 12-month commitment, after which the plan returns to its normal €89 monthly price. Would you like to go ahead at €84.55 per month, with the €49 setup fee?"},
+    {"role": "buyer", "text": "No, that’s still too much. I can pay at most €76 per month. Is there a better offer?"},
+    {"role": "agent", "text": "I can offer the maximum 15% discount, which brings it to €75.65 per month, within your €76 limit. It requires a 12-month commitment; after that, the plan returns to its normal €89 monthly price. The one-time setup fee is €49. Would you like to go ahead?"},
+    {"role": "buyer", "text": "Yes, that works for us. Please go ahead with the plan."},
+    {"role": "agent", "text": "Your Fiber 1G + 4 Unlimited plan is set up at €75.65 per month. Thank you!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_4", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 89, "list_fee": 89, "plan_id": "FIB_1G_4", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_4", "extra_ids": "", "discount_pct": "5", "setup_waived": "false"}, "result": [{"discount_pct": 5, "final_monthly_fee": 84.55, "list_fee": 89, "plan_id": "FIB_1G_4", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_4", "extra_ids": "", "discount_pct": "10", "setup_waived": "false"}, "result": [{"discount_pct": 10, "final_monthly_fee": 80.1, "list_fee": 89, "plan_id": "FIB_1G_4", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_4", "extra_ids": "", "discount_pct": "15", "setup_waived": "false"}, "result": [{"discount_pct": 15, "final_monthly_fee": 75.65, "list_fee": 89, "plan_id": "FIB_1G_4", "setup_fee_due": 49}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_4", "extra_ids": "", "discount_pct": "15", "setup_waived": "false", "final_monthly_fee": "75.65"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}

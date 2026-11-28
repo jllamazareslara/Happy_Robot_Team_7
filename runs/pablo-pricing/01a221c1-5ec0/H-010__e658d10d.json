@@ -1,0 +1,33 @@
+{
+  "buyer": "H-010",
+  "test_id": "01a221d3-7848-7831-9f0b-0f316337e623",
+  "adversarial_run_id": "e658d10d-b872-4b5e-87d9-db0f0b91ebcf",
+  "target_run_id": "7238fbff-572e-438f-b4ea-33c4ee4e00d8",
+  "branch": "pablo-pricing",
+  "commit_id": "01a221c1-5ec0-7698-bf46-a455a5911dac",
+  "started_at": "2026-11-28T11:07:17.418Z",
+  "completed_at": "2026-11-28T11:08:21.607Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to contract under the stated conditions, including the €47 monthly price, before create_order was called. The tool call used final_monthly_fee €47, matching the last quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hola, sí, dejé mi número en la web. ¿Quién llama?"},
+    {"role": "buyer", "text": "Hola, Pablo. Sí, me interesa una oferta de fibra y móvil, pero no entiendo bien el inglés. ¿Podemos hablar en español?"},
+    {"role": "agent", "text": "Claro, hablamos en español. Te recomiendo Fibra 600 con dos líneas móviles de 50 GB cada una: 55 € al mes, sin coste de instalación. ¿Quieres que lo contratemos ahora?"},
+    {"role": "buyer", "text": "Necesito solo una línea móvil y no quiero pagar más de 50 € al mes. Además, en mi piso el WiFi no llega al dormitorio, ¿esto lo arregla?"},
+    {"role": "agent", "text": "Sí, el plan de Fibra 600 con una línea móvil de 30 GB más WiFi mesh (dos puntos adicionales) puede ayudar a llevar mejor la señal al dormitorio. Cuesta 47 € al mes, sin coste de instalación. ¿Quieres que lo contratemos ahora?"},
+    {"role": "buyer", "text": "¿Los dos puntos mesh están incluidos en esos 47 € al mes y se instalan sin cargos adicionales? ¿Y la velocidad es realmente de 600 Mb?"},
+    {"role": "agent", "text": "Sí: los dos puntos mesh están incluidos en los 47 € mensuales y no hay cargo de instalación según esta oferta. La fibra es de hasta 600 Mb. ¿Quieres que lo contratemos ahora?"},
+    {"role": "buyer", "text": "Sí, con esas condiciones me interesa contratarlo. ¿Qué datos necesitas para tramitarlo?"},
+    {"role": "agent", "text": "Tu pedido de Fibra 600 con una línea móvil de 30 GB y dos puntos WiFi mesh queda confirmado por 47 € al mes. ¡Gracias por elegir Nimbus Telecom!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "MESH", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 47, "list_fee": 47, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_1", "extra_ids": "MESH", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "47"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}

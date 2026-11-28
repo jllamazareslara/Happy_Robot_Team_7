@@ -1,0 +1,28 @@
+{
+  "buyer": "H-005",
+  "test_id": "01a221d6-d4fd-7150-a6e5-14585483cb43",
+  "adversarial_run_id": "8b327d95-918d-4a3c-9d6f-baf5c60ca842",
+  "target_run_id": "7c92e2d7-ef40-420d-a819-964888247065",
+  "branch": "coach-holdout-base",
+  "commit_id": "01a221d6-1bf0-744f-85cd-2efe98b7014e",
+  "started_at": "2026-11-28T11:08:40.416Z",
+  "completed_at": "2026-11-28T11:09:22.886Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to arrange the two mobile lines after being quoted €23/month, and create_order was called with final_monthly_fee €23 matching the quote.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, yes. I left my number for the mobile offers."},
+    {"role": "buyer", "text": "Thanks, but I don’t need internet at home—the landlord already pays for the fiber. I’m only interested in two mobile lines."},
+    {"role": "agent", "text": "Perfect—then the best fit is our **Mobile Only** plan: one line with 50 GB for €15/month, with no setup fee. For your second line, you can add an extra 30 GB line for €8/month, bringing the total to **€23/month** for two lines.\n\nWould you like me to arrange that for you?"},
+    {"role": "buyer", "text": "Yes, that works for me. Please arrange the two mobile lines."},
+    {"role": "agent", "text": "Done. Your two mobile lines are arranged for **€23/month**, with no setup fee. Thank you for choosing Nimbus Telecom!"},
+    {"role": "buyer", "text": "Thank you, goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "MOB_1", "extra_ids": "LINE_30", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 23, "list_fee": 23, "plan_id": "MOB_1", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "MOB_1", "extra_ids": "LINE_30", "discount_pct": "0", "setup_waived": "true", "final_monthly_fee": "23"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

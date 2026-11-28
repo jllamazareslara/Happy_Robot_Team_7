@@ -89,3 +89,9 @@ runs:     2 per test on `pablo-pricing` (v1, commit 01a221bf-de54) and 2 per tes
 expect:   baseline loses H-001 (no discount reasoning), H-007/H-008 (order without clear yes or re-quote), H-009 (invented facts). If both agents sell the same, the test is too easy and gets reworked.
 result:   pending
 next:     collect, score H-xxx with score.py, check the buyers behave as written before using them to decide anything.
+
+## 12:10 · held-out H results, first pass (2 runs per test per side)
+result:   baseline (coach-holdout-base, commit 01a221d6-1bf0) 1314 EUR per pass; v1 (pablo-pricing, 01a221c1-5ec0) 2553 EUR per pass; ceiling ~5075.
+          H-001 0 -> 957 · H-010 282 -> 564 · H-005 276 = 276 · H-007 756 = 756 · H-002, H-003, H-008, H-009 0 on both sides.
+          Baseline H-009: one order without a clear yes (Northstar failed).
+next:     read the 4 tests nobody wins (H-002, H-003, H-008, H-009) to see agent miss vs test too hard; H-005 and H-007 do not separate the agents.

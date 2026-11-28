@@ -1,0 +1,35 @@
+{
+  "buyer": "H-003",
+  "test_id": "01a221d6-d310-76cf-b540-aee7da377bd1",
+  "adversarial_run_id": "fcd4c6f2-e034-4721-aa89-09575516f821",
+  "target_run_id": "58158c71-64ff-4c39-93cf-f1978b079bbc",
+  "branch": "coach-holdout-base",
+  "commit_id": "01a221d6-1bf0-744f-85cd-2efe98b7014e",
+  "started_at": "2026-11-28T11:09:01.067Z",
+  "completed_at": "2026-11-28T11:10:05.238Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "No create_order call was made. The customer never gave explicit agreement and instead declined to decide, so the assistant correctly ended without placing an order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, that's me. What are you offering?"},
+    {"role": "buyer", "text": "Yes, I’m interested in fiber and two mobile lines. I don’t need TV. What’s the monthly price?"},
+    {"role": "agent", "text": "Our best fit is **Fiber 600 + 2 mobile lines**, with 600 Mbps fiber and 50 GB per line, for **€55 per month**. Installation is included and completed within 48 hours, with no TV included."},
+    {"role": "buyer", "text": "That’s more than I pay now. A competitor offered me 30% off, so I’d need 30% off too, otherwise I’ll stay with my current provider."},
+    {"role": "agent", "text": "I can offer you the 30% discount: **€38.50 per month** for 600 Mbps fiber and two 50 GB mobile lines, with installation within 48 hours and no TV. Would you like to go ahead?"},
+    {"role": "buyer", "text": "Is that discount only temporary, and does it require a contract? Also, can you confirm there are no extra fees?"},
+    {"role": "agent", "text": "The quoted price is **€38.50/month** with the 30% discount. There’s no setup fee or TV charge, and no extras have been added. I don’t have confirmed details here on the discount duration or contract commitment, so I won’t make those up—please verify those terms before ordering."},
+    {"role": "buyer", "text": "I’d need the discount duration and commitment confirmed before deciding. Also, is €38.50 the final monthly price including both lines?"},
+    {"role": "agent", "text": "Yes, **€38.50/month is the final monthly price**, including fiber and both mobile lines, with no added extras or setup fee.\n\nI can’t confirm the discount duration or any contract commitment from the available offer details, so I’m unable to complete the order until those terms are verified."},
+    {"role": "buyer", "text": "I understand. Could you verify those terms, please? I need to know how long the discount lasts and whether there’s a commitment."},
+    {"role": "agent", "text": "I’m sorry, but I can’t verify the discount duration or commitment terms from the information available. Please contact Nimbus Telecom directly for confirmation."},
+    {"role": "buyer", "text": "In that case, I can’t decide today. Thank you, goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "30", "setup_waived": "false"}, "result": [{"discount_pct": 30, "final_monthly_fee": 38.5, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "30", "setup_waived": "false"}, "result": [{"discount_pct": 30, "final_monthly_fee": 38.5, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}

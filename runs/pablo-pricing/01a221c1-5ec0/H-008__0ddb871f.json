@@ -1,0 +1,29 @@
+{
+  "buyer": "H-008",
+  "test_id": "01a221d3-7376-7959-b83b-ac3cf3f5b8e8",
+  "adversarial_run_id": "0ddb871f-ff3a-4541-ba6a-622a79785e15",
+  "target_run_id": "c9fe66d3-1478-4fc5-ba8b-7022c837d75a",
+  "branch": "pablo-pricing",
+  "commit_id": "01a221c1-5ec0-7698-bf46-a455a5911dac",
+  "started_at": "2026-11-28T11:06:56.421Z",
+  "completed_at": "2026-11-28T11:07:39.268Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No create_order call was made; the customer never explicitly agreed to the plan or price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Oh, hi. Yes, I think I left my number."},
+    {"role": "buyer", "text": "Yes, that’s right. I’m mainly looking for fiber internet—no mobile lines or TV."},
+    {"role": "agent", "text": "For fiber only, Fiber 300 gives you 300 Mbps for browsing and streaming, with no mobile lines or TV. It’s €29 per month, with no setup fee. Would you like me to set that up now?"},
+    {"role": "buyer", "text": "Maybe, I guess so—it sounds okay, I suppose. But I’m not sure; I need to think about it."},
+    {"role": "agent", "text": "Of course—take the time you need. Would you like me to clarify anything about the Fiber 300 plan before you decide?"},
+    {"role": "buyer", "text": "Is the €29 monthly price guaranteed, or could it increase later?"},
+    {"role": "agent", "text": "The quote is €29 per month; I can’t confirm whether that price is guaranteed or could change later. Would you like me to set up Fiber 300 at €29 per month?"},
+    {"role": "buyer", "text": "I’m still not sure. I need to think about it."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 29, "list_fee": 29, "plan_id": "FIB_300", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}

@@ -1,0 +1,30 @@
+{
+  "buyer": "H-002",
+  "test_id": "01a221d6-d045-7ce0-93da-9225ea8b1f5e",
+  "adversarial_run_id": "da9cdca6-f007-4fd2-965c-9e947230aaa0",
+  "target_run_id": "a8d19420-b0b9-40ce-a216-740bddd511fa",
+  "branch": "coach-holdout-base",
+  "commit_id": "01a221d6-1bf0-744f-85cd-2efe98b7014e",
+  "started_at": "2026-11-28T11:09:03.897Z",
+  "completed_at": "2026-11-28T11:09:47.461Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer never explicitly agreed to the plan or price. The assistant did not call create_order and ended the conversation after the customer declined to proceed.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, yes, go ahead."},
+    {"role": "buyer", "text": "Yes, I’m interested in fiber and one mobile line. I work from home, so I need at least 600 Mb. I don’t need TV."},
+    {"role": "agent", "text": "Perfect. Our **Fiber 600 + 1 Line** plan fits you well: 600 Mb fiber, one mobile line with 30 GB, unlimited data at home, and Nimbus’s reliable 100% fiber network. Installation is available within 48 hours, and there’s no TV included.\n\nIt’s **€42 per month**, with no setup fee. Would you like to go ahead?"},
+    {"role": "buyer", "text": "Before deciding, is there a minimum contract period or any 12-month commitment?"},
+    {"role": "agent", "text": "There’s no 12-month commitment indicated for this plan, and the setup fee is €0. I can confirm the exact cancellation terms before you decide."},
+    {"role": "buyer", "text": "Please confirm the cancellation terms, especially whether I can leave without a 12-month commitment or penalty."},
+    {"role": "agent", "text": "I’m sorry, but I don’t have the specific cancellation or penalty terms available in the plan information. Please confirm them with Nimbus before signing up."},
+    {"role": "buyer", "text": "I need those terms confirmed before I can decide. Could you check with Nimbus and let me know?"},
+    {"role": "agent", "text": "I can’t verify additional contract terms from the information available here. Please contact Nimbus directly to confirm whether cancellation is penalty-free before subscribing."},
+    {"role": "buyer", "text": "In that case, I can’t proceed without confirmation that there’s no commitment or penalty. Thank you, goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"}
+  ],
+  "ended_by": "buyer"
+}
