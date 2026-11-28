@@ -1,0 +1,21 @@
+# coach-6-cold-open pass 1, launched 14:5x local, branch 01a2225f-4d00, commit 01a2225f-4d08. code adversarial_run_id
+P-001 6ce0f51d
+P-002 1485d639
+P-003 abd53b69
+P-004 0c1c8a32
+P-005 e08bd09f
+P-006 0d88ac72
+P-007 d28fab30
+P-008 5efee79c
+P-009 13285475
+P-010 940eefb5
+P-011 266a2432
+P-012 7b532a11
+P-013 9e7e86aa
+P-014 412cabf8
+P-015 27c3d326
+P-016 1afdae86
+P-017 2d7ceb30
+P-018 cc1c3f62
+P-019 cfde9e06
+P-020 a9001084
