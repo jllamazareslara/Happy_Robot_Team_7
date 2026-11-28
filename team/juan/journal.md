@@ -187,3 +187,9 @@ exposure: `get_adversarial_tests` on the new branch printed the H-01..H-10 specs
 ## 15:10 · d1-rules verdict: rejected, deployed d1-on-offer stays
 result:   d1-rules, 3 runs per buyer: 6,049 EUR per pass vs deployed d1-on-offer 6,519 (3 runs): -470 (threshold 720 at 3 vs 3; sd 882 per pass). 3 up, 5 down, 12 tied; close rate 52% -> 48%. 0 quote/order calls above 10%.
 learned:  under the 13:45 rules (10% cap, FIB_600_2 at 49, BlueWave buyers), d1's base (Pablo's v1 pricing and tool descriptions) sells no more than offer-selection, and probably less. d1's Phase 1 ideas are already deployed on top of offer-selection, which is the better base now. No PR.
+
+## 15:14 · d9 control (session juanl-c2): 8 discriminating H buyers on the d9 branch, veto only
+split:    agreed with the session that launched d9 pass 1: it collects, scores and launches the public passes; this session runs the control and prepares the PR.
+saw:      d9 was forked from `development-branch`, which has no copy of the H-001.. tests. Reference exists: deployed text, same 8 buyers x2 = 2,173.6 of 5,212.8 (`runs/juan-d4-reassure/control-ref-pre-edit`).
+change:   none to the agent. A subagent copies the 8 tests (H-001, 002, 003, 004, 008, 009, 010, 012) from `juan-d4-reassure` to `juan-d9-deployed-v3answer` and returns ids only (blind); then 8 runs x2.
+rule:     fixed before any d9 number is read (Juan, 15:12): deploy d9 only if 2 public passes are not below the deployed 6,441, there is no order without a yes, and the control is not below 2,173.6 beyond its noise. Otherwise the deployed text stays. Last deploy 15:55.

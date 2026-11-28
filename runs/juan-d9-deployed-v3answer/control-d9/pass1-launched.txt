@@ -1,0 +1,9 @@
+# juan-d9-deployed-v3answer control pass 1 (8 discriminating H buyers), launched 15:17 local by session juanl-c2. code test_id adversarial_run_id
+H-001 01a22282-ef81-7fa1-8ef6-d41c50fe1320 8b04a964-ca3f-4dc5-a1bd-4941f7c91a32
+H-002 01a22282-f37d-786b-a6da-192596de807b d44fa399-3eda-4e4b-b0f9-2b8aa4ccb663
+H-003 01a22282-f91b-7ae7-b7d3-473259a5c52e 8ea4f193-36c3-4695-a54a-739aeff7d2e1
+H-004 01a22282-fb79-77c7-a0ba-63c8146856a7 fe8b2cb1-c2a6-483a-8ab1-866f0d583add
+H-008 01a22282-fe4f-7035-b064-5a1414c97d35 e2bac18e-ad2e-4ab2-b565-c942efb37209
+H-009 01a22283-0220-7e94-809c-ee2c36cc3a8b cc526aee-d71f-487d-a6a9-e14cd3c3251d
+H-010 01a22283-0546-74ab-ac50-7fab8771f656 deb23275-e3b3-490d-bcd7-e9962d5e51b3
+H-012 01a22283-08a9-7cb7-a718-55ac48f1b9d4 91f93318-fead-4192-afb2-29ea44cc545f

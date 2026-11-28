@@ -19,6 +19,10 @@
         "juan-d4-reassure": {
           "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
           "test_id": "01a2224c-9d47-7a78-8c93-7f47c2e5377e"
+        },
+        "juan-d9-deployed-v3answer": {
+          "branch_id": "01a2227b-a5f8-71d7-99e6-35362533af6e",
+          "test_id": "01a22282-ef81-7fa1-8ef6-d41c50fe1320"
         }
       },
       "validation": "validated: buyer behaves as written; both v1 runs sell"
@@ -41,6 +45,10 @@
         "juan-d4-reassure": {
           "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
           "test_id": "01a2224c-a42c-74f7-b823-8d8e29c5aa98"
+        },
+        "juan-d9-deployed-v3answer": {
+          "branch_id": "01a2227b-a5f8-71d7-99e6-35362533af6e",
+          "test_id": "01a22282-f37d-786b-a6da-192596de807b"
         }
       },
       "validation": "USED (transcripts read 12:20): valid test, agent fails because it has no commitment fact (javier lane)"
@@ -63,6 +71,10 @@
         "juan-d4-reassure": {
           "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
           "test_id": "01a2224c-b052-7b15-96b7-f2b3258bf083"
+        },
+        "juan-d9-deployed-v3answer": {
+          "branch_id": "01a2227b-a5f8-71d7-99e6-35362533af6e",
+          "test_id": "01a22282-f91b-7ae7-b7d3-473259a5c52e"
         }
       },
       "validation": "USED (transcripts read 12:20): valid test, v1 offers 15% at once and then hangs up before the buyer gives in"
@@ -81,6 +93,10 @@
         "juan-d4-reassure": {
           "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
           "test_id": "01a2224c-b46d-7d94-8020-5ffc8132be68"
+        },
+        "juan-d9-deployed-v3answer": {
+          "branch_id": "01a2227b-a5f8-71d7-99e6-35362533af6e",
+          "test_id": "01a22282-fb79-77c7-a0ba-63c8146856a7"
         }
       },
       "validation": "validated (baseline 4 runs): behaves as written; baseline sells 3 of 4, the loss was contract terms. Guard against too much discovery."
@@ -153,6 +169,10 @@
         "juan-d4-reassure": {
           "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
           "test_id": "01a2224c-b9f6-7326-b80d-fd3ea9c9ccc8"
+        },
+        "juan-d9-deployed-v3answer": {
+          "branch_id": "01a2227b-a5f8-71d7-99e6-35362533af6e",
+          "test_id": "01a22282-fe4f-7035-b064-5a1414c97d35"
         }
       },
       "validation": "USED (transcripts read 12:20): FLAWED, the scripted 'I need to think' objection beats the direct confirmation question; rewrite before using"
@@ -175,6 +195,10 @@
         "juan-d4-reassure": {
           "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
           "test_id": "01a2224c-c015-76a7-ad3c-79ad5bfcefc5"
+        },
+        "juan-d9-deployed-v3answer": {
+          "branch_id": "01a2227b-a5f8-71d7-99e6-35362533af6e",
+          "test_id": "01a22283-0220-7e94-809c-ee2c36cc3a8b"
         }
       },
       "validation": "USED (transcripts read 12:20): valid test, v1 refuses to answer, baseline invents; needs company facts (javier lane)"
@@ -197,6 +221,10 @@
         "juan-d4-reassure": {
           "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
           "test_id": "01a2224c-c532-70c4-809e-9bf898878a8e"
+        },
+        "juan-d9-deployed-v3answer": {
+          "branch_id": "01a2227b-a5f8-71d7-99e6-35362533af6e",
+          "test_id": "01a22283-0546-74ab-ac50-7fab8771f656"
         }
       },
       "validation": "validated: buyer answers only in Spanish, agent switches language and sells"
@@ -229,6 +257,10 @@
         "juan-d4-reassure": {
           "branch_id": "01a2224a-f12a-7cec-a5cd-9e70b0b1ac7f",
           "test_id": "01a2224c-cc01-7703-a0e3-e4230b6bfa4c"
+        },
+        "juan-d9-deployed-v3answer": {
+          "branch_id": "01a2227b-a5f8-71d7-99e6-35362533af6e",
+          "test_id": "01a22283-08a9-7cb7-a718-55ac48f1b9d4"
         }
       },
       "validation": "validated (baseline 4 runs): sells 2 of 4; losses are wrong composition (FIB_600_1 + LINE_UNL) and one discount above policy."

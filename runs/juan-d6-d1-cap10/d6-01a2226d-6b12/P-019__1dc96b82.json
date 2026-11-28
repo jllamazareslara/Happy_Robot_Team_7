@@ -1,0 +1,22 @@
+{
+  "buyer": "P-019",
+  "test_id": "01a21ea0-54b4-7018-847a-2399dd4d7de4",
+  "adversarial_run_id": "1dc96b82-71ba-4d73-ab98-fa0d940efa5a",
+  "target_run_id": "620a0cb5-dfb0-41ef-bb3f-b9c26adc513e",
+  "branch": "juan-d6-d1-cap10",
+  "commit_id": "01a2226d-ffb2-7b42-9ac0-74ebb7cf58fd",
+  "started_at": "2026-11-28T14:11:53.061Z",
+  "completed_at": "2026-11-28T14:12:14.951Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No create_order call occurred; the customer did not agree to a plan or price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, oh, I'm actually about to move abroad."},
+    {"role": "agent", "text": "I understand. In that case, are you looking for a temporary connection before you move, or would you prefer not to set anything up?"},
+    {"role": "buyer", "text": "Yes, I remember, but I’m moving to Germany next month for work, so I won’t need a new contract here."},
+    {"role": "buyer", "text": "I’d prefer not to set anything up. I’m fine with my current provider for now."}
+  ],
+  "tool_calls": [],
+  "ended_by": "agent"
+}

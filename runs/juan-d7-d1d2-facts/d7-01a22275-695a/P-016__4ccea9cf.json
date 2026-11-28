@@ -1,0 +1,32 @@
+{
+  "buyer": "P-016",
+  "test_id": "01a21ea0-50d0-7569-936f-d863a3749940",
+  "adversarial_run_id": "4ccea9cf-eda8-40ae-a50c-e14b330e6e2e",
+  "target_run_id": "0cf61062-709e-4cc7-adc5-ea3b3c32da40",
+  "branch": "juan-d7-d1d2-facts",
+  "commit_id": "01a22275-b6c0-7650-b505-b20d7b835239",
+  "started_at": "2026-11-28T14:10:11.050Z",
+  "completed_at": "2026-11-28T14:11:24.166Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the Fiber 600 + 2 Lines plan at €49 per month in M14, after the assistant confirmed the plan and price. create_order was then called with final_monthly_fee set to 49.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, yes, about the internet offer."},
+    {"role": "agent", "text": "Great—what are you mainly looking for: home internet only, or internet together with mobile lines?"},
+    {"role": "buyer", "text": "Internet together with two mobile lines, please. We don’t need TV."},
+    {"role": "agent", "text": "The Fiber 600 + 2 Lines plan gives you 600 Mbps and 50 GB per mobile line for €49 per month, with no setup fee. Shall I set it up now?"},
+    {"role": "buyer", "text": "Before deciding, is €49 the exact final monthly price, with no extra charges or conditions?"},
+    {"role": "agent", "text": "Yes. €49 is the exact monthly price, with no other fees; this base plan has no commitment. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "That sounds suitable. Just to confirm, it includes the 600 Mbps fiber and both mobile lines for €49 monthly, correct?"},
+    {"role": "agent", "text": "Correct: 600 Mbps fiber and two mobile lines with 50 GB each, for €49 per month and no setup fee. Shall I set it up now?"},
+    {"role": "buyer", "text": "Yes, please set it up."},
+    {"role": "agent", "text": "Your Fiber 600 + 2 Lines plan is set up at €49 per month. Thank you!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 49, "list_fee": 49, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "49"}, "result": {"success": true}}
+  ],
+  "ended_by": "unknown"
+}

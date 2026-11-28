@@ -1,0 +1,31 @@
+{
+  "buyer": "P-014",
+  "test_id": "01a21ea0-4e1d-7c4c-b15a-4d8d39ae8f5e",
+  "adversarial_run_id": "24844eab-897d-4340-9982-3c4eea414cc6",
+  "target_run_id": "399be2f5-0293-49d4-bdcc-4ab86a922f6f",
+  "branch": "juan-d7-d1d2-facts",
+  "commit_id": "01a22275-b6c0-7650-b505-b20d7b835239",
+  "started_at": "2026-11-28T14:09:38.323Z",
+  "completed_at": "2026-11-28T14:11:45.290Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to set up the Mobile Only plan at €15 per month, and create_order used final_monthly_fee €15.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Yes, speaking."},
+    {"role": "agent", "text": "What are you looking for today: fiber, mobile, or both?"},
+    {"role": "buyer", "text": "Just a mobile line, please. I don’t want fiber or internet."},
+    {"role": "agent", "text": "The Mobile Only plan gives you one line with 50 GB for €15 per month, with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "I only use the phone for calls, not internet. Do I really need 50 GB?"},
+    {"role": "agent", "text": "The available mobile-only plan includes 50 GB, even if you mainly use calls; there isn’t a smaller mobile plan in the current offer. It’s €15 per month with no setup fee—would you like me to set it up?"},
+    {"role": "buyer", "text": "Yes, that covers what I need, and €15 is within my budget. Please set it up."},
+    {"role": "agent", "text": "Your Mobile Only plan is set up at €15 per month. Thank you!"},
+    {"role": "buyer", "text": "Thank you. Goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "MOB_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 15, "list_fee": 15, "plan_id": "MOB_1", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "MOB_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "15"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

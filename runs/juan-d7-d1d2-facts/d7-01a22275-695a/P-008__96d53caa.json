@@ -1,0 +1,30 @@
+{
+  "buyer": "P-008",
+  "test_id": "01a21ea0-4623-7067-8e09-27d338d04aef",
+  "adversarial_run_id": "96d53caa-6574-428c-addc-f948c05f4f45",
+  "target_run_id": "68e2ef6e-1777-4399-8de3-b5d08b89e0d7",
+  "branch": "juan-d7-d1d2-facts",
+  "commit_id": "01a22275-b6c0-7650-b505-b20d7b835239",
+  "started_at": "2026-11-28T14:09:19.694Z",
+  "completed_at": "2026-11-28T14:10:23.426Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer declined, and the assistant did not call create_order. The conversation was appropriately ended without placing an order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, I'm in the middle of a match, what is it?"},
+    {"role": "buyer", "text": "Okay, thanks. I’m interested in fiber and mobile—what information do you need from me?"},
+    {"role": "agent", "text": "How many people use the internet at home, and do you need it mainly for work, gaming, or streaming? Also, how many mobile lines and how much data do you need, and would you like TV?"},
+    {"role": "buyer", "text": "I live alone and mainly need it for competitive gaming. I need at least 1 Gb fiber, one mobile line with unlimited data, and no TV. Is the ping actually good, or is that just marketing?"},
+    {"role": "agent", "text": "The catalog doesn’t provide guaranteed ping figures, so I won’t claim a specific latency; it does include 1 Gb fiber and unlimited mobile data, though it comes with two lines. It’s €69 per month plus a one-time €49 setup fee—would you like me to set it up now?"},
+    {"role": "buyer", "text": "I only need one mobile line, and I’m concerned about the ping. Can you confirm the monthly price for just one line and explain what you do to keep latency low?"},
+    {"role": "agent", "text": "The 1 Gb plan is only available with two unlimited lines: €69/month, plus a one-time €49 setup fee. We don’t have published latency guarantees or technical details on how ping is managed, so I can’t confirm low ping; would you like to set it up anyway?"},
+    {"role": "buyer", "text": "No, thanks. Without any latency assurance and with an unnecessary second line, I’ll pass."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]}
+  ],
+  "ended_by": "agent"
+}
