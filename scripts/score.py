@@ -12,7 +12,10 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = json.load(open(os.path.join(ROOT, "data", "buyers.json")))
-PLANS, EXTRAS, BUYERS = DATA["catalog"]["plans"], DATA["catalog"]["extras"], DATA["buyers"]
+PLANS, EXTRAS, BUYERS = DATA["catalog"]["plans"], DATA["catalog"]["extras"], dict(DATA["buyers"])
+_hb = os.path.join(ROOT, "data", "holdout_buyers.json")
+if os.path.exists(_hb):
+    BUYERS.update(json.load(open(_hb))["buyers"])  # held-out H-xxx buyers
 MAXD = DATA["catalog"]["max_discount_pct"]
 
 
@@ -119,7 +122,7 @@ def score_run(run):
 
 def load(d):
     out = defaultdict(list)
-    for f in sorted(glob.glob(os.path.join(d, "P-*.json"))):
+    for f in sorted(glob.glob(os.path.join(d, "[PH]-*.json"))):
         s = score_run(json.load(open(f)))
         out[s["buyer"]].append(s)
     return out
