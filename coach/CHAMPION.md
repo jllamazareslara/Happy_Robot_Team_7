@@ -1,5 +1,7 @@
 # Champion · what is deployed and its benchmark
 
+_Synced with HappyRobot 14:4x (Pablo's session): development head 01a2223d-a48a = live deployment 01a2223d-cde9 (100% traffic), 0 uncommitted changes._
+
 _Written by the coach (stage 1 after collecting, step 1 after a merge). Stage 3 compares every challenger against the block at the top. The block below it is the rollback target._
 
 ## Current: d1-on-offer (coach-4 candidate A) on hotfix-10pct
