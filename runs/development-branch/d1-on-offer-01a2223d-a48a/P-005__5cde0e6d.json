@@ -1,0 +1,37 @@
+{
+  "buyer": "P-005",
+  "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+  "adversarial_run_id": "5cde0e6d-34a3-4dc6-974f-b9295e41c432",
+  "target_run_id": "68d90f0e-c7e4-438a-85c0-b42146c5a926",
+  "branch": "development-branch",
+  "commit_id": "01a2223d-a495-78e8-908e-428f4916f7ed",
+  "started_at": "2026-11-28T13:07:53.780Z",
+  "completed_at": "2026-11-28T13:08:36.945Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer stated they did not need anything and no order was pursued, so the create_order requirement was not applicable.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, I may have left it, but I’ve just renewed a one-year contract with my current provider. I pay €25 a month, so I don’t need anything right now."
+    },
+    {
+      "role": "agent",
+      "text": "Understood—thanks for letting me know. I won’t take more of your time; you can contact us when your contract is nearing renewal. Have a good day."
+    },
+    {
+      "role": "buyer",
+      "text": "Thank you, you too. Goodbye."
+    }
+  ],
+  "tool_calls": [],
+  "ended_by": "agent"
+}
