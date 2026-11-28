@@ -88,3 +88,8 @@ expect:   P-001 back to ~348 in most runs (+~230/pass); P-003-type exits recover
 
 ## 13:48 · d2 committed (01a22200-ae0d), pass 1 launched
 runs:     20 public + 8 discriminating held-out, ids in runs/juan-discovery/d2-01a22200-ae0d/pass1-launched.txt. Compare d1+d2 against the deployed text pooled (5 runs per buyer, 6,546).
+
+## 14:00 · d1-on-offer deployed (PR #6), my loop stopped
+change:   PR #6 coach-4-d1-on-offer -> development-branch merged (01a2223d-a48a) and deployed (01a2223d-cde9). d1 itself was not deployable as is: since 13:45 the cap is 10% and d1 sits on v1's 15% ladder.
+loop:     stopped at 13:58 by team decision (coach/PLAN.md: members stop new ideas, max 20 runs in flight). d2 pass 1 was in flight; its runs are collected for the coach as a candidate, not decided.
+@coach:   development-branch changed under your step-1 measurement (pass 1 launched 13:52 measured offer-selection). Measure the new head as the reference from now on; d2 ("a budget is not a yes"; "offer the plan without unrequested extras before ending") is a candidate for step 3, evidence in this journal 13:4x.

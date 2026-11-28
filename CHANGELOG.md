@@ -2,6 +2,12 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## d1-on-offer · 14:00 · deployed
+made by:  coach (`coach-4-d1-on-offer`, commit 01a22234-6931, candidate A of `coach/PLAN.md` step 2: d1 ideas ported onto the deployed offer-selection); merged and deployed by Juan (team lead) before its own runs, PR #6 (`prs/6.md`), merge commit 01a2223d-a48a, deployment 01a2223d-cde9
+evidence: Juan's d1 (`juan-discovery` 01a221ff-65d4) is the best measured version of the day: 7,096 EUR per pass, 3 runs per buyer, vs the v1 text 6,546 over 5 runs (+550, below the ~656 threshold); close rate 50% -> 57%; 0 Spanish drift (v1 5 of 60), 0 turns over 3 sentences, 0 opening losses (`diagnostics/juan-discovery/01a221ff-65d4.md`)
+change:   Prompt only, three edits on top of offer-selection + 10% cap: speak the customer's language and never switch on your own; if the customer already knows what they want or is in a hurry, ask nothing more and quote; if no plan matches exactly, present the nearest covering plan as cover for the need, never the unrequested part as a cost
+result:   pending: confirmation pass on `development-branch` after the deploy. Revert = redeploy 01a2222e-fe13 if it scores clearly below offer-selection (6,671, 2 runs per buyer)
+
 ## hotfix-10pct · 13:47 · deployed
 made by:  Javier's Claude session on `javier-hotfix-10pct` (commit 01a2222c-9552, forked from the deployed offer-selection), PR #5 (`prs/5.md`), merge commit 01a2222e-fe13, deployment 01a2222f-1224
 evidence: market update 13:45: `discount_policy` max_pct 15 -> 10 (steps 5,10), FIB_600_2 55 -> 49, competitor BlueWave (Fiber 600 + 2 lines at 45). The deployed prompt and `price_quote` description still offered 15%, and `price_quote` applies any value, so a 15% sale would now break policy
