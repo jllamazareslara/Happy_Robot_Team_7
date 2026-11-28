@@ -28,7 +28,7 @@ Steps:
    Confidence levels:
    - *High:* 3 or more runs per buyer on both sides, gain above twice the spread between identical baseline passes, spread over several buyers, visible in the transcripts, no regression, lint clean.
    - *Medium:* 2 runs per buyer and gain above the acceptance threshold, but the noise isn't measured, or the gain rests on one or two buyers, or there's a small explained regression.
-   - *Low:* anything less, numbers that don't reproduce, a gain you can't trace to the change, or any hard violation (text aimed at the simulated buyer, public-buyer details in the prompt, tool names or parameters touched, discount above 15%).
+   - *Low:* anything less, numbers that don't reproduce, a gain you can't trace to the change, or any hard violation (text aimed at the simulated buyer, public-buyer details in the prompt, tool names or parameters touched, a second `create_order` path, a call to an outside service, anything placed between the web call and the agent, discount above 10%).
 
    No tables and no transcript quotes in the file: the detail is in `prs/<number>.md` and in `runs/`.
 5. Post the same text as a comment on the PR (`comment_on_pull_request`) and reply to the caller with it.
