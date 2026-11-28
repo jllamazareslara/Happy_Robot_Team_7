@@ -1,0 +1,32 @@
+{
+  "buyer": "P-010",
+  "test_id": "01a21ea0-48cd-7566-a756-86c0183c7924",
+  "adversarial_run_id": "3bea5edd-a081-40df-a8eb-35e186e222ce",
+  "target_run_id": "d3ff68f7-8633-456c-89cc-2414a194c18d",
+  "branch": "juan-discovery",
+  "commit_id": "01a221b1-1b40-731d-b80f-cc67765325f0",
+  "started_at": "2026-11-28T10:27:06.145Z",
+  "completed_at": "2026-11-28T10:27:46.850Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer declined the offer, and no create_order call was made.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, yes, you're calling about the fiber offer?"},
+    {"role": "buyer", "text": "Yes, I’m interested. I need fiber for uploading large files every day and one mobile line. No TV. What speed and exact monthly price do you offer?"},
+    {"role": "agent", "text": "For large daily uploads, I recommend **Fiber 1G + 2 Unlimited**: 1,000 Mbps fiber, unlimited mobile data, and two unlimited lines. It’s **€69/month**, plus a €49 setup fee.\n\nSince you need only one line and no TV, a more economical option is **Fiber 600 + 1 Line**: 600 Mbps and 30 GB mobile data for **€42/month**, with no setup fee."},
+    {"role": "buyer", "text": "Does the €42 include everything each month, and are there any contract or activation charges? Also, is the mobile line unlimited?"},
+    {"role": "agent", "text": "Yes, **€42/month includes the 600 Mbps fiber and one mobile line**, with no activation or setup charge. The mobile line includes **30 GB of data**, not unlimited data. The offer details I have don’t specify a contract term, so I can’t confirm that part."},
+    {"role": "buyer", "text": "I need unlimited mobile data, and I currently pay €45. Do you have a plan with at least 600 Mbps and unlimited mobile for €44 or less, all included?"},
+    {"role": "agent", "text": "Unfortunately, no. Our 600 Mbps plan includes 30 GB, and adding an unlimited line would require the 1 Gbps plan with two unlimited lines, totaling **€81/month** even with the setup fee waived. We don’t currently have an offer meeting unlimited mobile, at least 600 Mbps, and €44 or less."},
+    {"role": "buyer", "text": "Then I’ll pass, thanks."},
+    {"role": "agent", "text": "Understood. Thanks for your time, and have a great day."},
+    {"role": "buyer", "text": "You too, goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 42, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "LINE_UNL", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 81, "list_fee": 81, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}
