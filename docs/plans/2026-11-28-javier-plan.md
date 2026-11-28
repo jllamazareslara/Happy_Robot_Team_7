@@ -2,6 +2,23 @@
 
 Goal: raise EUR from valid sales on buyers the agent has never met, proven by our own measurements. Last merge and deploy 15:55.
 
+## Active plan · integrated candidate on Javier
+
+The integrated candidate supersedes the earlier sequential C2–C5 plan. C1 alone was rolled back. Keep its verified company facts short and evaluate them alongside the other four changes as one call flow.
+
+| Lever | First candidate | Check in the runs |
+|---|---|---|
+| Discovery | Say who is calling and why, then ask one focused needs question. Use known answers and keep turns short. | The customer hears the purpose immediately and gets an offer based on stated needs. |
+| Plan fit | Use the catalog to choose the lowest list-price offer that covers the stated needs. Add lines, mesh or TV only when needed. | The quoted plan covers the needs and fits the budget without unnecessary extras. |
+| Pricing | Quote with an explicit zero discount first. Requote changes. Use a setup waiver for a setup objection and the smallest policy discount that closes a stated monthly gap. | Every price comes from a tool quote. Discounts include the term and price afterward. |
+| Company facts | Answer relevant questions from the verified facts. Offer written confirmation for unsupported details. | No invented tax, channel, speed or price guarantees. |
+| Close | Present the terms briefly, ask for a decision, and order once after explicit acceptance of the current quote. | No double orders, unquoted orders or orders without consent. |
+
+1. Commit the complete candidate on HappyRobot `javier`. Verify the sealed prompt and tool descriptions against the proposed text and compare the model and tool schemas against the baseline.
+2. Run the same 20 public and 10 held-out buyers twice. Compare each cohort with its two-run baseline. Collect by branch and run ID and freeze the branch until the calls finish. Track missing audits separately and give unaudited orders zero in the measured score.
+3. Use buyer-level EUR, consent and quote failures, and the unchanged baseline noise to choose the next revision. If the combined candidate falls short, use public transcripts to identify which section to tighten. Use held-out scores as an independent check. If time permits, run a third replicate on both sides before choosing the best candidate.
+4. Aim for a measured combined version by 14:30 and confirmation by 15:15. Give the team the combined score, the best single-branch score on matched evidence, and the tradeoffs. The team coach owns integration and the human-approved deploy before 15:55.
+
 ## Branches
 
 | Where | Name | Id / ref | Forked from |

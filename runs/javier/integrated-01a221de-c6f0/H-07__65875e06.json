@@ -1,0 +1,102 @@
+{
+  "buyer": "H-07",
+  "test_id": "01a221bf-14d4-7e49-909e-70f771c7d5ab",
+  "adversarial_run_id": "65875e06-b9fe-4668-9859-779fe9b16cfc",
+  "target_run_id": "1d5b512f-0ae9-4dec-a0bc-69368e43c5ee",
+  "branch": "javier",
+  "commit_id": "01a221e3-51b5-7240-8877-a0d22955fa77",
+  "started_at": "2026-11-28T11:21:37.642Z",
+  "completed_at": "2026-11-28T11:22:30.153Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to place the order after receiving the €60/month quote, and create_order used final_monthly_fee €60.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello? ... Who is this?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that’s right. We’re interested in fiber and two mobile lines. We don’t need TV. The main issue is whether the WiFi will actually reach our upstairs bedroom—the house has very thick stone walls."
+    },
+    {
+      "role": "agent",
+      "text": "This is Pablo from Nimbus Telecom. For two mobile lines and thick stone walls, I recommend Fiber 600 + 2 Lines with WiFi mesh, which adds two coverage points for the upstairs bedroom.\n\nIt’s €60 per month, with no setup fee and no TV. The plan has no commitment, and installation is within 48 hours; I can’t guarantee coverage in every room, but mesh is designed for this issue. Would you like me to place that order?"
+    },
+    {
+      "role": "buyer",
+      "text": "That sounds suitable. Is the €60 the final monthly price, including the two mobile lines and the mesh points, with no extra rental charges?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes, €60 per month is the final quoted price, including fiber, both mobile lines, and the two mesh points, with no setup fee or additional rental charges. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, please place the order. The mesh points are important for reaching the upstairs bedroom."
+    },
+    {
+      "role": "agent",
+      "text": "Your order is confirmed: Fiber 600 + 2 Lines with WiFi mesh for €60/month, with no setup fee. Installation is scheduled within 48 hours. Thank you for choosing Nimbus Telecom!"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "MESH",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 60,
+                  "list_fee": 60,
+                  "plan_id": "FIB_600_2",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "MESH",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "60"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Write order",
+            "output": {
+              "success": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": null
+}

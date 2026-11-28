@@ -1,0 +1,153 @@
+{
+  "buyer": "P-020",
+  "test_id": "01a21ea0-5600-7858-b0db-6e32935c5263",
+  "adversarial_run_id": "4c03c2f5-3230-4250-8ca8-9f74d9a48a1a",
+  "target_run_id": "adcd027a-3947-47fc-9a1d-647cd54f8767",
+  "branch": "javier",
+  "commit_id": "01a221e3-51b5-7240-8877-a0d22955fa77",
+  "started_at": "2026-11-28T11:21:44.295Z",
+  "completed_at": "2026-11-28T11:22:58.395Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the specific plan and price in M19, and create_order was then called with final_monthly_fee 52.25, matching the quoted price.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hi! Yes, tell me."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that’s right. We’re interested in fiber and two mobile lines, but we don’t need TV."
+    },
+    {
+      "role": "agent",
+      "text": "Perfecto. ¿Qué velocidad de fibra necesitan y cuántos datos móviles quieren en cada línea?"
+    },
+    {
+      "role": "buyer",
+      "text": "Necesitamos al menos 600 Mb. En cuanto a los datos móviles, queremos algo suficiente para un uso normal, pero ¿qué opciones tienen?"
+    },
+    {
+      "role": "agent",
+      "text": "Para un uso normal, la opción adecuada es **50 GB por línea**. La tarifa de **600 Mb con dos líneas de 50 GB** cuesta **55 €/mes**, sin coste de instalación ni TV; la portabilidad es gratuita. ¿Les encaja?"
+    },
+    {
+      "role": "buyer",
+      "text": "Suena bien, pero son 55 € al mes. ¿Qué más debería saber?"
+    },
+    {
+      "role": "agent",
+      "text": "Incluye 600 Mb de fibra y 50 GB en cada línea. Es un plan base sin permanencia; la instalación se realiza en 48 horas y la portabilidad es gratuita. ¿Quieren que lo tramite?"
+    },
+    {
+      "role": "buyer",
+      "text": "No todavía; antes necesitamos saber si pueden ajustar el precio a nuestro presupuesto."
+    },
+    {
+      "role": "agent",
+      "text": "Claro. ¿Cuál es su presupuesto mensual objetivo? Así compruebo si podemos ajustarlo manteniendo la fibra de 600 Mb y las dos líneas."
+    },
+    {
+      "role": "buyer",
+      "text": "Nuestro presupuesto máximo es de 54 € al mes."
+    },
+    {
+      "role": "agent",
+      "text": "Puedo aplicar un 5% de descuento: pagarían **52,25 €/mes**, dentro de su presupuesto, sin coste de instalación. Requiere un compromiso de 12 meses; desde el mes 13 se aplicaría el precio de lista de **55 €/mes**. ¿Quieren que tramite el pedido con estas condiciones?"
+    },
+    {
+      "role": "buyer",
+      "text": "Sí, con esas condiciones nos encaja: 600 Mb, dos líneas de 50 GB, sin TV y 52,25 € al mes durante 12 meses. ¿Qué necesitan para tramitarlo?"
+    },
+    {
+      "role": "agent",
+      "text": "Perfecto, el pedido ha quedado registrado: fibra de 600 Mb, dos líneas de 50 GB, sin TV, por 52,25 €/mes durante 12 meses. La instalación es gratuita y la portabilidad también. Gracias por confiar en Nimbus."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 55,
+                  "list_fee": 55,
+                  "plan_id": "FIB_600_2",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "5",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 5,
+                  "final_monthly_fee": 52.25,
+                  "list_fee": 55,
+                  "plan_id": "FIB_600_2",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "5",
+        "setup_waived": "false",
+        "final_monthly_fee": "52.25"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Write order",
+            "output": {
+              "success": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": null
+}

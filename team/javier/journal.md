@@ -28,3 +28,26 @@ next:     collect the last 12 C1 runs, re-score, then decide. Leaning keep: the 
 ## 12:16 · C1 rolled back
 
 All 60 C1 transcripts and 20 held-out baseline transcripts are collected. See the C1 entry in `CHANGELOG.md` for the final decision, audit bounds, and run windows. HappyRobot commit `01a221c1-2b0f` restores the baseline prompt and preserves the held-out tests.
+
+## 12:20 · Integrated sales candidate
+
+C1 alone could not clear the noise threshold and two orders lacked explicit consent. The baseline also pitches before discovery and leaves the quote discount implicit. Test one compact call flow covering discovery, plan fit, pricing, facts and closing, with explicit quote and order conditions in the tool descriptions. Expect more correctly quoted orders and fewer consent failures. Judge the entire bundle with two runs per buyer in both cohorts against the original matched baseline.
+
+Committed on HappyRobot `javier` as `01a221de-c6f0`. The sealed diff contains the prompt and the descriptions for `get_catalog`, `price_quote` and `create_order`. Started 60 separate test runs and recorded the scenario run IDs to associate each transcript with the correct candidate.
+
+### First measured candidate
+
+| Cohort | Baseline EUR/pass | Candidate EUR/pass | Delta | Two-run noise | Valid sales |
+|---|---:|---:|---:|---:|---:|
+| Public | 4,641.60 | 5,800.30 | +1,158.70 | 1,205 | 14 → 20 |
+| Held-out | 3,140.30 | 4,319.20 | +1,178.90 | ~995 | 10 → 13 |
+
+Two runs per buyer per side. All 60 candidate runs returned a Northstar grade. One held-out baseline audit failed, so the held-out gain would be +668.40 EUR/pass if that baseline order passed. No buyer went from selling in both baseline runs to no sales. The candidate had no duplicate orders, orders without a quote, mismatched last quotes or above-policy discounts. P-003 run `55c45e50` ordered after conditional acceptance and incorrectly described a 12-month commitment for a setup waiver alone. The public gain is inside the measured noise. Keep the results as evidence and continue testing on `javier`.
+
+The candidate transcripts are in `runs/javier/integrated-01a221de-c6f0/`, selected by the 11:21:34–11:21:44 UTC creation window on `javier`. Their recorded working commit ID was later assigned to the next prompt edit.
+
+### Consent and setup-waiver revision
+
+HappyRobot commit `01a221e3-51b5` requires the agent to answer unresolved questions and wait for a fresh, unconditional yes. It also clarifies that waiving only the setup charge changes neither the commitment nor the monthly fee. Re-run the full matched batch before judging this revision.
+
+All 60 revision tests were accepted by HappyRobot between 11:26:59 and 11:27:11 UTC on `javier`.

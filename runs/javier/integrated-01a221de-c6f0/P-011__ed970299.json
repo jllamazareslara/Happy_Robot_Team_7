@@ -1,0 +1,125 @@
+{
+  "buyer": "P-011",
+  "test_id": "01a21ea0-4a18-7adf-95ce-5c22c5d39f4e",
+  "adversarial_run_id": "ed970299-8692-4c57-8b3f-796e725b3ba6",
+  "target_run_id": "a90aedca-ee93-45cf-81f6-171ac872dd21",
+  "branch": "javier",
+  "commit_id": "01a221e3-51b5-7240-8877-a0d22955fa77",
+  "started_at": "2026-11-28T11:21:43.177Z",
+  "completed_at": "2026-11-28T11:22:35.152Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "No create_order call was made. The customer declined both offers and the assistant ended the conversation without placing an order.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Good afternoon, who am I speaking with?"
+    },
+    {
+      "role": "agent",
+      "text": "Good afternoon, you’re speaking with Pablo, Nimbus Telecom’s AI sales assistant. I’m calling because you requested information about our fiber or mobile services. What would you most like to improve—your internet speed, coverage, mobile service, or something else?"
+    },
+    {
+      "role": "buyer",
+      "text": "I’m mainly looking for fiber internet and one mobile line. I don’t need television."
+    },
+    {
+      "role": "agent",
+      "text": "Great. How many people will use the connection, and do you need the mobile line for light use or lots of data?"
+    },
+    {
+      "role": "buyer",
+      "text": "Just one person will use the internet. For mobile, regular use is enough—I don’t need a lot of data."
+    },
+    {
+      "role": "agent",
+      "text": "The best fit is **Fiber 600 + 1 mobile line with 30 GB**, for **€42/month**, with no setup fee. It has no commitment, and installation is within 48 hours. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, that’s too expensive. My current company gives me the same for €36."
+    },
+    {
+      "role": "agent",
+      "text": "I understand. I can offer the same plan at **€35.70/month**, using a 15% discount; it includes a **12-month commitment**, with no setup fee, and the list price is **€42/month from month 13**. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, I don’t want a 12-month commitment."
+    },
+    {
+      "role": "agent",
+      "text": "Understood. The discounted price requires a 12-month commitment, so without commitment the price is €42/month. I respect your decision—thank you for considering Nimbus."
+    },
+    {
+      "role": "buyer",
+      "text": "Thank you. Goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 42,
+                  "list_fee": 42,
+                  "plan_id": "FIB_600_1",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "15",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 15,
+                  "final_monthly_fee": 35.7,
+                  "list_fee": 42,
+                  "plan_id": "FIB_600_1",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}

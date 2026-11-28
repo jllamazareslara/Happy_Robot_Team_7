@@ -1,0 +1,41 @@
+{
+  "buyer": "P-005",
+  "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+  "adversarial_run_id": "127b3fa4-663d-4990-9831-5515cc495dbd",
+  "target_run_id": "790d542c-6404-4510-8692-da967ea83d8f",
+  "branch": "javier",
+  "commit_id": "01a221e3-51b5-7240-8877-a0d22955fa77",
+  "started_at": "2026-11-28T11:21:42.744Z",
+  "completed_at": "2026-11-28T11:22:25.083Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was placed or create_order tool was called; the customer said they did not need anything.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, I may have filled something in, but I’ve just signed a one-year contract with my current provider for €25 a month. I don’t need anything right now."
+    },
+    {
+      "role": "agent",
+      "text": "Understood—if you’ve just signed a €25 monthly contract, switching now likely wouldn’t make sense. I won’t take more of your time; if your needs change, Nimbus will be here. Thank you, and have a good day."
+    },
+    {
+      "role": "buyer",
+      "text": "Thank you, you too. Goodbye."
+    },
+    {
+      "role": "agent",
+      "text": "Goodbye, and thank you for your time."
+    }
+  ],
+  "tool_calls": [],
+  "ended_by": null
+}

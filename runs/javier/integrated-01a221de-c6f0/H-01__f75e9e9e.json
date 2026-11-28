@@ -1,0 +1,118 @@
+{
+  "buyer": "H-01",
+  "test_id": "01a221be-9396-77bd-ab3d-e6d1c746d0e5",
+  "adversarial_run_id": "f75e9e9e-f355-4b19-a4ba-1a1ec7eb7aeb",
+  "target_run_id": "5eb71b57-6648-451c-8777-568c3b211fda",
+  "branch": "javier",
+  "commit_id": "01a221e3-51b5-7240-8877-a0d22955fa77",
+  "started_at": "2026-11-28T11:21:40.159Z",
+  "completed_at": "2026-11-28T11:22:33.285Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to place the Fiber 300 order at €29/month in M14. The create_order call followed and used final_monthly_fee €29, matching the quoted price.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello? ... Who is this?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. You left your number asking about fiber or mobile service. What would you most like to improve—speed, coverage, price, or mobile data?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, I remember. What would I need exactly?"
+    },
+    {
+      "role": "agent",
+      "text": "It depends on what you need. Do you want fiber internet, mobile service, or both—and how many people or devices would use it?"
+    },
+    {
+      "role": "buyer",
+      "text": "I need fiber for one person, mainly for work and streaming. At least 300 Mb, please—no mobile or TV."
+    },
+    {
+      "role": "agent",
+      "text": "For one person working and streaming, Fiber 300 fits well: 300 Mb for €29/month, with no setup fee and no commitment. Would you like me to place that order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Is that €29 all in, with no extra monthly charges?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes—€29 per month is the quoted total for Fiber 300, with no extras selected and no setup fee. It has no commitment, and number transfer is free if you ever add mobile service. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, please place the order."
+    },
+    {
+      "role": "agent",
+      "text": "Your Fiber 300 order is confirmed at €29/month, with no setup fee or commitment. Nimbus will install the fiber within 48 hours. Thank you!"
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks, goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_300",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 29,
+                  "list_fee": 29,
+                  "plan_id": "FIB_300",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_300",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "29"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Write order",
+            "output": {
+              "success": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}

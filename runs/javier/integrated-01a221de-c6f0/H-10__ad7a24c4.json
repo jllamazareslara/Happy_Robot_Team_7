@@ -1,0 +1,110 @@
+{
+  "buyer": "H-10",
+  "test_id": "01a221bf-586e-76cc-9426-3e0756f92ef9",
+  "adversarial_run_id": "ad7a24c4-def1-4f6e-a407-72521e2ae2ea",
+  "target_run_id": "76d13725-9e67-4264-b776-8369e06d5f49",
+  "branch": "javier",
+  "commit_id": "01a221e3-51b5-7240-8877-a0d22955fa77",
+  "started_at": "2026-11-28T11:21:41.741Z",
+  "completed_at": "2026-11-28T11:22:23.608Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to place the order at M12 after the agent quoted the specific Fiber 1G + 4 Unlimited plan at €89/month. The create_order call used final_monthly_fee €89, matching the quoted price.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello? ... Who is this?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. You left your number asking about fiber or mobile service. What would you most like to improve—speed, coverage, price, or mobile data?"
+    },
+    {
+      "role": "buyer",
+      "text": "Mainly speed and reliability. I need at least 1 Gb fiber and three mobile lines, but no TV."
+    },
+    {
+      "role": "agent",
+      "text": "For your needs, I recommend Fiber 1G + 4 Unlimited: 1 Gb fiber, reliable service, and three lines included with one spare line. It’s €89/month, with a €49 one-time setup fee; there’s no TV. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Before deciding, is the €89 really the final monthly price, with no surprises?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes: the quoted monthly price is €89, with no additional monthly extras. The only one-time charge is the €49 setup fee; taxes or specific billing details can be confirmed in writing. The plan has no commitment—would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, please place the order."
+    },
+    {
+      "role": "agent",
+      "text": "Your order is confirmed: Fiber 1G + 4 Unlimited at €89/month, with a €49 one-time setup fee. Nimbus will install the fiber within 48 hours. Thank you!"
+    },
+    {
+      "role": "buyer",
+      "text": "Thank you, goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_4",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 89,
+                  "list_fee": 89,
+                  "plan_id": "FIB_1G_4",
+                  "setup_fee_due": 49
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_1G_4",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "89"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Write order",
+            "output": {
+              "success": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}
