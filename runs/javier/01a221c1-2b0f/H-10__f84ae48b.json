@@ -1,0 +1,30 @@
+{
+  "buyer": "H-10",
+  "test_id": "01a221bf-586e-76cc-9426-3e0756f92ef9",
+  "adversarial_run_id": "f84ae48b-6f2c-448d-8fb2-997d454b720a",
+  "target_run_id": "57d13fc2-f9f1-457a-8a0f-f85e3ba1e90f",
+  "branch": "javier",
+  "commit_id": "01a221c1-2b0f-7f2b-8168-3e328eb0cc2a",
+  "started_at": "2026-11-28T10:45:26.873Z",
+  "completed_at": "2026-11-28T10:46:30.057Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to proceed in M13 after receiving the €72.90/month quote, and create_order was called with the matching final_monthly_fee of 72.90.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? ... Who is this?"},
+    {"role": "buyer", "text": "Yes, I did leave my number. I’m looking to switch—my current service has been awful this week. I need fast fiber and three mobile lines, but no TV."},
+    {"role": "agent", "text": "This is Pablo from Nimbus Telecom. We’re a young operator with 100% fiber and installation within 48 hours.\n\nFor your needs, I recommend **1 Gb fiber with two unlimited mobile lines**, plus one additional unlimited line for your third number. You’ll get fast, reliable service and unlimited data on all three lines, with no TV included.\n\nWith today’s 10% discount, it’s **€72.90 per month**, with the discount fixed for 12 months. Installation is free, and number portability is free. The discount requires a 12-month commitment; otherwise, our base plans have no commitment.\n\nWould you like to go ahead with this offer?"},
+    {"role": "buyer", "text": "That sounds like it covers what I need. Is the €72.90 really the final monthly price, with no surprises?"},
+    {"role": "agent", "text": "Yes. **€72.90 is the complete monthly price** for 1 Gb fiber and three unlimited mobile lines. There are no additional monthly fees, and the €49 setup fee is waived. The 10% discount applies for 12 months; afterward, the standard price is €81/month. Shall I set it up?"},
+    {"role": "buyer", "text": "Yes, please set it up."},
+    {"role": "agent", "text": "Perfect, your order is set up: 1 Gb fiber and three unlimited mobile lines for €72.90/month, with installation in 48 hours and no setup fee. Thank you for choosing Nimbus Telecom!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "LINE_UNL", "discount_pct": "10", "setup_waived": "true"}, "result": [{"discount_pct": 10, "final_monthly_fee": 72.9, "list_fee": 81, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "LINE_UNL", "discount_pct": "10", "setup_waived": "true"}, "result": [{"discount_pct": 10, "final_monthly_fee": 72.9, "list_fee": 81, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_2", "extra_ids": "LINE_UNL", "discount_pct": "10", "setup_waived": "true", "final_monthly_fee": "72.90"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}

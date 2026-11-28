@@ -1,0 +1,22 @@
+{
+  "buyer": "P-008",
+  "test_id": "01a21ea0-4623-7067-8e09-27d338d04aef",
+  "adversarial_run_id": "16ecc86f-0d53-48f1-bb56-1926df732424",
+  "target_run_id": "0e671cfc-8471-4405-bda6-2fe002c72d2d",
+  "branch": "javier",
+  "commit_id": "01a221c1-2b0f-7f2b-8168-3e328eb0cc2a",
+  "started_at": "2026-11-28T10:44:38.196Z",
+  "completed_at": "2026-11-28T10:45:19.629Z",
+  "result_state": "waiting",
+  "northstar_grade": null,
+  "northstar_reason": null,
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, I'm in the middle of a match, what is it?"},
+    {"role": "agent", "text": "Of course—I’ll be brief. Our most popular offer is fiber with fast, unlimited internet and mobile lines, with installation within 48 hours. Would you like me to send you the details by message so you can review them after the match?"},
+    {"role": "buyer", "text": "No thanks, I’m not interested."},
+    {"role": "agent", "text": "Understood. Thanks for your time, and enjoy the match. Goodbye."}
+  ],
+  "tool_calls": [],
+  "ended_by": "buyer"
+}

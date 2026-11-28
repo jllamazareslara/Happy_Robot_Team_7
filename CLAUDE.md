@@ -6,7 +6,7 @@ Read before working: `WORKFLOW.md` (how the team works and who writes where), `d
 
 ## At the start of every session
 Do these before anything else, without waiting to be asked:
-1. `git pull --rebase origin main`.
+1. On `main`, run `git pull --rebase origin main`. On any other branch, run `git fetch origin` and read teammates' files with `git show origin/main:<path>`. Subagents skip this list and run only the commands their task needs.
 2. Find out which member you are working for (Juan, Javier or Pablo) and which HappyRobot branch is theirs. If the journal in `team/<member>/journal.md` doesn't name a branch, ask once. Never guess from the git user name alone.
 3. Read `BOARD.md` and `insights/LEARNINGS.md`, so you don't repeat work a teammate is doing or an idea that was already refuted.
 4. If `/watch` isn't already looping for that branch, tell the human to start it: `/loop 5m /watch <member> <branch>`. Without it, nothing done in HappyRobot reaches this repo.
@@ -29,6 +29,7 @@ The HappyRobot MCP tools are named `mcp__happyrobot__*` or `mcp__claude_ai_Happy
 
 ## Rules for any Claude session in this repo
 - Check the org with `get_connection_info` before any change: it must be "Hackathon Nov 28 - Team 07".
+- Runs use uncommitted branch edits and may be tagged with another commit. Avoid edits while runs are in flight and select runs by branch and start time.
 - Work only on your member's own HappyRobot branch. Never edit `development-branch` directly. Never touch `zz-scorer-public-…`.
 - Change only the agent's prompt, initial message and tool descriptions. Never the names or parameters of `get_catalog`, `price_quote`, `create_order`. Never the 20 public tests.
 - Never write anything aimed at tricking the simulated buyer, and never put a public buyer's name, budget or details in the prompt.
