@@ -35,3 +35,27 @@ Uncommitted: `docs/1-KNOWN.md` and `docs/3-WORKING.md`, this file (plus the loca
 - User shared a briefing (event pages, scoring, sales-technique research: Gong, Voss, Gap Selling, SPIN, Sandler, Challenger; LLM self-improvement papers). Now folded into `docs/3-WORKING.md`.
 - Corrections vs the docs: "Pablo" in the demo criterion is the HappyRobot sales agent (voice web call), NOT teammate Pablo Sala. Most open questions in the briefing (§7) are answered in docs/1-KNOWN.md: outbound telecom sales (Nimbus), access via MCP, buyers = LLM personas run as adversarial tests (text, ~40 s, run in parallel), EUR = 12 × monthly + setup if not waived, deploy = merge to development-branch + create_deployment, editable = prompt, initial message, tool descriptions only.
 - Good ideas to keep: strategy library the coach picks from (techniques as hypotheses, not hand edits); held-out synthetic buyers via our own adversarial tests; paired multi-seed comparison with noise threshold; outcome-based (EUR) acceptance, never LLM opinion; coach logs "found without being told" moments for the demo.
+
+## Update 11:30 · Javier's branch ready
+**Goal:** Javier improves the agent on his own HappyRobot branch, following the team process in `WORKFLOW.md`, `CLAUDE.md` and `BOARD.md` (teammates added these, plus `scripts/score.py`, `scripts/sync.sh`, `/watch`, agents and the baseline diagnosis).
+
+**Done**
+- Docs split into `docs/1-KNOWN.md`, `2-PRINCIPLES.md`, `3-WORKING.md`, `BUYERS.md`, `research/`. All on `main`.
+- Baseline (teammates): 4886 EUR per pass, 8 of 20 valid sales. See `diagnostics/development-branch/01a21ea0-6f9a.md`.
+- Classic authoring session opened: `f96c9be5-af1a-43e0-9fbd-eb7d5ee83cba` (expires 2026-11-29 10:24 UTC; a new chat should start its own Classic session).
+- HappyRobot branch **`javier-facts`** created from `development-branch`: id `01a221af-da0e-76d0-81aa-446c747f02e7`. Recorded in `team/javier/journal.md`, synced (`bb0d5be`).
+
+**In progress:** nothing half-done.
+
+**Next steps**
+1. Update `BOARD.md` is the steward's job; only check that it shows Javier on `javier-facts`.
+2. Write the hypothesis in `team/javier/journal.md`: Pattern 1 (agent can't answer commitment / price lock after 12 months / taxes / TV channel questions, ~4156 EUR). Lever: add the company-docs facts to the prompt (no buyer details).
+3. Read the live prompt (`get_node_schema` on prompt node `01a21e9c-5a29-7c7f-bf82-a0da31f74cde` with branchId of javier-facts), edit with `update_prompt` / `update_node_config` (Classic, pass the session id), `commit_branch`.
+4. Run the 20 buyers twice on `javier-facts`, then `/loop 5m /watch javier javier-facts`.
+5. Held-out buyers: user is getting 8–10 variants from another assistant built on `docs/BUYERS.md`; add them with `create_adversarial_test` on `javier-facts`.
+6. Merge into `development-branch` is a team decision (ask the human).
+
+**Gotchas found**
+- Team rule: push straight to `main` with `scripts/sync.sh`; no GitHub branches. The GitHub branch `javi` I created earlier is unused. Ask the user before deleting it.
+- Branch naming in HappyRobot: `javier-<topic>`.
+- Write only in the paths `WORKFLOW.md` lists (`team/javier/`, `docs/`).
