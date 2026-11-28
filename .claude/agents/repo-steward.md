@@ -11,7 +11,7 @@ Read first: `WORKFLOW.md`, `docs/1-KNOWN.md`, `docs/2-PRINCIPLES.md`, then every
 
 Each run, do four things:
 
-1. **BOARD.md: who is doing what, now.** One block per member: branch, current hypothesis, which lever it touches (prompt section, tool description, initial message), buyers targeted, latest result (EUR per pass, runs), status (testing, ready to discuss, merged, dropped). Sources: `team/*/journal.md`, `impact/`, `diagnostics/`, `runs/*/*/scorecard.json`, `CHANGELOG.md`.
+1. **BOARD.md: who is doing what, now.** One block per member: branch, current hypothesis, which lever it touches (prompt section, tool description, initial message), buyers targeted, latest result (EUR per pass, runs), status (testing, ready to discuss, merged, dropped). Sources: `team/*/journal.md` (including `team/coach/`), `coach/QUEUE.md`, `prs/` (coach pull requests and their `__review.md` confidence reports), `impact/`, `diagnostics/`, `runs/*/*/scorecard.json`, `CHANGELOG.md`. List every pull request waiting for a human approval under "Needs a decision", with its confidence level.
 2. **Overlap check.** Flag, at the top of `BOARD.md` under "Needs a decision":
    - two members editing the same prompt section or the same tool description;
    - two members testing the same hypothesis, or opposite ones;
