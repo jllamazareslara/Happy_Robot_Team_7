@@ -91,3 +91,18 @@ change:   `javier-hotfix-10pct` (01a2222c-9552): ladder 5/10 with an explicit ca
 expect:   no discount above 10 on any call; EUR roughly flat (49 x 0.9 = 44.10 beats BlueWave's 45).
 result:   pending smoke runs P-003, P-009, P-011, P-020.
 next:     `javier-facts-tool`: a `get_company_facts` tool reading `company_docs`, so the agent answers instead of ending the call (biggest loss pattern).
+
+## 12:49Z · Held-out result for X and Y
+Held-out H-01..H-10 x2, scored with `--buyers team/javier/heldout.json`, in `runs/javier-v3/01a22216-38f3/`, `runs/javier-v2plus/01a22219-b7ac/` and `runs/javier/offer-selection-heldout/`.
+
+| Branch | Held-out EUR/pass | Delta vs control | Delta vs baseline |
+|---|---:|---:|---:|
+| X (`javier-v3`) | 3,177.5 | -1,125.5 | +37.2 |
+| Y (`javier-v2plus`) | 4,179.5 | -123.5 | +1,039.2 |
+| Control (`javier`, offer selection) | 4,303.0 | n/a | +1,162.7 |
+| Baseline (`baseline-heldout`) | 3,140.3 | n/a | n/a |
+
+Y includes one order graded Northstar-failed (H-09, order placed before an explicit yes), counted as zero. Strict scoring gives the same totals. No grade-vs-transcript mismatch and no discount above 10%.
+result:   no candidate beat the control by more than the noise (~1,205 EUR/pass). X was 1,125.5 below it, still inside the noise.
+decision: offer selection stays deployed; X and Y are dropped.
+next:     `javier-facts-tool`.
