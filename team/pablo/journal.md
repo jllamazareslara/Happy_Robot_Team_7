@@ -61,3 +61,8 @@ what v1 got wrong (agent, not platform):
 biggest general failure left (closing, my lane): after "I can't confirm X" (channels, VAT, upload speed) the agent asks "proceed, or would you prefer not to continue?", handing the buyer the exit. 6 runs, ~2,683 EUR/pass (P-002, P-010, P-012, P-013). Not a v1 regression: the baseline lost these too.
 next:     (a) clear the uncommitted model change and rerun v1 3× per buyer on the clean commit (team threshold), to get the real v1 number;
           (b) then v2, one closing family: never offer the exit after an unknown (say what is confirmed, ask for the decision), treat "confirm X" / questions as not-yet-yes, check list price against the stated budget before any discount, never add an extra the plan already includes.
+
+## 12:12 · clean v1 branch, rerun 3× per buyer
+why:      the human couldn't find the discard control for the stray model change in the UI, so I forked `pablo-pricing-v1` (id `01a221d4-99d3-746c-bc40-19276a9c1bf6`) from my commit `01a221bf-de54`. A fork leaves uncommitted changes behind: 0 uncommitted on the new branch, model back to gpt-5.6-luna. `pablo-pricing` keeps the stray gpt-6-luna edit and is no longer used.
+runs:     pass 1 of 3 launched 12:11 (20 runs). Passes 2 and 3 go one at a time after it finishes, because the 7 `audit_failed` runs all came while 40 runs were in flight at once.
+watch:    `/loop 5m /watch pablo pablo-pricing-v1` (the old loop on `pablo-pricing` is stopped).
