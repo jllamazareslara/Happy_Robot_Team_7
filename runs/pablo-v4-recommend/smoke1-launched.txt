@@ -3,3 +3,8 @@ P-008 5d8aa240-bebd-4c0b-ae18-e058f7be9a9a
 P-009 a042cc25-9931-4917-9af3-ac0c956d5f76
 P-011 f0013105-b911-4d4b-923c-b4586776c415
 P-014 f30299b6-9777-4ada-bccc-bf11a21279e7
+# smoke 1 verdict (4 runs, tool v1): P-014 sold 15 (tool changed nothing), P-008 no sale (ping objection, plan right), P-011 no sale (buyer refused 12-month commitment at 37.80), P-009 no sale: tool v1 recommended FIB_1G_4 at 89 because it ignored one extra line (FIB_600_2 + LINE_30 = 57 fits budget 72) and the agent passed its own quote (89) as budget.
+# tool v2 (extra LINE_30 allowed, budget = customer-stated only), launched ~15:19 local
+P-009 2922349f-7b74-4064-9c1b-caa62f37286e
+P-009 5cbfff3c-159c-4a89-81e3-a33c9d96c7e0
+P-017 c7191ce0-a5ae-4e28-9313-a673e7641580
