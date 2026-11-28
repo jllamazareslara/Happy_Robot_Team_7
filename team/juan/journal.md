@@ -251,7 +251,7 @@ saw:      d7 was merged and deployed at 15:30 (PR #7, head 01a2228f-d78e, deploy
 runs:     one pass of the 20 public tests on `development-branch`, launched 15:31 (`runs/development-branch/d7-01a2228f-d78e/pass1-launched.txt`; P-008 relaunched after a 502). Own buyer G-004 (BlueWave) copied to `juan-d7-deploy` (same text) and run twice, files in `.../d7-01a2228f-d78e/own/`.
 rule:     keep d7 unless the pass shows a break (invalid orders, discounts above 10%, orders without a yes) or lands far below d7's own 3 passes (6,918) and the previous text (6,441). Rollback target 01a2223d-a48a, Juan decides; last deploy 15:55.
 
-## 15:38 · post-deploy check of d7: keep (session juanl-c2)
+## 15:36 · post-deploy check of d7: keep (session juanl-c2)
 public:   deployed text, 1 pass on `development-branch` (20 runs, `runs/development-branch/d7-01a2228f-d78e/`): 7,141 EUR, 11 valid sales, 0 discounts above 10%, 0 double orders. vs previous deployed text 6,441 (4 runs per buyer): +700, one pass, inside noise. In line with d7's own 3 passes (6,918).
 break:    1 order without a yes: `P-001__b02b2aca.json` (buyer states a budget of 35, agent books Fiber 300 at 29; Northstar failed, 0 EUR). d2's line does not always hold; 1 of 12 orders.
 BlueWave: own buyer G-004 on `juan-d7-deploy` (same text), 2 runs (`.../own/`): both sold FIB_600_2 at 10% (44.10), Northstar passed, nothing claimed about the competitor. The previous text sold it at 5% (46.55): about 29 EUR per sale left on the table, sale kept.
