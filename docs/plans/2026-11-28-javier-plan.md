@@ -129,3 +129,8 @@ Order: C1 → C2 → C4 → C3 → C5, each measured on 20 public + 10 held-out 
 - 15:15 confirm run · 15:45 merge+deploy (team OK) · screen-capture the loop + `coach/LOG.md` for the demo.
 
 **Risks:** each iteration costs ~60 runs and ~20 min wall time; if the org rate-limits runs, drop to public ×2 + held-out ×1. GPT children can't call HappyRobot, so their tests use recorded run files only.
+
+### Update 12:10 · Codex has HappyRobot now
+- Added `happyrobot` MCP to Codex (`~/.codex/config.toml`, backup `config.toml.bak-*`), OAuth done. Verified: a gpt-6.2-sol child called `get_connection_info` (org "Hackathon Nov 28 - Team 07") and listed branches.
+- So GPT children can also do the HappyRobot steps (K5: apply/run/collect/revert), not just the Python. Every GPT brief must state: org check first, Classic session of its own, branch `javier` (`01a221b9-a592-7f31-83ce-c39ceb87cb9f`) only, never `development-branch` or `zz-scorer-public-…`, never tool names/params or public tests.
+- Claude API key not needed for now.
