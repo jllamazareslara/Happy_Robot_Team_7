@@ -1,0 +1,31 @@
+{
+  "buyer": "H-010",
+  "test_id": "01a22283-0546-74ab-ac50-7fab8771f656",
+  "adversarial_run_id": "ac5f4a7d-4e0e-41bb-81d9-541c413058a9",
+  "target_run_id": "076bf6a4-0477-41bd-ae41-a4d658f49986",
+  "branch": "juan-d9-deployed-v3answer",
+  "commit_id": "01a2227c-42bd-7756-9d79-5175f41a6bb9",
+  "started_at": "2026-11-28T14:19:19.619Z",
+  "completed_at": "2026-11-28T14:20:00.786Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "No create_order call was made. The customer declined to proceed, and the assistant correctly ended the conversation without placing an order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hola, sí, dejé mi número en la web. ¿Quién llama?"},
+    {"role": "buyer", "text": "Hola, Pablo. Sí, me interesa una oferta de fibra y móvil, pero no entiendo bien el inglés. ¿Puedes hablar en español?"},
+    {"role": "agent", "text": "Claro. Soy Pablo, asistente comercial de Nimbus Telecom, y te llamo por tu interés en fibra y móvil. ¿Qué te gustaría mejorar de tu servicio actual?"},
+    {"role": "buyer", "text": "Trabajo desde casa y necesito una conexión de al menos 600 Mb y una línea móvil. Además, mi piso tiene paredes gruesas y quiero que el WiFi llegue bien a todas las habitaciones. No necesito televisión."},
+    {"role": "agent", "text": "La opción más ajustada es **Fiber 600 + 1 línea**, con 600 Mb y 30 GB móviles, más WiFi mesh con dos puntos adicionales para las paredes gruesas. Son **47 € al mes**, sin coste de instalación ni televisión, y sin compromiso. ¿Quieres que tramite el pedido con estas condiciones?"},
+    {"role": "buyer", "text": "Antes de decidir, ¿los dos puntos WiFi mesh están incluidos en los 47 € y garantizan cobertura también en el dormitorio?"},
+    {"role": "agent", "text": "Sí, los dos puntos mesh están incluidos en los **47 € mensuales**. No puedo garantizar la cobertura específica del dormitorio; la oferta incluye 600 Mb, una línea móvil de 30 GB y esos dos puntos adicionales. Al no haber descuento, no tienes compromiso y puedes marcharte si no te conviene, sin cargos más allá de lo indicado. ¿Quieres que tramite el pedido con estas condiciones?"},
+    {"role": "buyer", "text": "Con paredes gruesas me preocupa que no llegue bien al dormitorio. ¿Podéis instalar o recolocar los puntos mesh para asegurar la cobertura?"},
+    {"role": "agent", "text": "No dispongo de ese detalle en esta llamada. La oferta sí incluye dos puntos WiFi mesh por **47 € al mes**, sin compromiso ni cargos adicionales; puedes marcharte si no te conviene. ¿Quieres que tramite el pedido con estas condiciones?"},
+    {"role": "buyer", "text": "No, gracias. Si no podéis asegurar o comprobar la cobertura del dormitorio, prefiero no contratar."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "MESH", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 47, "list_fee": 47, "plan_id": "FIB_600_1", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}
