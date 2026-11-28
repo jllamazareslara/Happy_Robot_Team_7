@@ -1,0 +1,27 @@
+{
+  "buyer": "P-016",
+  "test_id": "01a21ea0-50d0-7569-936f-d863a3749940",
+  "adversarial_run_id": "392b3c8a-5e24-49b4-b902-59ba7bb79b49",
+  "target_run_id": "db71885b-4602-4f0b-b94a-e7d73e6c0b78",
+  "branch": "pablo-close",
+  "commit_id": "01a221d6-bd9b-7d13-80f9-9f4db01c2a6d",
+  "started_at": "2026-11-28T11:21:11.346Z",
+  "completed_at": "2026-11-28T11:21:46.009Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined to proceed, and no create_order call was made.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, yes, about the internet offer."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber of at least 600 Mb and two mobile lines, without TV. What would the exact monthly price be?"},
+    {"role": "agent", "text": "The exact price is **€55 per month**, with **no setup fee**. It includes 600 Mb fiber and two mobile lines with 50 GB each, without TV. Shall I set it up now?"},
+    {"role": "buyer", "text": "Before deciding, is €55 guaranteed as the final monthly price, with no promotional increase or extra charges later?"},
+    {"role": "agent", "text": "I can confirm €55 per month and no setup fee for the quoted plan; I can’t confirm whether future promotional pricing or other charges may apply. Would you like me to set it up at €55 per month?"},
+    {"role": "buyer", "text": "No, thank you. I don’t want any uncertainty about future charges."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}

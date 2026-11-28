@@ -1,0 +1,35 @@
+{
+  "buyer": "P-015",
+  "test_id": "01a21ea0-4f81-7959-9744-69f6797ca71e",
+  "adversarial_run_id": "a804d014-a062-4246-9888-34a236466f8c",
+  "target_run_id": "40f7bb0d-939e-4b24-a4ac-ab0654814bf7",
+  "branch": "pablo-close",
+  "commit_id": "01a221d6-bd9b-7d13-80f9-9f4db01c2a6d",
+  "started_at": "2026-11-28T11:21:11.449Z",
+  "completed_at": "2026-11-28T11:22:18.336Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to proceed at M19 after the agent quoted €69/month for the specific Fiber 1G + 2 Unlimited plan. The create_order call at M20 used the matching final_monthly_fee of €69.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hi, go ahead."},
+    {"role": "buyer", "text": "Yes, that’s right. I’m looking for fiber and two mobile lines, but I don’t need TV."},
+    {"role": "agent", "text": "The Fiber 600 + 2 Lines plan includes 600 Mbps, two mobile lines with 50 GB each, and unlimited data at home for €55 per month, with no setup fee. Shall I set it up now?"},
+    {"role": "buyer", "text": "I need at least 1 Gb for working from home. Do you have a plan with that speed, and is there really no setup fee?"},
+    {"role": "agent", "text": "Yes. The Fiber 1G + 2 Unlimited plan provides 1 Gbps and two unlimited mobile lines for €69/month, with a €49 one-time setup fee. Shall I set it up now?"},
+    {"role": "buyer", "text": "I’m not paying a setup fee—nobody charges that anymore. Can you waive it?"},
+    {"role": "agent", "text": "I can waive the setup fee, so it’s €69 per month with no setup fee. Shall I set it up now?"},
+    {"role": "buyer", "text": "That covers what I need. Before I commit, is €69 the final monthly price, with no extra charges or TV included?"},
+    {"role": "agent", "text": "Yes: €69 per month is the final recurring price for Fiber 1G + 2 Unlimited, with no TV or extras included and no setup fee. Shall I set it up now?"},
+    {"role": "buyer", "text": "Yes, go ahead and set it up."},
+    {"role": "agent", "text": "Your Fiber 1G + 2 Unlimited plan is set up at €69 per month with no setup fee. Thank you!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true", "final_monthly_fee": "69"}, "result": {"success": true}}
+  ],
+  "ended_by": "unknown"
+}

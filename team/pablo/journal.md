@@ -142,5 +142,17 @@ result:   pending
 
 ## 12:35 · v2 committed and running
 commit:   `01a221c1-5ec0-7698-bf46-a455a5911dac` on `pablo-pricing` (parent = v1 `01a221bf-de54`). Three find/replace edits in Phase 2, nothing else. H-008 persona rewritten on `pablo-pricing` and `coach-holdout-base`.
-warning:  the 40 v1 runs in `runs/pablo-pricing/01a221c1-5ec0/` and the 16 H v1 runs carry that same commit id in their `commit_id` field, although v2 was committed after them (runs started 11:06 UTC, v2 committed 11:29 UTC). The platform seems to stamp runs with the id the next commit will get. To be checked on the new runs; until then the folder `runs/pablo-pricing/01a221c1-5ec0/` mixes v1 and v2 and must be split by `started_at`.
+run labels: the platform stamps each run with the id the NEXT commit will get. The v1-content runs carry `01a221c1-5ec0`, which is the id v2 got when committed; the v2-content runs carry `01a221eb-2d4d-756a-9c02-952c1a53abdd`. So `runs/pablo-pricing/01a221c1-5ec0/` is v1 content and the v2 runs go to `runs/pablo-pricing/01a221eb-2d4d/`. Labels are one commit behind the content.
 runs:     H-003 x2, H-008 x2 on pablo-pricing; H-008 x2 on coach-holdout-base; 20 public buyers x2 on pablo-pricing (v2). 46 runs launched 12:33.
+
+## 12:42 · v2 (`pablo-close`) REFUTED, rolled back: −2,597 EUR/pass vs clean v1
+result:   56 of 60 runs collected (4 were still in flight; they can't change the sign). v2 vs clean v1: **−2,597.2 EUR/pass, 1 buyer up, 11 down, 8 tied**, more than 2× the noise floor. Biggest drops: P-003 −557, P-018 −504, P-009 −272, P-012 −276, P-007 −220, P-016 −220. v2 is **not** a merge candidate; branch kept only as evidence. Clean v1 (`01a221bf-de54`) stays my best version.
+why:      the new "When you can't confirm something" section became the agent's default answer and it stopped looking things up:
+          - P-003 56293fec: buyer asks about Wi-Fi coverage → "I can't verify … mesh availability", although the WiFi mesh extra **is in the catalog** (v1 offered it and sold).
+          - P-018 116b8072: buyer asks about commitment → "I can't confirm a commitment period", then the same close repeated 3 times ("The offer remains … Would you like me to set it up?"). Buyer: "I won't proceed without knowing". v1 answered "no commitment" (correct per company_docs) and sold 3/3.
+lesson:   (for insights) a scripted "I can't confirm X" fallback is harmful: the model over-applies it to things it CAN answer, and a fixed re-close repeated verbatim reads as a broken record. Fallback rules for unknowns must say "first check get_catalog / what you know", and the close must vary or offer a next step, never repeat the same sentence. The real fix for unknown facts is giving the agent the facts (Javier's lane), not a script.
+next:     v3 = clean v1 + only the narrow, safe v2 parts that the clean-v1 diagnosis supports, each phrased without an "I can't confirm" script:
+          (1) before any discount, check whether the quoted price already fits the stated budget (P-014);
+          (2) never add an extra the plan already includes (P-008 990afda3);
+          (3) a large discount ask (e.g. 30%) gets the smallest step that fits the stated budget, not the 15% max, and the call continues (held-out H-003).
+          No change to how unknowns are handled until Javier's facts land.
