@@ -1,6 +1,8 @@
 # Journal · Pablo Sala
 
-HappyRobot branch: _not created yet_ (name it `pablo-<topic>`)
+HappyRobot branch: `pablo-pricing` (id `01a221bf-de52-79d5-91f9-d04cec60c448`), forked from `development-branch` (head `01a21e9c-5b81-…`) at 11:42. Topic: pricing and closing (baseline patterns 3 and 4 plus the closing rules). Classic authoring session `5f92bf80-9928-446f-b3fd-6fba76dbf33d`.
+
+Lane boundaries, to keep merges conflict-free: I edit only prompt **Phase 2**, the "around 50 euros" price anchor line, and the descriptions of `price_quote` and `create_order`. Phase 1 opening/discovery belongs to Juan (`juan-discovery`), company facts to Javier (`javier-facts`).
 
 Append one entry per hypothesis or finding, newest at the bottom. `/watch` adds its own entries.
 
@@ -13,3 +15,21 @@ expect:   which buyers should move, and by how much
 result:   filled in after the runs (EUR before -> after, runs per buyer)
 next:     keep, rework or drop, and why
 ```
+
+## 11:45 · v1 hypothesis: pricing ladder, quote before every order, explicit close
+saw:      baseline `runs/development-branch/01a21ea0-6f9a/` (4886 EUR, 1 run per buyer). Pricing/closing losses:
+          - P-018 (2 runs): `get_catalog` → yes → `create_order` with no `price_quote` → invalid (no_quote), −504.
+          - P-003: waived setup AND gave 10% when the waiver alone fitted the budget, −83 leak.
+          - P-011: first price objection → straight to 15% (the max) and called it "a promotional rate"; buyer wanted a stable price, lost 454.
+          - P-020: 10% off at the first "a little above what we'd want to pay", never asked what they pay; lost 627 later on terms.
+          - No discount in any run mentions the reason or the 12-month commitment that `discount_policy` requires; nobody says the list price returns in month 13.
+          - Root lines in the prompt: "around 50 euros a month" (price from memory), "do whatever it takes … best possible price" (max discount first), "don't pressure them for a yes" (no explicit close).
+          - Tool descriptions are one line and say nothing about when to call, the empty-`discount_pct` = 15% default, or that the order must match the last quote.
+change:   bundled (one failure family, said so on purpose):
+          (1) `price_quote` description: quote before saying any price and after any change; discount_pct always explicit, "0" by default, only the smallest 5/10/15 step that reaches the customer's stated budget; setup_waived only when the setup fee is the stated objection.
+          (2) `create_order` description: exactly once, only after a clear yes to the last quoted price, same parameters as that quote, never to correct.
+          (3) prompt: "around 50 euros" line → "never say a price from memory"; Phase 2 rewritten as close + objection ladder (ask what they pay → cheaper plan that still covers the needs → setup waiver if that's the objection → smallest discount with reason, 12-month commitment and month-13 list price) + honest exit.
+          Phase 1 discovery/opening left untouched (Juan's lane).
+expect:   P-018 valid (+504), P-003 leak gone (+83), P-011 and P-020 winnable (+450 to +630). The 8 won sales hold. Generalises to any buyer who is price sensitive or ready to buy: no buyer-specific text.
+result:   pending, 2 runs per buyer on `pablo-pricing`
+next:     -

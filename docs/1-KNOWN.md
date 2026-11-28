@@ -177,3 +177,14 @@ From the test definitions. The budget is only revealed if the agent asks. "Ask" 
 - 20 baseline runs were started on `development-branch` at about 09:25 (one per test).
 - The `orders` table had 19 rows: 10 created 09:15–09:16 and 9 created at 09:26.
 - In those rows: setup waived on most 1 Gb orders, 10% discounts on FIB_1G_2 and FIB_600_2 orders, and only one order with extras (FIB_600_2 + LINE_30 + MESH).
+
+## Deep dive, 11:40 (Pablo) [org]
+
+- **`company_docs` has exactly 4 rows** (`do_not`, `facts`, `objections`, `what_we_sell`). There is **no TV channel list** and **nothing about taxes** anywhere in Twin. The only fee fact is "There are no other fees". So buyers asking for football or series channels can't get a factual answer; a buyer asking "any other costs?" can.
+- **Twin tables:** `catalog`, `extras`, `discount_policy`, `company_docs`, `orders`. No tool reads `company_docs` or `discount_policy`. `get_catalog` reads `catalog` + `extras` only.
+- **`price_quote` SQL** (node `Compute quote`): `discount_pct` = `COALESCE(<param>, discount_policy.max_pct)`. Empty or missing means 15%. It does **not** check the value against the 5/10/15 steps or the 15% max: any number is applied.
+- **`create_order`** (node `Write order`) writes `plan_id, extra_ids, discount_pct, setup_waived, final_monthly_fee` exactly as the agent passes them. No re-pricing, no check against the last quote, no customer identity, `run_id` stays null.
+- **Tool message settings:** all three tools have message type `none`, so the agent says nothing while a tool runs.
+- **Agent voice** "Pablo HR" speaks en + es; agent language is set to en. Three baseline runs drifted into Spanish with English-speaking buyers.
+- **Northstar coverage of the prompt: 0%.** 13 prompt blocks, all `not_assessed`. The only Northstar is "Order only after an explicit yes, with the quoted price".
+- **Prompt model:** `gpt-5.6-luna`.

@@ -205,3 +205,24 @@ None of these are organizer rules. Change any of them when evidence says so, and
 - builderbase.com/event/claude-community-x-happyrobot-hackathon · luma.com/claude-82uv
 - Papers: arXiv 2510.04368 (NegotiationGym), 2505.22998 (utility-based feedback), 2604.09855, 2605.22855
 - gong.io/blog/the-best-and-worst-cold-call-openers-backed-by-data-from-300m-calls
+
+## Red flags from the deep dive (Pablo, 11:40)
+
+From the prompt, tool descriptions, tool SQL, Twin tables and the 20 baseline transcripts. Each flag names the lane that owns the fix (Juan = discovery, Javier = facts, Pablo = pricing and closing). Only words are ours to change (prompt, initial message, tool descriptions), so the SQL problems can only be steered through descriptions.
+
+| # | Red flag | Evidence | Lane |
+|---|---|---|---|
+| 1 | Prompt contradicts Nimbus's own rules: "don't ask questions" vs `objections` "ask what they pay and need"; "do whatever it takes, best possible price" vs "a discount is the last step"; "around 50 euros" vs `do_not` "don't quote prices from memory" | prompt text vs `company_docs` | Juan (questions), Pablo (price lines) |
+| 2 | Facts the agent needs live in `company_docs`, which no tool reads; it answers "I don't know" and loses the sale | P-001, 010, 016, 020 | Javier |
+| 3 | **Discounts sold without their conditions.** Policy: reason + 12-month commitment; docs: list price from month 13. No transcript says any of it. A real mis-sale risk, and a likely judge flag | P-003 (10%), P-011, P-020 quotes | Pablo |
+| 4 | `price_quote` silently applies 15% if `discount_pct` is empty; the tool accepts any value (no step or max check) | `Compute quote` SQL | Pablo |
+| 5 | Orders placed with no `price_quote` (and the order tool stores any price it's given) | P-018 ×2 | Pablo |
+| 6 | Max discount at the first objection, discounts stacked with a setup waiver, a discount labelled "promotional" that scared off a stable-price buyer | P-011, P-003, P-020 | Pablo |
+| 7 | Invented facts: "calls are unlimited", "600 Mbps download and upload", "no minimum contract" (said before checking anything) | P-014, P-010, P-018 | Javier |
+| 8 | Order placed on a yes that came with an open question | P-014 | Pablo |
+| 9 | Wrong first pitch (600 Mb to 1 Gb buyers), lists of every plan, monologues | P-003, 015, 017, 001 | Juan |
+| 10 | Spanish replies to English buyers (voice is en+es, no language rule) | P-006, 014, 019 | Juan |
+| 11 | Silent stall after a tool call: the agent never spoke again | P-009 (1 run) | open; rerun first |
+| 12 | TV channel questions have no answer anywhere in Twin; at best an honest "I can't confirm the channel list" + still ask for the decision or offer a callback | P-002, 013 | Javier |
+
+Generalisation rule for all lanes: every fix above is phrased as a behaviour (ask, quote, disclose, close), never as a buyer's need or budget. A hidden buyer with a different plan, budget or objection must benefit the same way.
