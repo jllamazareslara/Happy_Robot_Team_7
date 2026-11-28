@@ -1,0 +1,58 @@
+{
+ "batch": "runs\\coach-5-gsuite\\01a22251-4f2b",
+ "public_eur_per_pass": 0,
+ "public_buyers": 0,
+ "min_runs_per_buyer": 0,
+ "own_eur_per_pass": 1435.6,
+ "own_buyers": 4,
+ "held_out_eur_per_pass": null,
+ "behaviour": {
+  "close_rate": null,
+  "avg_max_discount": null,
+  "questions_first3": null,
+  "words_per_turn": null,
+  "agent_turns": null,
+  "agent_ended_call": null,
+  "double_orders": 0,
+  "needs_asked_before_offer": null,
+  "clear_yes_on_orders": null,
+  "labelled_runs": 0
+ },
+ "own_behaviour": {
+  "close_rate": 0.5,
+  "avg_max_discount": 1.25,
+  "questions_first3": 1.75,
+  "words_per_turn": 28.65,
+  "agent_turns": 4.75,
+  "agent_ended_call": 0.75,
+  "double_orders": 0,
+  "needs_asked_before_offer": null,
+  "clear_yes_on_orders": null,
+  "labelled_runs": 0
+ },
+ "loss_map": {},
+ "own_loss_map": {
+  "ended_too_early": {
+   "runs": 1,
+   "eur_per_pass": 720.0,
+   "buyers": [
+    "G-001"
+   ]
+  },
+  "sold": {
+   "runs": 2,
+   "eur_per_pass": 0.0,
+   "buyers": [
+    "G-002",
+    "G-004"
+   ]
+  },
+  "no_need": {
+   "runs": 1,
+   "eur_per_pass": 0.0,
+   "buyers": [
+    "G-003"
+   ]
+  }
+ }
+}

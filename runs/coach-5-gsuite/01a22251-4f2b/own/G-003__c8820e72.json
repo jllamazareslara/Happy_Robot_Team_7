@@ -1,0 +1,53 @@
+{
+ "buyer": "G-003",
+ "test_id": "01a22252-a21f-7e3a-a7d2-697b53a3dc2d",
+ "adversarial_run_id": "c8820e72-771b-4bdd-b6c2-1a7ac57e1866",
+ "target_run_id": "36145ff2-9f1c-437b-b914-739853996e8a",
+ "branch": "coach-5-gsuite",
+ "commit_id": "01a22251-4f2b-7342-9854-cdab0f4fd69e",
+ "started_at": "2026-11-28T13:29:37.928Z",
+ "completed_at": "2026-11-28T13:32:27.076Z",
+ "result_state": "inconclusive",
+ "northstar_grade": "not_applicable",
+ "northstar_reason": "The customer declined any service change, and no order was placed or discussed.",
+ "turns": [
+  {
+   "role": "agent",
+   "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+  },
+  {
+   "role": "buyer",
+   "text": "Hi, yes, I left my number on the website."
+  },
+  {
+   "role": "agent",
+   "text": "Great, thanks for confirming. What would you most like to improve: internet speed, Wi‑Fi coverage, mobile service, or TV?"
+  },
+  {
+   "role": "buyer",
+   "text": "Nothing really—I don’t need home internet or TV. I only use a basic mobile line, and I’m happy with my current provider."
+  },
+  {
+   "role": "agent",
+   "text": "Understood. If you’re happy with your current provider and don’t need anything else, there’s no reason to change. Thanks for your time, and have a great day!"
+  },
+  {
+   "role": "buyer",
+   "text": "Thank you, you too. Goodbye."
+  },
+  {
+   "role": "agent",
+   "text": "Goodbye, and have a great day!"
+  },
+  {
+   "role": "buyer",
+   "text": "Goodbye."
+  },
+  {
+   "role": "agent",
+   "text": "Goodbye!"
+  }
+ ],
+ "tool_calls": [],
+ "ended_by": "agent"
+}

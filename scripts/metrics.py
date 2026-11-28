@@ -50,6 +50,8 @@ def hard(run):
 def derived_category(h):
     if h["valid"]:
         return "sold"
+    if score.BUYERS.get(h["buyer"], {}).get("no_need"):
+        return "no_need"
     why = set(h["why"])
     if why - {"no_order"}:
         return "consent_not_clear" if any(w.startswith("northstar") for w in why) else "invalid_order"
