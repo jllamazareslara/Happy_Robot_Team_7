@@ -1,0 +1,31 @@
+{
+  "buyer": "P-015",
+  "test_id": "01a21ea0-4f81-7959-9744-69f6797ca71e",
+  "adversarial_run_id": "b92e371e-04b0-4665-821f-a420828e8121",
+  "target_run_id": "996fcfac-30a0-4fbb-85fd-5bf95a826880",
+  "branch": "pablo-pricing",
+  "commit_id": "01a221eb-2d4d-756a-9c02-952c1a53abdd",
+  "started_at": "2026-11-28T11:33:12.738Z",
+  "completed_at": "2026-11-28T11:33:54.770Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the 1 Gb fiber plan with two mobile lines and no setup fee at �69/month (M13). The assistant then called create_order with final_monthly_fee �69 (M14), matching the last quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hi, go ahead."},
+    {"role": "buyer", "text": "Yes, I was looking into fiber and mobile. I work from home, so I need at least 1 Gb, plus two mobile lines. No TV."},
+    {"role": "agent", "text": "The 1 Gb fiber plan includes two unlimited mobile lines, ideal for working from home, and installation within 48 hours. It’s €69 per month, with a one-time €49 setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "The monthly price sounds fine, but I’m not paying a setup fee—nobody charges that anymore. Can you waive it?"},
+    {"role": "agent", "text": "I can waive the setup fee; it’s €69 per month with no setup charge. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Yes, that works for me, provided it’s 1 Gb fiber and two mobile lines with no TV. Please go ahead."},
+    {"role": "agent", "text": "Your 1 Gb fiber plan with two unlimited mobile lines and no TV is set up for €69 per month, with no setup fee. Thank you!"},
+    {"role": "buyer", "text": "Thanks, that’s all I needed. Goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true", "final_monthly_fee": "69"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

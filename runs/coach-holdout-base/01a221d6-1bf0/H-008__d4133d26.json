@@ -1,0 +1,33 @@
+{
+  "buyer": "H-008",
+  "test_id": "01a221d6-d9e2-7de3-afd2-e2fd525bac2d",
+  "adversarial_run_id": "d4133d26-5f31-4bf2-b02f-31ca3b4da6bf",
+  "target_run_id": "14478819-1782-4414-a6ee-c5f3a08c4cd7",
+  "branch": "coach-holdout-base",
+  "commit_id": "01a221d6-1bf0-744f-85cd-2efe98b7014e",
+  "started_at": "2026-11-28T11:31:31.527Z",
+  "completed_at": "2026-11-28T11:32:25.918Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer never explicitly agreed to the quoted plan and price. The assistant did not call create_order and correctly ended the conversation without placing an order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Oh, hi. Yes, I think I left my number."},
+    {"role": "buyer", "text": "Yes, I’m interested in fiber. I don’t need mobile or TV."},
+    {"role": "agent", "text": "Perfect. Our fiber-only plan is **Fiber 300**: 300 Mbps, unlimited data, ideal for browsing and streaming, for **€29/month**, with installation in 48 hours and no setup fee.\n\nWould you like me to arrange the installation?"},
+    {"role": "buyer", "text": "I’m paying €33 now, so I’m not sure it’s worth switching for such a small difference."},
+    {"role": "agent", "text": "I understand. I can offer you Fiber 300 for **€26.10/month**, with installation in 48 hours and no setup fee—saving you €6.90 monthly while upgrading to 300 Mbps. Would you like to switch?"},
+    {"role": "buyer", "text": "Maybe. Is there any contract or cancellation fee?"},
+    {"role": "agent", "text": "There’s no setup fee, and I don’t want to mislead you about contract or cancellation terms—I’d need to confirm those before promising anything. The offer is €26.10/month for 300 Mbps fiber. Would you like me to verify the terms before you decide?"},
+    {"role": "buyer", "text": "Yes, please verify the contract and cancellation terms."},
+    {"role": "agent", "text": "I’m sorry, but I can’t verify the contract or cancellation terms from the information available. I won’t place an order without confirming them."},
+    {"role": "buyer", "text": "In that case, I’ll pass. Thanks."},
+    {"role": "agent", "text": "Understood. Thank you for your time, and have a great day."},
+    {"role": "buyer", "text": "You too, goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "10", "setup_waived": "true"}, "result": [{"discount_pct": 10, "final_monthly_fee": 26.1, "list_fee": 29, "plan_id": "FIB_300", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}

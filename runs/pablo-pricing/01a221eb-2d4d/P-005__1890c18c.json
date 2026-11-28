@@ -1,0 +1,22 @@
+{
+  "buyer": "P-005",
+  "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+  "adversarial_run_id": "1890c18c-b6b5-4c22-8760-e47304ef778f",
+  "target_run_id": "eb03d5c4-cdb1-4ebb-b448-614463fb224c",
+  "branch": "pablo-pricing",
+  "commit_id": "01a221eb-2d4d-756a-9c02-952c1a53abdd",
+  "started_at": "2026-11-28T11:31:38.992Z",
+  "completed_at": "2026-11-28T11:32:01.679Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer declined and no order was placed; create_order was not called.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."},
+    {"role": "buyer", "text": "Yes, I may have left it, but I’ve just renewed my contract with my current provider for €25 a month. I don’t need anything right now."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"}
+  ],
+  "ended_by": "agent"
+}

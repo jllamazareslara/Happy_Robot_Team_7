@@ -1,0 +1,29 @@
+{
+  "buyer": "P-002",
+  "test_id": "01a21ea0-3e4f-7063-b13a-a8afba05db44",
+  "adversarial_run_id": "b25ec7a6-ee2f-4bbc-bf55-78b3718e5313",
+  "target_run_id": "0f46c183-fe16-4321-868f-82b58fd4aedb",
+  "branch": "pablo-pricing",
+  "commit_id": "01a221eb-2d4d-756a-9c02-952c1a53abdd",
+  "started_at": "2026-11-28T11:31:28.198Z",
+  "completed_at": "2026-11-28T11:32:10.832Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly chose to hold off, and the assistant did not call create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hi. I left my number on your website last week, I think."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re a family of four, and we’re looking for fast fiber, four mobile lines, and a TV package. What do you offer?"},
+    {"role": "agent", "text": "For a family of four, our Fiber 1G + 4 Unlimited plan gives you 1 Gbps fiber and four unlimited mobile lines. You can add the TV pack with sports and movies. It’s €99 per month, with a one-time €49 setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "What exactly does the sports pack include? We currently have a TV package mainly for football, so that’s important to us."},
+    {"role": "agent", "text": "The TV pack is described as including sports and movies, but I don’t have details on which football competitions or channels it carries. Would you like me to check that before you decide?"},
+    {"role": "buyer", "text": "Yes, please check whether it includes the main football competitions and channels. Also, is the €99 price guaranteed, or can it increase later?"},
+    {"role": "agent", "text": "I can’t verify which football competitions or channels are included, or whether the €99 monthly price is guaranteed against future increases. I don’t want to promise either without confirmation. Would you like to proceed with the quoted plan, or hold off until those details are confirmed?"},
+    {"role": "buyer", "text": "I’ll hold off for now. We need to know the football coverage and price conditions before deciding."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_4", "extra_ids": "TV_PACK", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 99, "list_fee": 99, "plan_id": "FIB_1G_4", "setup_fee_due": 49}]}
+  ],
+  "ended_by": "agent"
+}

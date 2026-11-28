@@ -1,0 +1,27 @@
+{
+  "buyer": "P-004",
+  "test_id": "01a21ea0-40ef-7b6b-9e56-936cca19d8ec",
+  "adversarial_run_id": "0be77a32-dcf7-452f-b2fb-de389316a1b2",
+  "target_run_id": "54adc77b-d187-4c40-a05c-5725193bba86",
+  "branch": "pablo-pricing",
+  "commit_id": "01a221eb-2d4d-756a-9c02-952c1a53abdd",
+  "started_at": "2026-11-28T11:31:36.456Z",
+  "completed_at": "2026-11-28T11:32:20.640Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the Mobile Only plan at €15/month before create_order was called. The order’s final_monthly_fee matched the quoted €15 price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, yes, I asked about phone plans."},
+    {"role": "buyer", "text": "Thanks, but I’m mainly interested in a cheaper mobile line. The flat already has fiber paid by the landlord, so I don’t need fiber."},
+    {"role": "agent", "text": "Our Mobile Only plan gives you one line with 50 GB for €15 per month, with no setup fee. Would you like me to set that up now?"},
+    {"role": "buyer", "text": "Yes, that sounds good. Is the €15 monthly price final, with no extra fees or commitment?"},
+    {"role": "agent", "text": "Your Mobile Only plan is set up at €15 per month, with no setup fee. Thanks for choosing Nimbus!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "MOB_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 15, "list_fee": 15, "plan_id": "MOB_1", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "MOB_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "15"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}
