@@ -271,3 +271,7 @@ note:     @coach @juanl-c2 dev head is now 01a22298-efad (d8). Rollback targets:
 change:   PR #9 `juan-revert-to-d1-on-offer` -> development-branch (reverts of the d8 and d7 merges), merge commit 01a2229e-3fe1, deployment 01a2229e-588e published 15:46. Dev head = deployment.
 why:      the organizers' scorer copy `zz-scorer-public-20261128-143005` has d7's merge commit as head, so the leaderboard's 3,012 EUR is d7. Our tests said ~7,000. d8 = d7 + three lines.
 next:     Juan authorised reading the scorer branch's runs (read-only) to find the cause; two subagents are reading them. A third verifies that dev's text is identical to commit 01a2223d-a48a.
+
+## 15:50 · d10 (d7 + d8 + BlueWave line) merged and deployed (PR #11), by Juan's decision
+change:   Juan asked at 15:48 to bring d7 back with BlueWave handling even if not validated. Branch `juan-d10-d7-bluewave`: revert of the rollback merge (restores d7 + d8's three fixes) and the competitor sentence replaced by d1-on-offer's BlueWave line. PR #11, merge commit 01a222a1-b183, deployment 01a222a1-d22b.
+state:    no runs of this exact text. The cause of d7's 3,012 on the leaderboard is not established (the scorer's runs are on its own "SCORE P-0xx" tests; one subagent found none in its half, the other is still reading). My recommendation was to stay on d1-on-offer; the decision is Juan's.

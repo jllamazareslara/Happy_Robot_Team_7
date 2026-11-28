@@ -25,6 +25,12 @@ made by:  Juan's Claude session on `juan-d1-rules` (commit 01a22263-e896): d1 as
 evidence: d1 was the best measured text under the old rules (7,096, 3 runs per buyer); the question was whether it still beats the deployed d1-on-offer under the new rules
 result:   6,049 vs 6,519 EUR per pass (3 runs per buyer each side): -470, threshold 720; close rate 52% -> 48%; no discount above 10% · decision: rejected, deployed d1-on-offer stays (`team/juan/journal.md` 15:10)
 
+## d10 · 15:50 · deployed
+made by:  Juan's Claude improvement session on `juan-d10-d7-bluewave` (commit 01a222a1-0b3d); PR #11, approved, merged and deployed by Juan's decision, merge commit 01a222a1-b183, deployment 01a222a1-d22b. Not a coach PR; no pr-reviewer report; no runs of this exact text
+evidence: d7 measured 6,918 EUR per pass over 3 passes on our 20 public tests and 3,347 vs 2,174 on the control buyers, but 3,012 on the organizers' leaderboard, whose buyers mention the competitor BlueWave. The only difference Juan could act on before the 15:55 limit was the competitor line: d7 had a generic one, d1-on-offer named BlueWave
+change:   d7 + d8 text restored (revert of the 15:46 rollback) and the competitor sentence replaced by d1-on-offer's: if they mention BlueWave or another competitor's price, ask what they need and what they would pay, quote the plan that fits, use the price steps only if a gap remains, claim nothing about the competitor beyond what the customer said
+result:   **not measured.** The cause of the 3,012 is not established, so this is a bet, taken by the team lead against the session's recommendation to stay on d1-on-offer. Revert = redeploy d1-on-offer (01a2229e-3fe1)
+
 ## rollback to d1-on-offer · 15:46 · rolled back
 made by:  Juan's Claude improvement session on `juan-revert-to-d1-on-offer` (reverts of merge commits 01a22298-efad and 01a2228f-d78e); PR #9, approved, merged and deployed by Juan's decision, merge commit 01a2229e-3fe1, deployment 01a2229e-588e
 evidence: the organizers' leaderboard scored d7 at 3,012 EUR (7 orders, 25% conversion; scorer copy `zz-scorer-public-20261128-143005`, head = d7's merge commit), far below the previous deployed text. Our own tests of the same text gave 6,918 over 3 passes and 7,141 on dev after the deploy, and our one BlueWave buyer bought 2 of 2: our tests did not predict the leaderboard. d8 is d7 plus three lines, so it was rolled back with it
