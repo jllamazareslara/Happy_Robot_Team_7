@@ -153,3 +153,37 @@ Order: C1 → C2 → C4 → C3 → C5, each measured on 20 public + 10 held-out 
 - Added `happyrobot` MCP to Codex (`~/.codex/config.toml`, backup `config.toml.bak-*`), OAuth done. Verified: a gpt-6.2-sol child called `get_connection_info` (org "Hackathon Nov 28 - Team 07") and listed branches.
 - So GPT children can also do the HappyRobot steps (K5: apply/run/collect/revert), not just the Python. Every GPT brief must state: org check first, Classic session of its own, branch `javier` (`01a221b9-a592-7f31-83ce-c39ceb87cb9f`) only, never `development-branch` or `zz-scorer-public-…`, never tool names/params or public tests.
 - Claude API key not needed for now.
+
+## Handoff · 13:05 (2026-11-28) · offer selection scored, setup-waiver edit next
+
+**Goal:** more EUR from valid sales on unseen buyers, measured on the 20 public and 10 held-out buyers, two runs each. Last deploy 15:55 is a team decision.
+
+**Done** (proof: `python3 scripts/score.py runs/javier/offer-selection-01a221ed-661a`)
+- Offer selection, two public passes, 40 runs, all graded and collected: **6,670.80 EUR/pass**. It is +2,029 over the two-pass baseline (noise 1,205) and +871 over the first integrated candidate (inside noise). No double orders, no order without a quote, no discount above 15%.
+- Main moved: Pablo's v1 (PR #1) is deployed on `development-branch` as v2 at 6,367 EUR/pass over three runs per buyer. Offer selection is +304 over it, inside the noise of about 984. Juan's coach is running `coach-3-facts-on-v1`.
+- `scripts/score.py` and `scripts/test_score.py` are merged on `main` and `javier`. Journal updated at 13:05, pushed (`c925bec` on `origin/javier`).
+
+**In progress**
+- The offer-selection edits are **uncommitted on HappyRobot `javier`**. Both passes ran on that working tree and carry the pending commit `01a221f6-a8cc`. Nothing is in flight. The offer-selection held-out score does not exist yet.
+
+**Next steps**
+1. Check `get_connection_info` (org "Hackathon Nov 28 - Team 07"), start a Classic authoring session, and `commit_branch` the current `javier` tree as the offer-selection checkpoint, so there is a revert point.
+2. Ask the human whether to carry offer selection onto v2: `javier` is forked from the old baseline, and v2 is what will be deployed.
+3. Edit the prompt and the `price_quote` text only, and leave the opening message alone. Add:
+   - A setup waiver does not change the monthly price and adds no 12-month commitment.
+   - Quote the same monthly price with setup at zero, then ask once to set it up. Do not offer a callback.
+   - Name the cheaper fitting plan before any percent off.
+4. Run the 10 held-out buyers twice first, then the 20 public buyers twice. Do not edit while runs are in flight.
+5. Collect with `run-collector` into `runs/javier/<name>/` by branch and `created_at` window (never git inside collectors). Score with `python3 scripts/score.py runs/javier/<a> runs/javier/<b> --buyers team/javier/heldout.json`.
+6. Keep only if public holds near 6,670.80 and held-out does not drop. Fill in the result line of the 13:05 journal entry.
+
+**Gotchas found**
+- A collector can swap two runs' transcripts (P-010 earlier). `score.py` now flags runs whose grade note and transcript disagree. Open flagged runs with `view_run`.
+- Runs use the branch's uncommitted edits and carry the next commit id. Select by branch and time window.
+- HappyRobot audits sometimes never grade (five C1 runs and one held-out baseline run). Report scores with those runs counted as zero too.
+- In zsh a variable holding `--buyers file` does not split into two arguments. Write the flag out.
+- `get_adversarial_test_runs` returns very large output. Read the saved file with a script, or use a collector.
+- Collectors started running `git pull --rebase` and aborted on conflicts. Their briefs must say "do not run any git command".
+- The consent rewrite fell from 4,319 to 2,893 on held-out. Do not repeat it without a held-out check.
+
+**Uncommitted changes:** none in the repo (`git status` clean at `c925bec` before this file edit).
