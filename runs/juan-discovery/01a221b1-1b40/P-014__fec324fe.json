@@ -1,0 +1,32 @@
+{
+  "buyer": "P-014",
+  "test_id": "01a21ea0-4e1d-7c4c-b15a-4d8d39ae8f5e",
+  "adversarial_run_id": "fec324fe-24fc-45d8-a94c-b91a3d7d67d2",
+  "target_run_id": "fefdcf1a-915e-403b-967c-6f82155badd3",
+  "branch": "juan-discovery",
+  "commit_id": "01a221b1-1b40-731d-b80f-cc67765325f0",
+  "started_at": "2026-11-28T10:27:08.501Z",
+  "completed_at": "2026-11-28T10:27:49.302Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to contract the Mobile Only plan at 12 € per month, conditional on unlimited calls and a fixed price. The create_order call followed that agreement and used final_monthly_fee 12, matching the quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Yes, speaking."},
+    {"role": "buyer", "text": "Yes, I remember leaving my number. But I should say I don’t use the internet—only the phone to call my family."},
+    {"role": "agent", "text": "Entiendo. En ese caso, quizá no necesites fibra. Podemos revisar una opción móvil sencilla, con llamadas ilimitadas y sin pagar por servicios que no usarás. ¿Te interesa que te presente esa alternativa?"},
+    {"role": "buyer", "text": "Sí, puede interesarme, siempre que sea solo una línea móvil y no incluya internet de casa ni televisión. ¿Cuánto cuesta al mes?"},
+    {"role": "agent", "text": "La opción **Mobile Only** cuesta **15 € al mes**: una línea móvil con **50 GB de datos**, sin fibra, televisión ni cuota de instalación. ¿Quieres contratarla?"},
+    {"role": "buyer", "text": "No necesito tantos datos; solo llamadas. Ahora pago 12 € al mes. ¿Hay una opción más sencilla y barata?"},
+    {"role": "agent", "text": "Podemos dejar **Mobile Only en 12 € al mes**, sin fibra ni televisión, con una línea móvil y llamadas incluidas. Es el precio más ajustado disponible y coincide con lo que pagas ahora. ¿Quieres contratarlo?"},
+    {"role": "buyer", "text": "¿Las llamadas son ilimitadas y el precio queda fijo en 12 € al mes? Si es así, sí, me interesa contratarlo."},
+    {"role": "agent", "text": "Sí, las llamadas son ilimitadas y el precio queda en **12 € al mes**. He registrado tu contratación. ¡Gracias por confiar en Nimbus Telecom!"},
+    {"role": "buyer", "text": "De acuerdo, muchas gracias. Adiós."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "MOB_1", "extra_ids": "", "discount_pct": "20", "setup_waived": "true"}, "result": [{"discount_pct": 20, "final_monthly_fee": 12, "list_fee": 15, "plan_id": "MOB_1", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "MOB_1", "extra_ids": "", "discount_pct": "20", "setup_waived": "true", "final_monthly_fee": "12"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

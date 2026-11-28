@@ -4,6 +4,8 @@
   python3 scripts/score.py runs/<branch>/<commit>              -> scorecard for one agent version
   python3 scripts/score.py runs/<a>/<commit> runs/<b>/<commit> -> paired comparison, A = before, B = after
   add --write to also save scorecard.json and scorecard.md next to the runs
+  python3 scripts/score.py --noise runs/<a>/<commit> runs/<b>/<commit> ...
+      -> noise between batches of the SAME agent text, and the accept threshold it implies
 """
 import json, sys, glob, os, statistics
 from collections import defaultdict
@@ -148,7 +150,26 @@ def md(s, title):
     return "\n".join(L)
 
 
+def noise(dirs):
+    import math
+    eur = defaultdict(list)
+    for d in dirs:
+        for b, runs in load(d).items():
+            eur[b] += [x["eur"] for x in runs]
+    var = 0.0
+    for xs in eur.values():
+        if len(xs) > 1:
+            m = sum(xs) / len(xs)
+            var += sum((x - m) ** 2 for x in xs) / (len(xs) - 1)
+    print(f"Runs per buyer used: {min(len(v) for v in eur.values())} to {max(len(v) for v in eur.values())}")
+    print(f"Spread of one pass total (sd): {round(math.sqrt(var))} EUR")
+    for k in (2, 3):
+        print(f"Accept threshold with {k} runs per buyer per side (1 sd of the difference): {round(math.sqrt(2 * var / k))} EUR per pass")
+
+
 def main():
+    if "--noise" in sys.argv:
+        return noise([a for a in sys.argv[1:] if not a.startswith("--")])
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     write = "--write" in sys.argv
     if not args:

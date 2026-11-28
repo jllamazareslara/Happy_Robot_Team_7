@@ -27,12 +27,13 @@ Run it from the repo root, in one session only (two coaches would collide):
    - Write the change yourself, in general terms. Take the idea and its evidence from the member's branch, never their text as is. Change only the prompt, the initial message or a tool description. Prefer replacing lines to adding them.
    - Lint before committing: no buyer name, budget or detail from the public tests; nothing addressed to the simulated buyer; tool names and parameters untouched; no price written from memory.
    - `commit_branch` with a message that names the idea.
-   - Run the 20 public buyers on the branch, 2 runs each (all in parallel), plus any held-out tests listed in `data/holdout.json`. If `development-branch`'s current commit has fewer than 2 runs per buyer, run it too until it has 2.
+   - Run the 20 public buyers on the branch, 3 runs each (all in parallel), plus any held-out tests listed in `data/holdout.json`. If `development-branch`'s current commit has fewer than 3 runs per buyer, run it too until it has 3.
    - Collect, score, and compare: `python3 scripts/score.py runs/development-branch/<commit> runs/coach-<n>-<slug>/<commit>`.
 6. **Decide by the rule.**
    Open a PR only if all hold:
-   - at least 2 runs per buyer on both sides;
-   - total paired delta is above +300 EUR per pass (or above twice the spread between identical baseline passes, once measured, if that is larger);
+   - at least 3 runs per buyer on both sides;
+   - total paired delta is above the noise threshold: `python3 scripts/score.py --noise <every batch of the same agent text as development-branch>` (the 'Accept threshold' line for the runs per buyer you used). Recompute it whenever new runs of an unchanged agent arrive. Measured at 12:05 on 2 baseline passes: about 1,200 EUR per pass with 2 runs per buyer per side, about 1,000 with 3;
+   - the gain comes from at least 3 buyers, not one lucky buyer;
    - no buyer goes from valid sales in every run to none, unless the transcript shows why and the PR says so;
    - no new double orders, discounts above 15%, or orders without a clear yes;
    - the lint passes.
