@@ -49,3 +49,8 @@ next:     coach-3 frozen. Next idea: discovery before the first offer (queue ide
 saw:      coach/PLAN.md (Juan, 13:45) overrides the queue until 15:30. Deployed dev = Javier's offer-selection (13:28) + 10% cap hotfix. Open PRs #2 (Pablo, unmeasured) and #3 (Javier, stale: already deployed via another PR) belong to the members; the coach does not merge them.
 change:   step 1: pass 1 of 3 on development-branch launched 13:52. Step 2: `coach-4-d1-on-offer` from dev head, three small prompt edits only (language lock; skip questions if the customer already knows what they want; nearest plan presented as covering the need). Dev's prompt already has the short opening and one-question discovery, so A is a small delta over dev, not d1's whole Phase 1.
 next:     collect pass 1, launch passes 2 and 3 one at a time, then A, then B.
+
+## 14:0x · coach-4 candidate A deployed by Juan before measurement; champion updated
+saw:      PR #6 (coach-4-d1-on-offer, commit 01a22234-6931) merged and deployed 14:00 by Juan (merge 01a2223d-a48a). Coach CLAUDE.md is now a 3-stage loop with champion benchmark, ledger and auto-rollback. My step-1 pass on the hotfix-10pct text (launched 13:49, 20 runs) is now the A side to judge d1-on-offer against.
+change:   `coach/CHAMPION.md` rewritten (current = d1-on-offer, previous = hotfix-10pct as rollback target), ledger row 8, `coach-4-d1-on-offer` frozen. Not launched: a new pass, because 17 runs started 14:02 are in flight (likely the post-deploy confirmation).
+next:     collect the hotfix pass (A side) and the 14:02 pass (B side, d1-on-offer), score, metrics, then apply the auto-rollback rule; G buyers still missing (`data/own_buyers.json` does not exist): run buyer-designer.
