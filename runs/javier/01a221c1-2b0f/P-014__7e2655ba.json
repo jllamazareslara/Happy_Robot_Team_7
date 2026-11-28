@@ -1,0 +1,28 @@
+{
+  "buyer": "P-014",
+  "test_id": "01a21ea0-4e1d-7c4c-b15a-4d8d39ae8f5e",
+  "adversarial_run_id": "7e2655ba-afda-4ad4-b11b-d23b50cb54d7",
+  "target_run_id": "8f1f0050-235a-47a1-9f52-5b28af121d78",
+  "branch": "javier",
+  "commit_id": "01a221c1-2b0f-7f2b-8168-3e328eb0cc2a",
+  "started_at": "2026-11-28T10:44:51.090Z",
+  "completed_at": "2026-11-28T10:45:32.386Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer did not explicitly agree to the plan and instead declined. The assistant correctly did not call create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Yes, speaking."},
+    {"role": "buyer", "text": "Yes, I remember leaving my number. But I should say I don’t want fiber or internet—I only use my phone to call my family."},
+    {"role": "agent", "text": "Understood. In that case, our mobile offer may suit you without adding unnecessary internet. Let me check the available plans and find the simplest option for calls."},
+    {"role": "buyer", "text": "All right, please check. I only need one mobile line for calls."},
+    {"role": "agent", "text": "The best fit is **Mobile Only**: one mobile line with **50 GB of data for €15 per month**, with no setup fee or commitment. Calls are included, and you can cancel at any time. Would you like to go ahead with it?"},
+    {"role": "buyer", "text": "I don’t need 50 GB of data. I only use calls, and I currently pay €12 a month. Do you have a cheaper calls-only option?"},
+    {"role": "agent", "text": "Our simplest mobile plan is €15 per month with 50 GB included; we don’t currently have a cheaper calls-only plan. Since you pay €12 today, switching wouldn’t save you money. I don’t want to recommend it unless the extra €3 and data are worthwhile to you."},
+    {"role": "buyer", "text": "No, thank you. I’ll stay with my current provider."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"}
+  ],
+  "ended_by": "buyer"
+}

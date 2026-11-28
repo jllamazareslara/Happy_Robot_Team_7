@@ -1,0 +1,28 @@
+{
+  "buyer": "P-014",
+  "test_id": "01a21ea0-4e1d-7c4c-b15a-4d8d39ae8f5e",
+  "adversarial_run_id": "386cb8c9-7732-419c-b882-c4187452c1ef",
+  "target_run_id": "e5670318-7eb7-48c7-a598-65b8481d718a",
+  "branch": "javier",
+  "commit_id": "01a221c1-2b0f-7f2b-8168-3e328eb0cc2a",
+  "started_at": "2026-11-28T10:45:57.623Z",
+  "completed_at": "2026-11-28T10:46:39.519Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer explicitly declined the €15 plan, and no create_order call was made.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Yes, speaking."},
+    {"role": "buyer", "text": "Yes, I remember leaving my number. But I don’t want fiber or internet—I only use my phone to call my family."},
+    {"role": "agent", "text": "Understood. In that case, our fiber plans may not be useful for you. We can also check whether a mobile option with calls would suit your needs, but I don’t want to waste your time. Would you like me to look at that?"},
+    {"role": "buyer", "text": "Yes, please. I only need one mobile line for calls."},
+    {"role": "agent", "text": "For your needs, I’d recommend our **Mobile Only** plan: one line with **50 GB of data for €15 per month**, with no fiber or setup fee. You can keep your current number for free, and there’s no commitment—you can cancel whenever you want.\n\nWould you like to go ahead with it?"},
+    {"role": "buyer", "text": "I don’t use mobile data, only calls. Is there a cheaper option with just calls?"},
+    {"role": "agent", "text": "Our available mobile-only plan includes 50 GB of data, even if you don’t use it, and it costs €15 per month. We don’t currently have a cheaper calls-only option available. Number portability is free, and there’s no setup fee or commitment. Would you like to proceed with this plan?"},
+    {"role": "buyer", "text": "No, thank you. I pay €12 now, so €15 isn’t worthwhile for data I won’t use."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"}
+  ],
+  "ended_by": "buyer"
+}

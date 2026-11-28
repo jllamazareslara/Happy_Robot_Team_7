@@ -1,0 +1,30 @@
+{
+  "buyer": "H-07",
+  "test_id": "01a221bf-14d4-7e49-909e-70f771c7d5ab",
+  "adversarial_run_id": "238c644f-46ca-4378-acbe-71c064ab299d",
+  "target_run_id": "9b0f2e60-7737-4db0-9ab5-dfc48ac5afc4",
+  "branch": "javier",
+  "commit_id": "01a221c1-2b0f-7f2b-8168-3e328eb0cc2a",
+  "started_at": "2026-11-28T10:46:24.537Z",
+  "completed_at": "2026-11-28T10:47:05.417Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer declined to proceed, and no create_order tool call was made.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? ... Who is this?"},
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We’re a young operator with 100% fiber and installation in 48 hours. You left your number on our website to hear about our fiber and mobile offers, so I’m calling to tell you about our most popular plan."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber and two mobile lines, but we don’t need TV. The main issue is getting WiFi upstairs to the bedroom."},
+    {"role": "buyer", "text": "Yes, I remember. We need at least 600 Mb fiber and two mobile lines, without TV. But first, will the WiFi actually reach the upstairs bedroom?"},
+    {"role": "agent", "text": "The 600 Mb plan gives you the speed you need, but I can’t guarantee coverage upstairs because it depends on your home’s layout. We can add WiFi mesh with two extra points for €5/month, designed for larger homes and better coverage. \n\nThe best fit is **Fiber 600 + 2 Lines**: 600 Mb, two mobile lines with 50 GB each, for €55/month, plus mesh at €5/month—**€60/month total**, with no setup fee. Installation is within 48 hours. Would you like to go ahead?"},
+    {"role": "buyer", "text": "That sounds like it covers our needs, but can you confirm the two mesh points would be included and installed to cover the upstairs bedroom?"},
+    {"role": "agent", "text": "The two mesh points are included in the WiFi mesh add-on for €5/month. However, I can’t confirm their exact placement or guarantee coverage in the bedroom without assessing your home. The installation team can help position them for the best coverage. Would you like to proceed?"},
+    {"role": "buyer", "text": "I’m not comfortable proceeding without a concrete assurance that the upstairs bedroom will have coverage. Is there a WiFi guarantee or a technician assessment included?"},
+    {"role": "agent", "text": "I don’t have confirmation that Nimbus includes a WiFi coverage guarantee or a technician assessment, so I don’t want to promise that. What I can confirm is that the mesh add-on includes two extra points for €5/month, intended to improve coverage. I can send these details in writing after the call. Would you like to proceed with the 600 Mb plan and mesh?"},
+    {"role": "buyer", "text": "No, thank you. Without a coverage guarantee or assessment, we’ll pass."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"}
+  ],
+  "ended_by": "buyer"
+}

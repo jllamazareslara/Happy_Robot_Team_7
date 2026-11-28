@@ -79,6 +79,14 @@ Order: C1 → C2 → C4 → C3 → C5, each measured on 20 public + 10 held-out 
 **In progress**
 - 6 background `run-collector` agents were writing: C1 runs → `runs/javier/01a221c1-2b0f/` (P-* and H-*), baseline held-out → `runs/javier/baseline-heldout/`. A new session can't see them: check those folders; if files are missing (expect 60 in C1, ~20 in baseline), re-run the collectors with the same folder rules (branch `javier` + commit prefix filter; baseline = commit `01a221b9-a594` AND completed_at < 10:43:35Z).
 
+- Collector P-001..P-005 done (9 files); P-003 run `1b8a5ad3` was still in flight: collect it.
+
+- Collector P-016..P-020 done (9 files). P-018 javier run `568493c5` is tagged commit `01a221c1-5ec0` (same id as pablo-pricing runs!), so it was skipped: pending commit ids are not reliable per branch. Filter C1 runs by `branch_name == javier` and created_at 10:44:00–10:47:00Z instead, and collect `568493c5`.
+
+- Collector P-011..P-015 done (7 files). Still to collect (audit was pending): P-011 `f66744fb`, P-012 `1ef052ce`, P-013 `c5d5751b`. Do NOT `git pull --rebase origin main` on branch javier (use `git fetch` + `git show origin/main:<path>` to read teammates data).
+
+- Collector P-006..P-010 done (9 files). Still to collect: P-008 `16ecc86f`. P-010: the grading notes of `0bb0e40d` and `1596a62a` look swapped against their transcripts; files follow the transcripts, so check them before trusting the northstar field.
+
 **Next steps**
 1. Score: `python3 scripts/score.py runs/development-branch/01a21ea0-6f9a runs/javier/01a221c1-2b0f --buyers team/javier/heldout.json` (public paired) and `python3 scripts/score.py runs/javier/baseline-heldout runs/javier/01a221c1-2b0f --buyers team/javier/heldout.json` (held-out paired). Fill C1 `result:`/`next:` in the journal. Keep or `revert_commit`.
 2. Read teammates' runs/impact on `main` (`git fetch; git show origin/main:...`, `runs/pablo-pricing/`, `runs/juan-discovery/`) for evidence on C2/C4.
