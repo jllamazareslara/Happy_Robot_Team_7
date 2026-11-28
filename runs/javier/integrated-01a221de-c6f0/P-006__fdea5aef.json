@@ -1,0 +1,137 @@
+{
+  "buyer": "P-006",
+  "test_id": "01a21ea0-438f-70f0-a4e4-18f1d4608dfe",
+  "adversarial_run_id": "fdea5aef-4554-425e-a981-2c7626f54ce9",
+  "target_run_id": "d6dd63ee-91c9-4096-9c4c-90f2a77ab248",
+  "branch": "javier",
+  "commit_id": "01a221e3-51b5-7240-8877-a0d22955fa77",
+  "started_at": "2026-11-28T11:21:42.994Z",
+  "completed_at": "2026-11-28T11:22:24.763Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to proceed in M14 after the agent quoted 29 €/month in M13. The create_order call in M15 used final_monthly_fee 29, matching the quoted price.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Mm... hello? Who is it?"
+    },
+    {
+      "role": "agent",
+      "text": "Soy Pablo, el asistente de ventas de Nimbus Telecom. Te llamo porque dejaste tu número interesado en fibra o móvil; ¿qué te gustaría mejorar de tu servicio actual?"
+    },
+    {
+      "role": "buyer",
+      "text": "Solo me interesa la fibra para ver streaming, no necesito móvil ni televisión."
+    },
+    {
+      "role": "agent",
+      "text": "Perfecto. Para streaming, te recomiendo **Fibra 300**, suficiente para una o dos personas, por **29 €/mes**, sin coste de instalación ni permanencia. ¿Quieres que lo tramitemos?"
+    },
+    {
+      "role": "buyer",
+      "text": "¿Son 29 € al mes de forma definitiva? Ahora pago 31 € y no quiero pagar más que eso."
+    },
+    {
+      "role": "agent",
+      "text": "Sí: son **29 €/mes**, por debajo de tus 31 €, sin coste de instalación. La tarifa no tiene permanencia y no puedo garantizar precios futuros; ¿quieres que tramite el alta?"
+    },
+    {
+      "role": "buyer",
+      "text": "Sí, tramítalo."
+    },
+    {
+      "role": "agent",
+      "text": "¡Listo! He tramitado Fibra 300 por **29 €/mes**, sin instalación ni permanencia. La instalación se realiza en un máximo de 48 horas. ¡Gracias por confiar en Nimbus!"
+    },
+    {
+      "role": "buyer",
+      "text": "Gracias."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_300",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 29,
+                  "list_fee": 29,
+                  "plan_id": "FIB_300",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_300",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 29,
+                  "list_fee": 29,
+                  "plan_id": "FIB_300",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_300",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "29"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Write order",
+            "output": {
+              "success": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}

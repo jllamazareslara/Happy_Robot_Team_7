@@ -1,0 +1,137 @@
+{
+  "buyer": "P-015",
+  "test_id": "01a21ea0-4f81-7959-9744-69f6797ca71e",
+  "adversarial_run_id": "70dcd523-2f96-4b42-9a8b-7fc03bb0e309",
+  "target_run_id": "53b1d623-d454-45b9-b760-79685187548f",
+  "branch": "javier",
+  "commit_id": "01a221e3-51b5-7240-8877-a0d22955fa77",
+  "started_at": "2026-11-28T11:21:43.697Z",
+  "completed_at": "2026-11-28T11:22:26.465Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the plan and €69/month price in M12. The subsequent quote confirmed €69/month with the setup fee waived, and create_order used the matching final_monthly_fee of 69.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, hi, go ahead."
+    },
+    {
+      "role": "agent",
+      "text": "What would you most like to improve: internet speed, Wi‑Fi coverage, mobile service, or TV?"
+    },
+    {
+      "role": "buyer",
+      "text": "I work from home, so I need at least 1 Gb fiber and two mobile lines. I’m not interested in TV."
+    },
+    {
+      "role": "agent",
+      "text": "The best fit is Fiber 1G + 2 unlimited mobile lines: €69/month, with a €49 one-time setup fee. It has no TV and includes 1 Gb fiber, ideal for working from home. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "The plan fits, but I’m not paying a €49 setup fee. Nobody charges that anymore."
+    },
+    {
+      "role": "agent",
+      "text": "I understand—the setup fee is the issue. I can waive it, keeping the plan at €69/month; it has a 12-month commitment, then the list price remains €69/month from month 13. Would you like me to place the order on those terms?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that works for me. Please place the order."
+    },
+    {
+      "role": "agent",
+      "text": "Your order is confirmed: Fiber 1G with two unlimited mobile lines for €69/month, with the €49 setup fee waived. Thank you!"
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks, goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 69,
+                  "list_fee": 69,
+                  "plan_id": "FIB_1G_2",
+                  "setup_fee_due": 49
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 69,
+                  "list_fee": 69,
+                  "plan_id": "FIB_1G_2",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true",
+        "final_monthly_fee": "69"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Write order",
+            "output": {
+              "success": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}

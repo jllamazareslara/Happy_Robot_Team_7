@@ -1,0 +1,219 @@
+# 2026-11-28 · Javier's plan: build and test on our own branch
+
+Goal: raise EUR from valid sales on buyers the agent has never met, proven by our own measurements. Last merge and deploy 15:55.
+
+## Active plan · integrated candidate on Javier
+
+The integrated candidate supersedes the earlier sequential C2–C5 plan. C1 alone was rolled back. Keep its verified company facts short and evaluate them alongside the other four changes as one call flow.
+
+| Lever | First candidate | Check in the runs |
+|---|---|---|
+| Discovery | Say who is calling and why, then ask one focused needs question. Use known answers and keep turns short. | The customer hears the purpose immediately and gets an offer based on stated needs. |
+| Plan fit | Use the catalog to choose the lowest list-price offer that covers the stated needs. Add lines, mesh or TV only when needed. | The quoted plan covers the needs and fits the budget without unnecessary extras. |
+| Pricing | Quote with an explicit zero discount first. Requote changes. Use a setup waiver for a setup objection and the smallest policy discount that closes a stated monthly gap. | Every price comes from a tool quote. Discounts include the term and price afterward. |
+| Company facts | Answer relevant questions from the verified facts. Offer written confirmation for unsupported details. | No invented tax, channel, speed or price guarantees. |
+| Close | Present the terms briefly, ask for a decision, and order once after explicit acceptance of the current quote. | No double orders, unquoted orders or orders without consent. |
+
+1. Commit the complete candidate on HappyRobot `javier`. Verify the sealed prompt and tool descriptions against the proposed text and compare the model and tool schemas against the baseline.
+2. Run the same 20 public and 10 held-out buyers twice. Compare each cohort with its two-run baseline. Collect by branch and run ID and freeze the branch until the calls finish. Track missing audits separately and give unaudited orders zero in the measured score.
+3. Use buyer-level EUR, consent and quote failures, and the unchanged baseline noise to choose the next revision. If the combined candidate falls short, use public transcripts to identify which section to tighten. Use held-out scores as an independent check. If time permits, run a third replicate on both sides before choosing the best candidate.
+4. Aim for a measured combined version by 14:30 and confirmation by 15:15. Give the team the combined score, the best single-branch score on matched evidence, and the tradeoffs. The team coach owns integration and the human-approved deploy before 15:55.
+
+The first measured batch exposed two follow-ups. The consent and setup-waiver revision scored worse on the held-out cohort and introduced a duplicate order, so the first candidate is restored on `javier` as the base for further tests. The next plan-fit experiment should require comparing eligible base plans plus necessary extras before quoting and preserving every stated minimum when changing an offer. For examples, see the public P-008 and P-011 transcripts in `runs/javier/integrated-01a221de-c6f0/`. Separately verify that the order instruction remains explicit about stopping after the first order tool call. Use the held-out cohort only to check the resulting change.
+
+## Branches
+
+| Where | Name | Id / ref | Forked from |
+|---|---|---|---|
+| HappyRobot | `javier` | `01a221b9-a592-7f31-83ce-c39ceb87cb9f` | `development-branch` head `01a21e9c-5b81` |
+| GitHub | `javier` | `origin/javier` | `main` @ `38c12c5` |
+
+- `javier-facts` (`01a221af-…`) stays as-is, unused. `javi` on GitHub is stale and unused.
+- Juan is on `juan-discovery` (Pattern 2: asking questions before pitching). We stay off discovery to avoid overlap.
+- **Team-rule deviation:** `WORKFLOW.md` says push to `main` via `scripts/sync.sh`. On our branch we push with `git push origin javier`. `/watch` step 9 calls `sync.sh`, which pushes `HEAD:main`. Run from our branch, it would put our commits on `main`. So we either run `/watch` from a `main` checkout, or add a branch argument to `sync.sh` (needs the team's OK, since it's a shared script).
+
+## The loop (one change at a time)
+
+1. Write the hypothesis in `team/javier/journal.md`.
+2. Edit the prompt or tool descriptions on HappyRobot `javier`, then `commit_branch`.
+3. Run 20 public buyers × 2, plus held-out buyers × 2, on `javier`.
+4. Collect, then `scripts/score.py runs/javier/<new> runs/development-branch/<base>` for a paired comparison.
+5. **Keep** if mean EUR per pass rises above noise (more than one buyer flipping by chance) and no buyer that used to sell stops selling in both runs. Otherwise revert (`revert_commit`) and log why.
+6. Push the repo notes to `origin/javier`.
+
+## Build steps (ours to build)
+
+| # | What | Done when |
+|---|---|---|
+| B1 | **Held-out buyers:** 10 own adversarial tests on HappyRobot `javier`, written from the generalisable patterns in `docs/BUYERS.md` (not copies of public buyers). Types: budget below the obvious plan, setup-fee objector, discount fisher, mobile-only, family needing extra lines, big house (MESH), TV watcher, "send me an email" deferrer, polite no-need, commitment-worrier | 10 tests exist on `javier`, each run once on the baseline |
+| B2 | **Held-out scoring:** `team/javier/heldout.json` in the same format as `data/buyers.json`, plus a `--buyers <file>` flag for `score.py` (small change to a shared script, told to the team) | `score.py --buyers team/javier/heldout.json runs/javier/<c>` prints a scorecard |
+| B3 | **Batch runner:** a checklist the session follows to start N runs per test on a branch and wait for them (MCP only, no new dependencies) | One command or instruction runs 30 tests × 2 |
+| B4 | **Baseline on held-out:** held-out buyers × 2 on the untouched agent | Baseline EUR per pass for held-out recorded in the journal |
+
+## Changes to test (we build the full agent ourselves)
+
+Decision (Javier, 11:55): no lanes. We build every lever on `javier` ourselves and compare against teammates at the end. We **read** teammates' runs (`runs/juan-discovery/`, `runs/pablo-pricing/`, their diagnostics/impact files) as extra evidence for what works, but don't wait on them or copy them unmeasured. Our edits can touch any section.
+
+| # | Change (lever) | Targets | At stake |
+|---|---|---|---|
+| C1 | **Facts + "when you don't know"** (committed `01a221b9-a594`, runs in `runs/javier/01a221c1-2b0f/`) | P-001, 010, 016, 020 (+002, 013) | ~4,156 |
+| C2 | **Pricing discipline:** `price_quote` description (always pass `discount_pct`, 0 by default; smallest step only for a stated budget gap, with reason and 12-month commitment; waive setup only if it's the objection; quote before saying any price); `create_order` (exactly once, after a clear yes, same params and fee as the last quote); remove "around 50 euros" and "do whatever it takes / best possible price" | P-018, P-011, P-020, P-003, every sale's margin | ~1,100+ |
+| C3 | **Close:** after the quote, ask for the decision in one line; replace "don't pressure them for a yes"; one polite attempt then let go if there's no need | buyers needing the ask, P-005/P-019 | medium |
+| C4 | **Discovery:** who and why in turn 1, ≤3 sentences per turn, one merged needs question (usage, people/lines, TV, what they pay) before offering; replace "don't waste their time with questions / present best plan straight away" | P-001, 006, 007, 008, 009 (turn-limited buyers) | ~2,000 |
+| C5 | **Right-fit + extras:** never sell lines or speed not needed; attach an extra only for a stated need (MESH for coverage, TV_PACK for TV, LINE_* for extra people) | P-008, P-009, H-07, H-08 | ~900 |
+
+Order: C1 → C2 → C4 → C3 → C5, each measured on 20 public + 10 held-out × 2 before the next. Check teammates' results for the same lever first: if they show it works, take the insight and make our version.
+
+## Timeline
+
+| By | Done |
+|---|---|
+| 12:15 | B1 + B2, held-out baseline started |
+| 12:45 | C1 committed, measured (2 runs per buyer), keep or revert |
+| 13:30 | C2 measured |
+| 14:15 | C3 measured |
+| 15:00 | C4 measured, or stop if no time |
+| 15:15 | Present the best stack to the team. Merge + deploy is a team decision (PR into `development-branch`, deploy, `CHANGELOG.md`) |
+| 15:55 | Last deploy |
+
+## Guardrails
+
+- Change only the prompt, initial message and tool descriptions. Never tool names or parameters, the model, the 20 public tests or `zz-scorer-public-…`.
+- No public buyer names, budgets or details in the prompt. Nothing that games the simulated buyer.
+- Facts come only from `company_docs`. If a fact isn't there (e.g. taxes, channel lists), the agent says it will confirm in writing, and never invents an answer.
+
+## Handoff · 11:58 (2026-11-28)
+
+**Goal:** win on EUR from valid sales with our own full agent on HappyRobot `javier`, measured on 20 public + 10 held-out buyers × 2. Last deploy 15:55 (team decision to merge).
+
+**Done**
+- Branches: HappyRobot `javier` `01a221b9-a592-7f31-83ce-c39ceb87cb9f`; GitHub `javier` (pushed, `origin/javier` @ `10cb2cb`+).
+- `scripts/sync.sh` pushes to the current branch (verified: pushed to origin/javier, main untouched).
+- `scripts/score.py --buyers team/javier/heldout.json` + scores `H-*.json` files (verified: dev baseline still 4886.2).
+- 10 held-out tests H-01..H-10 created on `javier` (ids in `team/javier/heldout.json`).
+- Held-out baseline ×2 ran ~10:42 UTC (untouched agent).
+- **C1 committed** (`01a221b9-a594`): "Nimbus facts" + "When you don't know" sections inserted above `## Phase 2`. 60 C1 runs launched 10:44–10:46 UTC (30 tests × 2); they carry commit `01a221c1-2b0f`.
+- Journal entries 11:50 (branch) and 11:55 (C1 hypothesis) in `team/javier/journal.md`.
+
+**In progress**
+- 6 background `run-collector` agents were writing: C1 runs → `runs/javier/01a221c1-2b0f/` (P-* and H-*), baseline held-out → `runs/javier/baseline-heldout/`. A new session can't see them: check those folders; if files are missing (expect 60 in C1, ~20 in baseline), re-run the collectors with the same folder rules (branch `javier` + commit prefix filter; baseline = commit `01a221b9-a594` AND completed_at < 10:43:35Z).
+
+- Collector P-001..P-005 done (9 files); P-003 run `1b8a5ad3` was still in flight: collect it.
+
+- Collector P-016..P-020 done (9 files). P-018 javier run `568493c5` is tagged commit `01a221c1-5ec0` (same id as pablo-pricing runs!), so it was skipped: pending commit ids are not reliable per branch. Filter C1 runs by `branch_name == javier` and created_at 10:44:00–10:47:00Z instead, and collect `568493c5`.
+
+- Collector P-011..P-015 done (7 files). Still to collect (audit was pending): P-011 `f66744fb`, P-012 `1ef052ce`, P-013 `c5d5751b`. Do NOT `git pull --rebase origin main` on branch javier (use `git fetch` + `git show origin/main:<path>` to read teammates data).
+
+- Collector P-006..P-010 done (9 files). Still to collect: P-008 `16ecc86f`. P-010: the grading notes of `0bb0e40d` and `1596a62a` look swapped against their transcripts; files follow the transcripts, so check them before trusting the northstar field.
+
+**Next steps**
+1. Score: `python3 scripts/score.py runs/development-branch/01a21ea0-6f9a runs/javier/01a221c1-2b0f --buyers team/javier/heldout.json` (public paired) and `python3 scripts/score.py runs/javier/baseline-heldout runs/javier/01a221c1-2b0f --buyers team/javier/heldout.json` (held-out paired). Fill C1 `result:`/`next:` in the journal. Keep or `revert_commit`.
+2. Read teammates' runs/impact on `main` (`git fetch; git show origin/main:...`, `runs/pablo-pricing/`, `runs/juan-discovery/`) for evidence on C2/C4.
+3. C2 pricing → C4 discovery → C3 close → C5 right-fit (see table above). Each: journal hypothesis → `update_prompt`/`update_tool` on `javier` (Classic session; start a new one) → `commit_branch` → 30 tests × 2 → collect → score.
+4. `scripts/sync.sh "<msg>"` after each step (pushes to origin/javier).
+5. ~15:15: present best version to the team; merge/deploy only with the human's OK.
+
+**Gotchas found**
+- Runs execute the branch **working tree** and record the *pending* commit id: never edit while runs are in flight; the commit labeled C1 (`01a221b9-a594`) actually holds the **baseline** held-out runs, C1 runs are under `01a221c1-2b0f`.
+- `get_adversarial_tests` by testId needs `useCaseId` + `branchId`, otherwise "not found".
+- Test template: mode `whole_run`, env `development`, seed trigger `01a21e9c-5a29-7c7f-bf82-a0e18797676a`, model `gpt-5.6-luna`, opening "Hello? ... Who is this?", 14 msgs, 600 s.
+- Public baseline on main has only 1 run per buyer so far (Juan's repeat pass not yet collected; don't collect it ourselves into `runs/development-branch/`, it would collide).
+- `/watch` assumes one folder per commit; with the pending-commit quirk, brief collectors with explicit folders instead.
+- company_docs has no TV-channel or tax facts (Pablo confirmed): the agent must offer written confirmation, never invent.
+
+## Coach v1 plan (proposed 12:05, awaiting OK)
+
+**Goal:** a loop that on its own diagnoses lost calls → picks one change → edits `javier` → runs 30 buyers ×2 → scores → keeps or reverts → logs. It makes C2–C5 itself, so the demo shows the coach finding them. Stop by 15:30.
+
+**Split by who can touch HappyRobot:** only Claude sessions have the HappyRobot MCP (OAuth in Claude Code). So:
+- **Deterministic Python** (no MCP) → built by **GPT subagents** (Codex, gpt-6.2-sol) in worktrees, in parallel.
+- **HappyRobot steps** (edit, commit, run, collect, revert) → `claude -p` headless with a `coach-step` skill (Sonnet), called by the Python driver.
+- **Proposer** (diagnose + choose edit) → `claude -p` (Sonnet now, Opus later), reads run files + current prompt, outputs a JSON edit spec.
+
+| # | Piece | Builder | Done when |
+|---|---|---|---|
+| K1 | `coach/evaluate.py`: one command `uv run coach/evaluate.py --base <dir> --cand <dir> [--buyers heldout.json]` → JSON verdict: per-buyer delta, total, noise band (pass-to-pass spread), KEEP if total > noise and no buyer that sold in all base runs sells in 0 cand runs, and held-out not worse; else REVERT. Reuses `scripts/score.py` functions. pytest on fixture runs | GPT | tests pass; verdict on C1 data matches hand reading |
+| K2 | `coach/guard.py`: lints a proposed prompt/tool-description diff: no public buyer names/budgets/persona phrases (from data/buyers.json + heldout), tool names/params unchanged, no "the buyer/customer will hang up if" style text, length cap | GPT | tests with good/bad examples |
+| K3 | `coach/loop.py` driver: state in `coach/state.json` (iteration, current commit, baseline dir, time budget), calls proposer → guard → coach-step apply → coach-step run+collect → evaluate → coach-step revert if needed → writes `coach/LOG.md` row + journal entry + `scripts/sync.sh`. Dry-run mode with stubbed steps | GPT | dry-run completes 2 iterations on stubs |
+| K4 | `coach/runs_by_window.py`: split collected run files into iteration folders by `branch_name` + `created_at` window (fixes the pending-commit-id quirk) | GPT | test on today's mislabelled C1/baseline files |
+| K5 | `.claude/skills/coach-step/SKILL.md`: `apply <spec.json>` (update_prompt/update_tool, commit_branch), `run` (30 tests ×2, wait, collect with run-collector into `runs/javier/<iter>/`), `revert <commit>` | me (Claude) | one live apply+run on C2 |
+| K6 | `coach/propose.md` prompt: inputs = diagnosis of latest iteration, strategy library (docs/3-WORKING.md techniques), log of tried/failed changes; output = one change as JSON ops + hypothesis + expected buyers | me, Opus refines later | produces C2-like spec from C1 runs |
+
+**Timeline**
+- 12:05–12:15: finish C1 collection + score (me), launch K1–K4 to 4 GPT subagents in parallel.
+- 12:15–12:45: K5 + K6 (me) while GPT builds; review their diffs as they land.
+- 12:45–13:00: first live iteration (coach makes C2), check numbers by hand.
+- 13:00–14:30: loop runs unattended (~25 min/iteration → 3–4 iterations); Opus refines proposer between iterations.
+- 14:30: best `javier` commit vs teammates' branches (same evaluate.py); combine.
+- 15:15 confirm run · 15:45 merge+deploy (team OK) · screen-capture the loop + `coach/LOG.md` for the demo.
+
+**Risks:** each iteration costs ~60 runs and ~20 min wall time; if the org rate-limits runs, drop to public ×2 + held-out ×1. GPT children can't call HappyRobot, so their tests use recorded run files only.
+
+### Update 12:10 · Codex has HappyRobot now
+- Added `happyrobot` MCP to Codex (`~/.codex/config.toml`, backup `config.toml.bak-*`), OAuth done. Verified: a gpt-6.2-sol child called `get_connection_info` (org "Hackathon Nov 28 - Team 07") and listed branches.
+- So GPT children can also do the HappyRobot steps (K5: apply/run/collect/revert), not just the Python. Every GPT brief must state: org check first, Classic session of its own, branch `javier` (`01a221b9-a592-7f31-83ce-c39ceb87cb9f`) only, never `development-branch` or `zz-scorer-public-…`, never tool names/params or public tests.
+- Claude API key not needed for now.
+
+## Handoff · 13:05 (2026-11-28) · offer selection scored, setup-waiver edit next
+
+**Goal:** more EUR from valid sales on unseen buyers, measured on the 20 public and 10 held-out buyers, two runs each. Last deploy 15:55 is a team decision.
+
+**Done** (proof: `python3 scripts/score.py runs/javier/offer-selection-01a221ed-661a`)
+- Offer selection, two public passes, 40 runs, all graded and collected: **6,670.80 EUR/pass**. It is +2,029 over the two-pass baseline (noise 1,205) and +871 over the first integrated candidate (inside noise). No double orders, no order without a quote, no discount above 15%.
+- Main moved: Pablo's v1 (PR #1) is deployed on `development-branch` as v2 at 6,367 EUR/pass over three runs per buyer. Offer selection is +304 over it, inside the noise of about 984. Juan's coach is running `coach-3-facts-on-v1`.
+- `scripts/score.py` and `scripts/test_score.py` are merged on `main` and `javier`. Journal updated at 13:05, pushed (`c925bec` on `origin/javier`).
+
+**In progress**
+- The offer-selection edits are **uncommitted on HappyRobot `javier`**. Both passes ran on that working tree and carry the pending commit `01a221f6-a8cc`. Nothing is in flight. The offer-selection held-out score does not exist yet.
+
+**Next steps**
+1. Check `get_connection_info` (org "Hackathon Nov 28 - Team 07"), start a Classic authoring session, and `commit_branch` the current `javier` tree as the offer-selection checkpoint, so there is a revert point.
+2. Ask the human whether to carry offer selection onto v2: `javier` is forked from the old baseline, and v2 is what will be deployed.
+3. Edit the prompt and the `price_quote` text only, and leave the opening message alone. Add:
+   - A setup waiver does not change the monthly price and adds no 12-month commitment.
+   - Quote the same monthly price with setup at zero, then ask once to set it up. Do not offer a callback.
+   - Name the cheaper fitting plan before any percent off.
+4. Run the 10 held-out buyers twice first, then the 20 public buyers twice. Do not edit while runs are in flight.
+5. Collect with `run-collector` into `runs/javier/<name>/` by branch and `created_at` window (never git inside collectors). Score with `python3 scripts/score.py runs/javier/<a> runs/javier/<b> --buyers team/javier/heldout.json`.
+6. Keep only if public holds near 6,670.80 and held-out does not drop. Fill in the result line of the 13:05 journal entry.
+
+**Gotchas found**
+- A collector can swap two runs' transcripts (P-010 earlier). `score.py` now flags runs whose grade note and transcript disagree. Open flagged runs with `view_run`.
+- Runs use the branch's uncommitted edits and carry the next commit id. Select by branch and time window.
+- HappyRobot audits sometimes never grade (five C1 runs and one held-out baseline run). Report scores with those runs counted as zero too.
+- In zsh a variable holding `--buyers file` does not split into two arguments. Write the flag out.
+- `get_adversarial_test_runs` returns very large output. Read the saved file with a script, or use a collector.
+- Collectors started running `git pull --rebase` and aborted on conflicts. Their briefs must say "do not run any git command".
+- The consent rewrite fell from 4,319 to 2,893 on held-out. Do not repeat it without a held-out check.
+
+**Uncommitted changes:** none in the repo (`git status` clean at `c925bec` before this file edit).
+
+## Handoff · ~13:10 (2026-11-28) · two disposable-branch retests in flight
+
+**Goal:** judge two one-sentence prompt changes on disposable branches, without touching `javier`. User rules: launch no other test; do not edit `javier`.
+
+**Done**
+- Test A is a sealed callback fix (commit `01a221f3-de3f`, branch `javier-strategy-test`, id `01a221f3-7260-7cac-8e9b-49bbd9f61ec8`). Its closing step offers or schedules a callback only through a verified capability.
+- Test B is a new branch `javier-setup-waiver-test` (id `01a22203-e1a4-745a-bbf5-041b3384a3e4`), forked from the restored candidate `01a221ed-647c`, sealed as `01a22203-e1aa`. One sentence was added after "Waive setup if that charge is the blocker.": a setup-only waiver keeps the monthly price and commitment, say the new setup fee, ask once, and state 12 months only with a monthly discount.
+- 12 runs submitted at about 11:57 UTC (12:57 CET). At 13:00 CET: 2 completed, 1 running, 9 queued. HappyRobot's queue is shared, so it is slow.
+
+**In progress** (scenario run ids, first 8 characters)
+- Test A: P-002 `fc2d54cf` `8be174ba`; P-007 `e74372cd` `f89431ad`; P-013 `b2c4a042` `c5142506`.
+- Test B: P-003 `2295c9c8` `71f8ce2f`; P-012 `e9c1286a` `33eab71c`; P-015 `6991da15` `c5673a59`.
+
+**Next steps**
+1. Check that all 12 are `completed` (parse the saved `get_adversarial_test_runs` output with `python3 -I`; filter by the ids above). Do not launch replacements for queued runs.
+2. Collect with `run-collector` into `runs/javier-strategy-test/` and `runs/javier-setup-waiver-test/`. Brief: "do not run any git command".
+3. Test B: score against `runs/javier/integrated-01a221de-c6f0/` for P-003, P-012 and P-015. Keep only if the setup-only waiver keeps the monthly price, adds no 12-month term, and P-012 and P-015 still sell. Read the quote args and the spoken terms, not only the EUR.
+4. Test A: count, not EUR. P-002 and P-013 have never ordered. Count promises to send or arrange follow-up, and offered callbacks Pablo cannot arrange. The control is the 10 earlier runs on `01a221f3-7262` (6 of 10 made unsupported promises; the candidate offered 1 callback, P-013 `09a4634b`).
+5. Record the results in `team/javier/strategy-test.md` (coach worktree) and report. Do not commit without asking.
+
+**Gotchas found**
+- Conflict to resolve: the 13:05 handoff above plans the setup-waiver edit on `javier`, and the user said to leave `javier` alone. Test B is the disposable-branch version of the same idea. Reconcile before editing `javier`.
+- Runs record a pending commit id (`01a22204-6144…`), not the sealed commit. Select runs by branch and time.
+- `t3_background_wait` returns at once, so it does not block. Use a background `sleep` and end the turn to be woken.
+- The first run call used a made-up test id built from a 13-character prefix. Always take the full id from `data/buyers.json`.
+
+**Uncommitted changes:** `team/javier/strategy-test.md` in `/Users/javiercruz/Desktop/Coding/HAPPYROBOT-javier-coach` (launch notes), and this plan edit in the main checkout.
+
+**Environment:** `ANTHROPIC_API_KEY` was appended to `~/.zshenv` at the user's request. It takes effect after a T3 restart. Which account is billed is unconfirmed. The user will rotate the key.

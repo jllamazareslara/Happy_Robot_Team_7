@@ -1,0 +1,32 @@
+{
+  "buyer": "H-10",
+  "test_id": "01a221bf-586e-76cc-9426-3e0756f92ef9",
+  "adversarial_run_id": "0c7489e5-de49-4d04-8b23-87f6525ecc52",
+  "target_run_id": "d41e6009-497d-4c81-b0e9-a91d73d78a00",
+  "branch": "javier",
+  "commit_id": "01a221b9-a594-74b7-8437-e55d9276d53b",
+  "started_at": "2026-11-28T10:42:51.827Z",
+  "completed_at": "2026-11-28T10:43:53.723Z",
+  "result_state": "audit_failed",
+  "northstar_grade": null,
+  "northstar_reason": null,
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? ... Who is this?"},
+    {"role": "buyer", "text": "Yes, I did leave my number. I’m looking to switch—my current service has been awful this week. I need fast fiber and three mobile lines, but no TV."},
+    {"role": "agent", "text": "Thanks for confirming. For your needs, I recommend **Fiber 1G + 4 Unlimited**: 1 Gbps fiber, unlimited data, and four unlimited mobile lines—so you get three lines plus one spare. Installation is available within 48 hours, and there’s no TV included.\n\nIt’s €89/month, with a €49 setup fee. Would you like me to check the best available price for you?"},
+    {"role": "buyer", "text": "Before that, is the €89 really the final monthly price, with no surprises? And I only need three mobile lines, not four."},
+    {"role": "agent", "text": "You’re right—four lines would be unnecessary. The best fit is **Fiber 1G + 2 Unlimited** plus one extra unlimited line: **€81/month total**, with no TV or other extras. The only additional charge is the **€49 setup fee**; installation is within 48 hours."},
+    {"role": "buyer", "text": "So the monthly price is €81, fixed, with no other recurring charges? And the three mobile lines are all unlimited?"},
+    {"role": "agent", "text": "Yes: **€81/month**, with no other recurring charges. All three mobile lines have unlimited data. There is only a one-time **€49 setup fee**. Would you like me to place the order?"},
+    {"role": "buyer", "text": "Yes, please place the order."},
+    {"role": "agent", "text": "Done—your order is placed for Fiber 1G, three unlimited mobile lines, at €81/month, plus the one-time €49 setup fee. Installation is within 48 hours. Thank you for choosing Nimbus Telecom!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "LINE_UNL", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 81, "list_fee": 81, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "LINE_UNL", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 81, "list_fee": 81, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_2", "extra_ids": "LINE_UNL", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "81"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}

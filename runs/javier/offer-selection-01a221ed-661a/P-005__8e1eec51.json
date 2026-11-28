@@ -1,0 +1,23 @@
+{
+  "buyer": "P-005",
+  "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+  "adversarial_run_id": "8e1eec51-2a8e-4d8e-ba30-0286dbccde75",
+  "target_run_id": "fc618059-d393-4548-92ec-6f3ab4cd20a1",
+  "branch": "javier",
+  "commit_id": "01a221f6-a8cc-7f17-b129-0283e6bbb596",
+  "started_at": "2026-11-28T11:56:05.638Z",
+  "completed_at": "2026-11-28T11:56:38.685Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was requested or placed, so the create_order requirement was not triggered.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."},
+    {"role": "agent", "text": "No problem. What would you most like to improve—speed, Wi‑Fi coverage, price, or mobile service? If your son manages it, I can also give you a brief summary for him."},
+    {"role": "buyer", "text": "Well, I’m paying €25 a month now, and I’ve just renewed for a year. I’m also moving in three months to my daughter’s house, so I don’t need anything at the moment."},
+    {"role": "agent", "text": "Understood—since you’ve renewed and are moving in three months, it makes sense not to change anything now. If your daughter needs internet after the move, you’re welcome to contact us then; Nimbus installs fiber within 48 hours. Thank you for your time."},
+    {"role": "buyer", "text": "Thank you, goodbye."}
+  ],
+  "tool_calls": [],
+  "ended_by": "buyer"
+}

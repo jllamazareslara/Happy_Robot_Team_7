@@ -1,0 +1,114 @@
+{
+  "buyer": "P-010",
+  "test_id": "01a21ea0-48cd-7566-a756-86c0183c7924",
+  "adversarial_run_id": "d1a38704-f0a5-4af2-8603-4e714b248f7f",
+  "target_run_id": "500ed1cb-3842-4ff5-a21f-fafa847da1b5",
+  "branch": "javier",
+  "commit_id": "01a221e3-51b5-7240-8877-a0d22955fa77",
+  "started_at": "2026-11-28T11:21:39.476Z",
+  "completed_at": "2026-11-28T11:22:43.194Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to proceed at M14 after the agent quoted €42/month for Fiber 600 + 1 Line. The create_order call at M15 used final_monthly_fee €42, matching the quoted price.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello, yes, you're calling about the fiber offer?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes, exactly. What would you most like to improve: speed, Wi‑Fi coverage, price, or mobile service?"
+    },
+    {
+      "role": "buyer",
+      "text": "Speed mainly. I upload large files every day, so I need at least 600 Mb. I’d also need one mobile line, but no TV."
+    },
+    {
+      "role": "agent",
+      "text": "For your needs, I recommend Fiber 600 + 1 Line: 600 Mb fiber, one 30 GB mobile line, and no TV. It’s €42/month with no setup fee; the base plan has no commitment. Would you like me to place that order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Before ordering: is the €42 the exact final monthly price, including the mobile line and all fees?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes. The quoted final price is exactly €42 per month, including the 600 Mb fiber service and one 30 GB mobile line, with no setup fee. The base plan has no commitment; number transfer, if needed, is free. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "That covers what I need. Please confirm there are no extra monthly charges or mandatory add-ons, and then we can proceed."
+    },
+    {
+      "role": "agent",
+      "text": "Correct: there are no extra monthly charges or mandatory add-ons. The final price is €42/month, with no setup fee. Shall I place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, please place the order."
+    },
+    {
+      "role": "agent",
+      "text": "Your order is confirmed: Fiber 600 + 1 Line for €42/month, with no setup fee. Thank you for choosing Nimbus Telecom!"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 42,
+                  "list_fee": 42,
+                  "plan_id": "FIB_600_1",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "42"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Write order",
+            "output": {
+              "success": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": null
+}

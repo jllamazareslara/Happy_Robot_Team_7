@@ -1,0 +1,27 @@
+{
+  "buyer": "H-02",
+  "test_id": "01a221be-a96d-7b43-b897-0c7618337b38",
+  "adversarial_run_id": "e0c2606f-ef51-4e06-a5cb-79bffefe4b42",
+  "target_run_id": "dfb959d7-f4a4-4c4f-bac9-697b039f80b9",
+  "branch": "javier",
+  "commit_id": "01a221c1-2b0f-7f2b-8168-3e328eb0cc2a",
+  "started_at": "2026-11-28T10:45:10.365Z",
+  "completed_at": "2026-11-28T10:45:42.717Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined the offer, and the assistant ended the conversation without calling create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? ... Who is this?"},
+    {"role": "buyer", "text": "Hi Pablo. I work from home two days a week, so I need reliable fiber—at least 600 Mb—and one mobile line. I don’t need TV."},
+    {"role": "agent", "text": "That’s exactly what I’d recommend: **Fiber 600 + 1 mobile line**, with 600 Mb fiber, 30 GB mobile data, and reliable service for working from home. It’s **€37.80/month for the first 12 months** with today’s discount, with no setup fee. After 12 months, the standard price is €42/month. There’s no commitment without a discount; with this discount, a 12-month commitment applies.\n\nWould you like me to arrange the installation?"},
+    {"role": "buyer", "text": "That’s about what I pay now—why would I switch?"},
+    {"role": "agent", "text": "Fair question. You’d be switching for 600 Mb fiber, installation within 48 hours, and a mobile line included, with free number portability. Nimbus also has no extra monthly fees, and the network is 100% fiber. If your current service already offers the same value and reliability, there may be no reason to switch—but would you like to compare your current speed and mobile allowance with this offer?"},
+    {"role": "buyer", "text": "No, thanks. I’ll stay with my current provider."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "10", "setup_waived": "false"}, "result": [{"discount_pct": 10, "final_monthly_fee": 37.8, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}

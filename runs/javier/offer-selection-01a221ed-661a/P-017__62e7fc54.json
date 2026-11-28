@@ -1,0 +1,98 @@
+{
+  "buyer": "P-017",
+  "test_id": "01a21ea0-5220-7543-b17e-cb21b78b6724",
+  "adversarial_run_id": "62e7fc54-0a04-4026-9daa-a2af3a1ecaac",
+  "target_run_id": "961d4d0e-0f35-4c91-a06a-17c89865319e",
+  "branch": "javier",
+  "commit_id": "01a221f6-a8cc-7f17-b129-0283e6bbb596",
+  "started_at": "2026-11-28T11:48:40.530Z",
+  "completed_at": "2026-11-28T11:49:23.697Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to proceed in M9 after receiving the 89 €/month quote in M8. The create_order call in M10 used final_monthly_fee 89, matching the quoted price.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Finally! Yes, I want to change, my internet has been down for days."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, I’m interested. We’re five people and need fiber of at least 1 Gb plus four mobile lines. No TV. My main concern is that installation is genuinely quick."
+    },
+    {
+      "role": "agent",
+      "text": "Perfecto: la opción que encaja es **Fibra 1 Gb + 4 líneas móviles ilimitadas**, sin TV, por **89 €/mes**, más **49 € de instalación**. Nimbus instala la fibra en un máximo de **48 horas**; el plan tiene compromiso de 12 meses y, desde el mes 13, se aplica el precio de lista de 89 €/mes. ¿Quieres que tramite el pedido?"
+    },
+    {
+      "role": "buyer",
+      "text": "Sí, tramítalo, siempre que la instalación quede confirmada en un máximo de 48 horas."
+    },
+    {
+      "role": "agent",
+      "text": "Pedido confirmado: Fibra 1 Gb + 4 líneas móviles ilimitadas, 89 €/mes y 49 € de instalación. La instalación queda prevista en un máximo de 48 horas. ¡Gracias por elegir Nimbus!"
+    },
+    {
+      "role": "buyer",
+      "text": "Gracias, perfecto. Adiós."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_4",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 89,
+                  "list_fee": 89,
+                  "plan_id": "FIB_1G_4",
+                  "setup_fee_due": 49
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_1G_4",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "89"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Write order",
+            "output": {
+              "success": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}

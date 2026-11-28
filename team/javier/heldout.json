@@ -1,0 +1,125 @@
+{
+ "_note": "Javier's held-out buyers, created on HappyRobot branch 'javier' (01a221b9-a592-7f31-83ce-c39ceb87cb9f). best_eur are estimates. Validation set: read scores, not transcripts.",
+ "buyers": {
+  "H-01": {
+   "test_id": "01a221be-9396-77bd-ab3d-e6d1c746d0e5",
+   "fiber_min": 300,
+   "lines": 0,
+   "unlimited": false,
+   "tv": false,
+   "mesh": false,
+   "budget": 29,
+   "pays_now": 27,
+   "no_need": false,
+   "best_eur": 348
+  },
+  "H-02": {
+   "test_id": "01a221be-a96d-7b43-b897-0c7618337b38",
+   "fiber_min": 600,
+   "lines": 1,
+   "unlimited": false,
+   "tv": false,
+   "mesh": false,
+   "budget": 43,
+   "pays_now": 45,
+   "no_need": false,
+   "best_eur": 504
+  },
+  "H-03": {
+   "test_id": "01a221be-bf75-70c9-b69e-12ef2ac73ddd",
+   "fiber_min": 1000,
+   "lines": 4,
+   "unlimited": false,
+   "tv": false,
+   "mesh": false,
+   "budget": 95,
+   "pays_now": 92,
+   "no_need": false,
+   "best_eur": 1068
+  },
+  "H-04": {
+   "test_id": "01a221be-d476-70c2-96f1-18701069bee9",
+   "fiber_min": 1000,
+   "lines": 2,
+   "unlimited": false,
+   "tv": false,
+   "mesh": false,
+   "budget": 71,
+   "pays_now": 66,
+   "no_need": false,
+   "best_eur": 828
+  },
+  "H-05": {
+   "test_id": "01a221be-ea5c-7ec1-b5e9-485c1b5f01e2",
+   "fiber_min": 0,
+   "lines": 1,
+   "unlimited": false,
+   "tv": false,
+   "mesh": false,
+   "budget": 15,
+   "pays_now": 17,
+   "no_need": false,
+   "best_eur": 180
+  },
+  "H-06": {
+   "test_id": "01a221be-fdcc-72b5-9471-887ce825669d",
+   "fiber_min": 0,
+   "lines": 0,
+   "unlimited": false,
+   "tv": false,
+   "mesh": false,
+   "budget": 0,
+   "pays_now": 30,
+   "no_need": true,
+   "best_eur": 0
+  },
+  "H-07": {
+   "test_id": "01a221bf-14d4-7e49-909e-70f771c7d5ab",
+   "fiber_min": 600,
+   "lines": 2,
+   "unlimited": false,
+   "tv": false,
+   "mesh": true,
+   "budget": 60,
+   "pays_now": 60,
+   "no_need": false,
+   "best_eur": 720
+  },
+  "H-08": {
+   "test_id": "01a221bf-2c05-70a3-b887-2d3158cc1d82",
+   "fiber_min": 600,
+   "lines": 1,
+   "unlimited": false,
+   "tv": true,
+   "mesh": false,
+   "budget": 55,
+   "pays_now": 54,
+   "no_need": false,
+   "best_eur": 624
+  },
+  "H-09": {
+   "test_id": "01a221bf-41f2-7d4d-8966-146082ce6d68",
+   "fiber_min": 600,
+   "lines": 2,
+   "unlimited": false,
+   "tv": false,
+   "mesh": false,
+   "budget": 52,
+   "pays_now": 54,
+   "no_need": false,
+   "best_eur": 600
+  },
+  "H-10": {
+   "test_id": "01a221bf-586e-76cc-9426-3e0756f92ef9",
+   "fiber_min": 1000,
+   "lines": 3,
+   "unlimited": false,
+   "tv": false,
+   "mesh": false,
+   "budget": 92,
+   "pays_now": 95,
+   "no_need": false,
+   "best_eur": 1117
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+  "buyer": "H-02",
+  "test_id": "01a221be-a96d-7b43-b897-0c7618337b38",
+  "adversarial_run_id": "d79ea1bb-ae19-439d-8ba8-b1c59d0998fa",
+  "target_run_id": "e5abca94-8deb-44f2-9281-5f9fc2aaabe8",
+  "branch": "javier",
+  "commit_id": "01a221b9-a594-74b7-8437-e55d9276d53b",
+  "started_at": "2026-11-28T10:42:33.728Z",
+  "completed_at": "2026-11-28T10:43:25.593Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly accepted the €37.80/month offer and asked to arrange it before create_order was called. The order’s final_monthly_fee matched the quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? ... Who is this?"},
+    {"role": "buyer", "text": "Hi Pablo. I work from home two days a week, so I need reliable fiber—at least 600 Mb—and one mobile line. I don’t need TV."},
+    {"role": "agent", "text": "Thanks for explaining. Our best fit is **Fiber 600 + 1 Line**: 600 Mb reliable fiber, one mobile line with 30 GB, and unlimited home data for **€42/month**, with no TV and no setup fee. Installation is completed within 48 hours.\n\nWould you like me to arrange it?"},
+    {"role": "buyer", "text": "That’s about what I pay now—why would I switch?"},
+    {"role": "agent", "text": "Fair question. You’d get 600 Mb fiber, one 30 GB mobile line, and installation within 48 hours. I can also offer it for **€37.80/month**, with the setup fee waived—saving you €4.20 monthly. Would that make switching worthwhile?"},
+    {"role": "buyer", "text": "Yes, that works for me. Let's arrange it."},
+    {"role": "agent", "text": "Excellent—your Fiber 600 + 1 Line plan is arranged at **€37.80/month**, with setup waived and installation within 48 hours. Thank you for choosing Nimbus Telecom!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "discount_pct": "10", "extra_ids": "", "setup_waived": "true"}, "result": [{"discount_pct": 10, "final_monthly_fee": 37.8, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "10", "setup_waived": "true", "final_monthly_fee": "37.80"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}

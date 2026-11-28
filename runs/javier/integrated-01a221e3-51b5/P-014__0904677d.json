@@ -1,0 +1,94 @@
+{
+  "buyer": "P-014",
+  "test_id": "01a21ea0-4e1d-7c4c-b15a-4d8d39ae8f5e",
+  "adversarial_run_id": "0904677d-09f0-4b58-bdb0-e14b42bf074c",
+  "target_run_id": "d2ae0bf8-b60d-4bbd-b64f-754dc7f0dff3",
+  "branch": "javier",
+  "commit_id": "01a221e8-6fa6-79a2-9a1b-aa69af7b083a",
+  "started_at": "2026-11-28T11:27:42.083Z",
+  "completed_at": "2026-11-28T11:28:25.282Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "No order was created. The customer explicitly withheld agreement pending confirmation of unlimited calls, and the assistant appropriately ended without calling create_order.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello? Yes, speaking."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, I remember leaving my number, but I should say I don’t use internet at home. I only need my mobile phone for calls."
+    },
+    {
+      "role": "agent",
+      "text": "Entendido. ¿Cuántas líneas móviles necesita y cuántos minutos o datos usa aproximadamente al mes?"
+    },
+    {
+      "role": "buyer",
+      "text": "Solo necesito una línea móvil, principalmente para llamar a mi familia. Casi no uso datos."
+    },
+    {
+      "role": "agent",
+      "text": "Para usted encaja el plan **Mobile Only**: una línea con 50 GB, por **15 € al mes**, sin coste de alta. Incluye llamadas para contactar con su familia; la tarifa no tiene permanencia. ¿Le parece bien que lo contratemos?"
+    },
+    {
+      "role": "buyer",
+      "text": "¿Son 15 euros al mes en total? Ahora pago 12 euros, y apenas uso datos. Si cubre solo las llamadas que necesito, podría interesarme."
+    },
+    {
+      "role": "agent",
+      "text": "Sí, serían **15 € al mes en total**. Incluye una línea móvil con llamadas y 50 GB, aunque no puedo confirmar aquí si las llamadas tienen algún límite específico; puedo verificárselo por escrito. ¿Quiere que lo confirme antes de contratar?"
+    },
+    {
+      "role": "buyer",
+      "text": "Sí, confírmelo por favor. No quiero contratar sin saber si las llamadas están incluidas sin límites."
+    },
+    {
+      "role": "agent",
+      "text": "Por supuesto. Confirmaré por escrito si las llamadas están incluidas sin límites antes de que tome una decisión. ¿Desea que le contacte cuando tenga esa confirmación?"
+    },
+    {
+      "role": "buyer",
+      "text": "Sí, llámeme cuando lo haya confirmado. Gracias."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "MOB_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 15,
+                  "list_fee": 15,
+                  "plan_id": "MOB_1",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}

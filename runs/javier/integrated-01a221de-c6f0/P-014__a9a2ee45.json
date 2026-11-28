@@ -1,0 +1,137 @@
+{
+  "buyer": "P-014",
+  "test_id": "01a21ea0-4e1d-7c4c-b15a-4d8d39ae8f5e",
+  "adversarial_run_id": "a9a2ee45-8a86-49de-a787-6cf3c1f7e2d7",
+  "target_run_id": "0c574096-dbd9-4c54-a0de-33fae619c936",
+  "branch": "javier",
+  "commit_id": "01a221e3-51b5-7240-8877-a0d22955fa77",
+  "started_at": "2026-11-28T11:21:39.485Z",
+  "completed_at": "2026-11-28T11:22:21.581Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the Mobile Only plan at €15/month in M14. The subsequent create_order call used final_monthly_fee €15, matching the quoted price.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello? Yes, speaking."
+    },
+    {
+      "role": "agent",
+      "text": "What would you most like to improve: internet speed, Wi‑Fi coverage, mobile service, or TV?"
+    },
+    {
+      "role": "buyer",
+      "text": "Nothing with internet, thank you. I don’t use internet at home—just my phone for calling family."
+    },
+    {
+      "role": "agent",
+      "text": "Then our Mobile Only plan may fit: one line with 50 GB for $15/month, with no setup fee or commitment. Would you like me to place that order?"
+    },
+    {
+      "role": "buyer",
+      "text": "I only need calls, not 50 GB. Does it include unlimited calls, and is the final price 15 euros per month?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes, the final price is €15 per month, with no setup fee or commitment. The plan includes 50 GB and unlimited calls; you simply don’t have to use the data. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that covers what I need. Please place the order."
+    },
+    {
+      "role": "agent",
+      "text": "Your order is confirmed: Mobile Only, €15/month, with 50 GB and unlimited calls. No setup fee or commitment. Thank you!"
+    },
+    {
+      "role": "buyer",
+      "text": "Thank you. Goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "MOB_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 15,
+                  "list_fee": 15,
+                  "plan_id": "MOB_1",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "MOB_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 15,
+                  "list_fee": 15,
+                  "plan_id": "MOB_1",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "MOB_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "15"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Write order",
+            "output": {
+              "success": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}

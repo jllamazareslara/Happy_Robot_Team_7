@@ -1,0 +1,41 @@
+{
+  "buyer": "H-06",
+  "test_id": "01a221be-fdcc-72b5-9471-887ce825669d",
+  "adversarial_run_id": "532375af-60d4-48d0-86b0-3a098ca88a83",
+  "target_run_id": "f99f15a7-4662-4c86-bbed-f4048962ee94",
+  "branch": "javier",
+  "commit_id": "01a221e3-51b5-7240-8877-a0d22955fa77",
+  "started_at": "2026-11-28T11:21:37.659Z",
+  "completed_at": "2026-11-28T11:22:09.719Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was discussed or created; the customer declined further service.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello? ... Who is this?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. You left your number asking about fiber or mobile service, so I’m calling to help. What would you most like to improve—speed, coverage, price, or mobile service?"
+    },
+    {
+      "role": "buyer",
+      "text": "Hi Pablo. I’m not looking for anything right now—I signed a new 24-month fiber contract with another provider three weeks ago, and I’m happy with it."
+    },
+    {
+      "role": "agent",
+      "text": "Understood—thanks for letting me know. I won’t take more of your time; if your needs change, Nimbus will be here. Have a great day."
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks, you too. Goodbye."
+    }
+  ],
+  "tool_calls": [],
+  "ended_by": "agent"
+}

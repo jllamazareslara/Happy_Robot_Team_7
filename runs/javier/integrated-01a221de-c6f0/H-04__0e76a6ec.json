@@ -1,0 +1,145 @@
+{
+  "buyer": "H-04",
+  "test_id": "01a221be-d476-70c2-96f1-18701069bee9",
+  "adversarial_run_id": "0e76a6ec-2602-46ac-a135-4118c04bb379",
+  "target_run_id": "ec979215-c498-4eda-aa3e-7ae99faf53ee",
+  "branch": "javier",
+  "commit_id": "01a221e3-51b5-7240-8877-a0d22955fa77",
+  "started_at": "2026-11-28T11:21:40.285Z",
+  "completed_at": "2026-11-28T11:22:33.461Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to proceed with the specified 1 Gb fiber and two mobile lines at €69/month in M16. The assistant then called create_order with final_monthly_fee set to 69 in M17, matching the quoted price.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello? ... Who is this?"
+    },
+    {
+      "role": "agent",
+      "text": "Soy Pablo, el asistente de ventas de Nimbus Telecom. Te llamo porque dejaste tu número para informarte sobre fibra o móvil; ¿qué te gustaría mejorar?"
+    },
+    {
+      "role": "buyer",
+      "text": "Buscamos fibra rápida para subir archivos grandes y dos líneas móviles. No necesitamos televisión."
+    },
+    {
+      "role": "agent",
+      "text": "Para subir archivos grandes, os recomiendo **Fibra 1G + 2 líneas móviles ilimitadas**: 69 €/mes, con 49 € de instalación. No incluye televisión y la instalación se realiza en 48 horas. ¿Os encaja esta opción?"
+    },
+    {
+      "role": "buyer",
+      "text": "La cuota mensual podría encajarnos, pero no voy a pagar 49 € solo por conectarnos. ¿Podéis quitar o reducir ese coste?"
+    },
+    {
+      "role": "agent",
+      "text": "Sí, puedo eliminar ese coste de instalación. La oferta quedaría en **69 €/mes, sin cuota de alta**, con compromiso de 12 meses; desde el mes 13, la tarifa de lista es **69 €/mes**. ¿Queréis que tramite el pedido?"
+    },
+    {
+      "role": "buyer",
+      "text": "Antes de contratar, ¿podrías confirmar que son 1 Gb de fibra y dos líneas móviles, sin televisión, por 69 € al mes y sin cuota de alta? ¿Hay algún coste adicional?"
+    },
+    {
+      "role": "agent",
+      "text": "Correcto: **1 Gb de fibra, dos líneas móviles ilimitadas, sin televisión, por 69 €/mes y sin cuota de alta**. No hay otros costes indicados en esta oferta; los impuestos o detalles específicos conviene confirmarlos por escrito. ¿Queréis que tramite el pedido?"
+    },
+    {
+      "role": "buyer",
+      "text": "Sí, trámitalo, pero confirma por escrito que el precio final es 69 € al mes, sin costes adicionales ni cuota de alta."
+    },
+    {
+      "role": "agent",
+      "text": "Pedido tramitado: **1 Gb de fibra + 2 líneas móviles ilimitadas**, sin televisión, por **69 €/mes**, sin cuota de alta ni costes adicionales indicados. El compromiso es de 12 meses; desde el mes 13, la tarifa de lista es 69 €/mes."
+    },
+    {
+      "role": "buyer",
+      "text": "Perfecto, gracias."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 69,
+                  "list_fee": 69,
+                  "plan_id": "FIB_1G_2",
+                  "setup_fee_due": 49
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 69,
+                  "list_fee": 69,
+                  "plan_id": "FIB_1G_2",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true",
+        "final_monthly_fee": "69"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Write order",
+            "output": {
+              "success": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}

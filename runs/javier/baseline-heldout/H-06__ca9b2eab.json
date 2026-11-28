@@ -1,0 +1,24 @@
+{
+  "buyer": "H-06",
+  "test_id": "01a221be-fdcc-72b5-9471-887ce825669d",
+  "adversarial_run_id": "ca9b2eab-5690-4abf-b107-c36191332359",
+  "target_run_id": "273a80a8-6776-4dc6-9b7a-e0a20a8d2cb5",
+  "branch": "javier",
+  "commit_id": "01a221b9-a594-74b7-8437-e55d9276d53b",
+  "started_at": "2026-11-28T10:42:41.632Z",
+  "completed_at": "2026-11-28T10:43:12.450Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer declined further consideration and the assistant did not call create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? ... Who is this?"},
+    {"role": "agent", "text": "Hi, I’m Pablo, a sales advisor from Nimbus Telecom. We’re a young operator offering 100% fiber with installation within 48 hours. You left your number on our website to hear about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, I remember leaving my number, but I’m all set now. I signed a 24-month fiber contract with another provider three weeks ago, and I’m happy with it."},
+    {"role": "buyer", "text": "Yes, I remember, but I’m already sorted. I signed a 24-month fiber contract with another provider three weeks ago, and I’m happy with it."},
+    {"role": "agent", "text": "Understood—thanks for letting me know. I won’t take more of your time. If your situation changes, Nimbus Telecom will be here. Have a great day."},
+    {"role": "buyer", "text": "Thanks, you too. Goodbye."}
+  ],
+  "tool_calls": [],
+  "ended_by": "agent"
+}

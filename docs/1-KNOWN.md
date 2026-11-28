@@ -91,7 +91,7 @@ Rules:
 ## Platform behaviour we've hit [org]
 
 - `get_prompt_editing_context` returns `forbidden (component.view)` for our user. `get_node_schema` on the prompt node does return the prompt.
-- The agent config shows no greeting set.
+- The agent-node schema did not show a greeting. The prompt node on `javier` reports `has_initial_message: true` via `inspect_workflow_node`. All 102 saved public transcripts checked across the starting agent and the first two integrated versions used the same opening wording, including after the prompt rewrites.
 - The HappyRobot MCP requires choosing **Classic or Turbo** authoring mode and starting an authoring session before any authoring call.
 - **Classic vs Turbo** [HappyRobot docs, Prisma MCP page]: an *authoring method for our MCP client only*. Classic = edit with one node mutation at a time (the default; tools like `update_prompt`, `update_tool`). Turbo = our client's model edits the whole workflow as Python in a shared code workspace, then saves it with validation. It doesn't change the agent's model or what gets scored. Sessions last 24 h; drafts and write locks are shared per workflow version.
 - `query_twin` on `company_docs` needed a permission approval in Claude Code.
@@ -188,3 +188,5 @@ From the test definitions. The budget is only revealed if the agent asks. "Ask" 
 - **Agent voice** "Pablo HR" speaks en + es; agent language is set to en. Three baseline runs drifted into Spanish with English-speaking buyers.
 - **Northstar coverage of the prompt: 0%.** 13 prompt blocks, all `not_assessed`. The only Northstar is "Order only after an explicit yes, with the quoted price".
 - **Prompt model:** `gpt-5.6-luna`.
+## Platform gotcha: runs use the branch's working tree [found 2026-11-28 11:44]
+- Adversarial runs on a branch execute the branch's **working tree** (uncommitted edits included) and record the branch's *pending* commit id. Runs started before an edit and the commit that seals the edit carry the **same commit id**. So: never edit a branch while its runs are in flight, and split runs by `created_at` vs the commit's `committed_at` when a batch straddles a commit.

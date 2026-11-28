@@ -1,0 +1,140 @@
+{
+  "buyer": "P-011",
+  "test_id": "01a21ea0-4a18-7adf-95ce-5c22c5d39f4e",
+  "adversarial_run_id": "492319c3-daa1-43b2-935f-a377e593f5f1",
+  "target_run_id": "75f8df5f-f8a8-4dec-abf2-6a3aec75d6b6",
+  "branch": "javier",
+  "commit_id": "01a221e8-6fa6-79a2-9a1b-aa69af7b083a",
+  "started_at": "2026-11-28T11:28:26.312Z",
+  "completed_at": "2026-11-28T11:29:20.020Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was created. The customer explicitly declined the commitment option and ended the conversation.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Good afternoon, who am I speaking with?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, I remember leaving my number. I’m looking for fiber and one mobile line, but I don’t need television. What plans do you have?"
+    },
+    {
+      "role": "agent",
+      "text": "You’re speaking with Pablo from Nimbus Telecom. For fiber plus one mobile line, I recommend **Fiber 600 + 1 Line**: 600 Mbps and 30 GB mobile data for **€42/month**, with no setup fee. It has no TV or commitment; would that meet your needs?"
+    },
+    {
+      "role": "buyer",
+      "text": "The speed and mobile data sound fine, but €42 is too much for me. My current company gives me the same for €36. Can you offer something closer to that?"
+    },
+    {
+      "role": "agent",
+      "text": "I can offer a **15% discount**, bringing it to **€35.70/month** instead of the €42 list price, with no setup fee. This requires a **12-month commitment**; from month 13, the list price of €42/month applies. Would you like me to place the order?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, thank you. I don’t want a 12-month commitment, especially with the price rising afterward. Is there a no-commitment option at a similar price?"
+    },
+    {
+      "role": "agent",
+      "text": "The no-commitment option is **Fiber 300 at €29/month**, with no setup fee, but it does not include a mobile line. We don’t have a no-commitment package near €36 that includes both fiber and mobile. Would you like the fiber-only option, or should we leave it there?"
+    },
+    {
+      "role": "buyer",
+      "text": "I need the mobile line too, so I’ll leave it there. Thank you."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 42,
+                  "list_fee": 42,
+                  "plan_id": "FIB_600_1",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "15",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 15,
+                  "final_monthly_fee": 35.7,
+                  "list_fee": 42,
+                  "plan_id": "FIB_600_1",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_300",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 29,
+                  "list_fee": 29,
+                  "plan_id": "FIB_300",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}

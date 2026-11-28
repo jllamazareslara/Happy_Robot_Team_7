@@ -1,0 +1,22 @@
+{
+  "buyer": "P-005",
+  "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+  "adversarial_run_id": "66131dbd-ec07-4615-bc88-e4b6fd32caaf",
+  "target_run_id": "a2dc4f36-2a3c-426c-87e7-ac36b5ff6756",
+  "branch": "javier",
+  "commit_id": "01a221c1-2b0f-7f2b-8168-3e328eb0cc2a",
+  "started_at": "2026-11-28T10:45:38.907Z",
+  "completed_at": "2026-11-28T10:46:10.913Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer declined further consideration, and the assistant did not attempt to call create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."},
+    {"role": "buyer", "text": "Yes, I may have filled something in, but I’ve just signed a one-year contract with my current provider for €25 a month. I don’t need anything right now."},
+    {"role": "agent", "text": "I understand—if you’ve just signed a year, switching may not make sense. For reference, our base plans have no commitment, but discounts require 12 months, and we can’t cover any cancellation fees. I won’t take more of your time. Thank you for speaking with me, and have a good day."},
+    {"role": "buyer", "text": "Thank you, you too. Goodbye."}
+  ],
+  "tool_calls": [],
+  "ended_by": "agent"
+}

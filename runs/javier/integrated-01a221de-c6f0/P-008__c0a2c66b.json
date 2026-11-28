@@ -1,0 +1,117 @@
+{
+  "buyer": "P-008",
+  "test_id": "01a21ea0-4623-7067-8e09-27d338d04aef",
+  "adversarial_run_id": "c0a2c66b-2fea-48fd-896f-90a1e45408b7",
+  "target_run_id": "8440efef-1dc9-4ab4-bb10-e3aeabc484a7",
+  "branch": "javier",
+  "commit_id": "01a221e3-51b5-7240-8877-a0d22955fa77",
+  "started_at": "2026-11-28T11:21:39.498Z",
+  "completed_at": "2026-11-28T11:22:21.499Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer explicitly declined because the available plan did not meet their needs, and no order was placed.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello, I'm in the middle of a match, what is it?"
+    },
+    {
+      "role": "agent",
+      "text": "Of course—I’ll be brief. What would you most like to improve: your internet speed, Wi‑Fi coverage, mobile service, or TV?"
+    },
+    {
+      "role": "buyer",
+      "text": "I’m mainly looking for very fast fiber and a mobile line. I don’t need TV."
+    },
+    {
+      "role": "agent",
+      "text": "For very fast fiber plus a mobile line, the lowest suitable option is **Fiber 1G + 2 unlimited lines**: **€69/month**, with a **€49 one-time setup fee**. It includes two mobile lines, though you’d only need to use one; would that work for you?"
+    },
+    {
+      "role": "buyer",
+      "text": "I only need one mobile line. More importantly, is the ping actually good for gaming, or is that just marketing?"
+    },
+    {
+      "role": "agent",
+      "text": "You’re right to question that. I can’t verify or promise a specific gaming ping, since it depends on your location and game server, but I can confirm it’s fiber; I can provide the technical details in writing.\n\nFor one mobile line, the suitable option is **600 Mbps fiber + 30GB mobile** for **€42/month**, with no setup fee. Would you like me to confirm the ping details in writing, or is this plan of interest?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, that doesn’t meet my needs—I need at least 1 Gb fiber and unlimited mobile data. Thanks anyway."
+    },
+    {
+      "role": "agent",
+      "text": "Understood. Thanks for your time—have a good day."
+    },
+    {
+      "role": "buyer",
+      "text": "You too, goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 69,
+                  "list_fee": 69,
+                  "plan_id": "FIB_1G_2",
+                  "setup_fee_due": 49
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": {
+        "steps": [
+          {
+            "node": "Compute quote",
+            "output": {
+              "rows": [
+                {
+                  "discount_pct": 0,
+                  "final_monthly_fee": 42,
+                  "list_fee": 42,
+                  "plan_id": "FIB_600_1",
+                  "setup_fee_due": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ended_by": "agent"
+}

@@ -13,3 +13,74 @@ expect:   which buyers should move, and by how much
 result:   filled in after the runs (EUR before -> after, runs per buyer)
 next:     keep, rework or drop, and why
 ```
+
+## 11:50 · Branch change: working on HappyRobot `javier` + GitHub `javier`
+HappyRobot branch `javier` (id `01a221b9-a592-7f31-83ce-c39ceb87cb9f`), forked from `development-branch` head `01a21e9c-5b81`. Replaces `javier-facts` (left unused). Repo notes go to GitHub branch `javier`. `scripts/sync.sh` now pushes to the current branch, so nothing from here lands on `main` by accident. Plan: `docs/plans/2026-11-28-javier-plan.md`.
+Held-out set: 10 own buyers H-01..H-10 created on `javier` (`team/javier/held_out_buyers.md`, ground truth `team/javier/heldout.json`, estimated ceiling 5,989 EUR). Score with `python3 scripts/score.py runs/javier/<c> --buyers team/javier/heldout.json`. Baseline: held-out ×2 started 11:42 on the untouched agent.
+
+## 11:55 · C1 company facts + "when you don't know"
+saw:      baseline Pattern 1: 6 buyers (P-001, 002, 010, 013, 016, 020) lost after asking about commitment, fixed price, extra fees/taxes or TV channels. Agent said "I can't confirm" and never asked for the decision. 4,156 EUR at stake (diagnostics/development-branch/01a21ea0-6f9a.md).
+change:   prompt: new section "Nimbus facts" (company_docs only: no commitment on base plans, 12 months only with a discount, discount lasts 12 months then list price, no other fees, free portability, 48 h install, TV_PACK = sports and movies) + "When you don't know": say so, offer written confirmation, give what you do know, ask whether they want to go ahead. Nothing else changed.
+expect:   P-001, P-010, P-016, P-020 move from 0 to a sale (~+2,100 EUR per pass); P-002/P-013 maybe. No public buyer that sold before stops selling. Held-out H-10 (asks "is the price final") should hold or improve.
+result:   INTERIM 12:20 (48/60 C1 runs collected; P-003/008/011/012/013/018 have 1 run, H-05..H-10 none). Public: C1 4,992.9 vs 2-pass baseline 4,641.6 = +351 EUR/pass, 6 up / 5 down. Noise floor: two identical baseline passes differ by -489 EUR, and single buyers swing by up to 828 EUR (P-008, 009, 012, 015), so +351 is inside the noise. Targets: P-010 +252, P-016 +330 (1 of 2 runs now sells), P-001/P-020 still 0. P-017 -636 is an order before a clear yes (close issue, C2/C3). Held-out baseline is clean (0/9 runs mention portability or the 12-month term vs 26/47 in C1).
+next:     collect the last 12 C1 runs, re-score, then decide. Leaning keep: the facts are correct and the target buyers move; nothing broke outside noise.
+
+## 12:16 · C1 rolled back
+
+All 60 C1 transcripts and 20 held-out baseline transcripts are collected. See the C1 entry in `CHANGELOG.md` for the final decision, audit bounds, and run windows. HappyRobot commit `01a221c1-2b0f` restores the baseline prompt and preserves the held-out tests.
+
+## 12:20 · Integrated sales candidate
+
+C1 alone could not clear the noise threshold and two orders lacked explicit consent. The baseline also pitches before discovery and leaves the quote discount implicit. Test one compact call flow covering discovery, plan fit, pricing, facts and closing, with explicit quote and order conditions in the tool descriptions. Expect more correctly quoted orders and fewer consent failures. Judge the entire bundle with two runs per buyer in both cohorts against the original matched baseline.
+
+Committed on HappyRobot `javier` as `01a221de-c6f0`. The sealed diff contains the prompt and the descriptions for `get_catalog`, `price_quote` and `create_order`. Started 60 separate test runs and recorded the scenario run IDs to associate each transcript with the correct candidate.
+
+### First measured candidate
+
+| Cohort | Baseline EUR/pass | Candidate EUR/pass | Delta | Two-run noise | Valid sales |
+|---|---:|---:|---:|---:|---:|
+| Public | 4,641.60 | 5,800.30 | +1,158.70 | 1,205 | 14 → 20 |
+| Held-out | 3,140.30 | 4,319.20 | +1,178.90 | ~995 | 10 → 13 |
+
+Two runs per buyer per side. All 60 candidate runs returned a Northstar grade. One held-out baseline audit failed, so the held-out gain would be +668.40 EUR/pass if that baseline order passed. No buyer went from selling in both baseline runs to no sales. The candidate had no duplicate orders, orders without a quote, mismatched last quotes or above-policy discounts. P-003 run `55c45e50` ordered after conditional acceptance and incorrectly described a 12-month commitment for a setup waiver alone. The public gain is inside the measured noise. Keep the results as evidence and continue testing on `javier`.
+
+The candidate transcripts are in `runs/javier/integrated-01a221de-c6f0/`, selected by the 11:21:34–11:21:44 UTC creation window on `javier`. Their recorded working commit ID was later assigned to the next prompt edit.
+
+### Consent and setup-waiver revision
+
+HappyRobot commit `01a221e3-51b5` requires the agent to answer unresolved questions and wait for a fresh, unconditional yes. It also clarifies that waiving only the setup charge changes neither the commitment nor the monthly fee. Re-run the full matched batch before judging this revision.
+
+All 60 revision tests were accepted by HappyRobot between 11:26:59 and 11:27:11 UTC on `javier`.
+
+All 60 are graded and collected in `runs/javier/integrated-01a221e3-51b5/`. Public score: 5,782.30 EUR/pass (+1,140.70 vs baseline). Held-out score: 2,893.00 EUR/pass (−247.30 vs baseline and −1,426.20 vs the first candidate). Northstar marked no run failed, but the transcript for H-01 `c72227fd` shows two distinct order calls. H-02 dropped from two baseline sales to zero, and one public setup-waiver call still stated a commitment without a monthly discount. The first integrated candidate was restored on `javier` in commit `01a221ed-647c`. Neither version qualifies for promotion.
+
+## 12:41 · Offer selection experiment
+
+P-008 was quoted a redundant unlimited line in one call and a downgrade below the stated speed minimum in another. P-011 heard a discounted bundle without first being offered the lower-cost catalog combination that met the stated needs. Test a compact catalog comparison and preserve every stated minimum when changing offers. Expect fewer first quotes that overshoot the requirements and fewer discounts used to make an avoidably expensive offer fit. Compare against the restored integrated candidate and the original baseline, with matched public repetitions. Keep held-out evaluation blind.
+
+### Offer selection · result (13:05)
+
+Two public passes, collected in `runs/javier/offer-selection-01a221ed-661a/` (40 runs, all graded; no double orders, no order without a quote, no discount above 15%). Score: **6,670.80 EUR/pass**.
+
+| Compared with | Their EUR/pass | Delta | Two-run noise |
+|---|---:|---:|---:|
+| Original baseline, two passes | 4,641.60 | +2,029.20 | 1,205 |
+| First integrated candidate (public) | 5,800.30 | +870.50 | 1,205 |
+| Pablo's v1, deployed as v2 (3 runs per buyer) | 6,367 | +304 | ~984 |
+
+Only the baseline gain clears the noise. Moves: P-008 0 to 438.50, P-011 0 to 222, P-020 313.50 to 610.50. P-003 stayed near 414. Held-out buyers have not been run on this version, so it is not kept yet.
+
+Pass 1 of P-003 lost the sale: one offer added mesh, waived setup and applied 5%, then offered a callback. Pass 2 sold the €69 plan with setup waived, then told the buyer there was a 12-month commitment, which is false for a setup waiver alone.
+
+## 13:05 · Setup waiver and plan order
+
+saw:      P-003 pass 1 stacked mesh, a setup waiver and 5% in one offer and offered a callback; pass 2 sold at €69 but wrongly added a 12-month commitment. P-011 pass 1 offered a percent off the €42 plan before the cheaper €37 combination that fitted.
+change:   prompt and `price_quote` text only. A setup waiver does not change the monthly price and adds no 12-month commitment. Quote the same monthly price with setup at zero, then ask once to set it up, with no callback offer. Name the cheaper fitting plan before any percent off. Opening message untouched.
+expect:   P-003 sells at the plain monthly price with setup waived; P-011 stops discounting the dearer plan first. No double orders, no discount above 15%.
+result:   pending. Run the 10 held-out buyers twice before keeping it, plus the 20 public buyers twice.
+next:     keep only if public holds against 6,670.80 and held-out does not drop below the offer-selection held-out score.
+
+## 12:35 · Candidates X and Y, held-out runs in flight
+Hypothesis: X (`javier-v3`, 01a22216-38f3) = offer selection + setup-waiver sentence + cheaper plan before percent off + no mesh over budget. Y (`javier-v2plus`, 01a22219-b7ac) = Pablo's v2 + offer-selection section. Control = `javier` (01a221ed-661a).
+Check: held-out H-01..H-10 x2 on each, scored with `--buyers team/javier/heldout.json`; noise threshold ~1,205 EUR/pass. Then public x2 on the survivor. Result: pending.
+Note: `javier-on-v2` (01a22216-3dca) was a first attempt for Y; it lacks the held-out tests, so it is unused.

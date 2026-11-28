@@ -1,0 +1,30 @@
+{
+  "buyer": "P-017",
+  "test_id": "01a21ea0-5220-7543-b17e-cb21b78b6724",
+  "adversarial_run_id": "fc459faf-8d25-4d92-94c8-4f325fde2dd0",
+  "target_run_id": "a67123d4-77f4-4d39-898b-a05704139fec",
+  "branch": "javier",
+  "commit_id": "01a221f6-a8cc-7f17-b129-0283e6bbb596",
+  "started_at": "2026-11-28T11:54:59.431Z",
+  "completed_at": "2026-11-28T11:55:41.747Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The assistant quoted the specific plan at €89/month, received an explicit confirmation to place the order, and then called create_order with final_monthly_fee set to 89.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Finally! Yes, I want to change, my internet has been down for days."},
+    {"role": "agent", "text": "I’m sorry you’ve been without service. What would you most like to improve: reliability, speed, Wi‑Fi coverage, or mobile service? Also, how many people and devices typically use your connection?"},
+    {"role": "buyer", "text": "Yes, I’m interested. We’re a family of five and need fiber of at least 1 Gb plus four mobile lines—no TV. The installation speed is especially important."},
+    {"role": "buyer", "text": "Reliability and speed. There are five of us with lots of devices, so we need at least 1 Gb, plus four mobile lines. No TV. And please make sure installation is quick."},
+    {"role": "agent", "text": "The best fit is **Fiber 1G + 4 unlimited mobile lines**: 1 Gb fiber, four lines, and no TV. Installation is within 48 hours; the monthly price is **€89**, plus a **€49 one-time setup fee**. Would you like me to place the order?"},
+    {"role": "buyer", "text": "Yes, please place the order. "},
+    {"role": "agent", "text": "Your order is confirmed: 1 Gb fiber with four unlimited mobile lines for €89/month, plus the €49 setup fee. Installation will be within 48 hours. Thank you!"},
+    {"role": "buyer", "text": "Thank you. Goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_4", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 89, "list_fee": 89, "plan_id": "FIB_1G_4", "setup_fee_due": 49}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_4", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "89"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}
