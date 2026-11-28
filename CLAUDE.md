@@ -2,6 +2,8 @@
 
 We coach the HappyRobot sales agent "Pablo" (workflow "Nimbus sales agent (baseline)") so it sells more to buyers it has never met. Hackathon day: 28 Nov 2026, last deploy 15:55, freeze 16:00.
 
+**The event ended at 16:00 on 28 Nov 2026 and the HappyRobot org is frozen.** This repo is now the record: start at `README.md` and `RETRO.md`. The rules below are the ones we worked under during the day; a session opened here now should not change anything in HappyRobot.
+
 Read before working: `WORKFLOW.md` (how the team works and who writes where), `docs/1-KNOWN.md` (facts and ids), `docs/2-PRINCIPLES.md` (what a euro is), `BOARD.md` (who is doing what now).
 
 ## At the start of every session

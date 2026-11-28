@@ -2,7 +2,16 @@
 
 _Kept by the repo steward. Last update: 2026-11-28 15:22 CET (steward run 5). Pushed to `main`. Sources: `team/*/journal.md`, `coach/{CHAMPION,LEDGER,BUDGET,PLAN}.md`, `CHANGELOG.md`, `prs/`, `runs/*/*/`, `git log` since 14:25._
 
-## Now (15:22)
+## Final state (frozen 16:00)
+_Written after the freeze from `CHANGELOG.md`, `coach/LEDGER.md` and the journals. The sections below this one are the steward's 15:22 snapshot, kept as written._
+
+- **Deployed and frozen:** `development-branch` merge 01a222a7-d599, deployment 01a222a7-f41b (15:56). Text = d7 + d8 + BlueWave line (d10) + voice paragraph (coach-10) + d11. No run of this text exists (`coach/CHAMPION.md`).
+- **Last hour:** d9 rejected 15:23 (-944 over 2 passes); d7 deployed 15:30 (+398, below threshold, decided on the control buyers); d8 deployed 15:40 (one pass); leaderboard read 3,012 for d7; rolled back to d1-on-offer 15:46; d10 15:50, coach-10 15:54 and d11 15:56 deployed unmeasured.
+- **Open and not resolved:** PR #2 (`pablo-v2`) and PR #14 (first d11, superseded by #15) left open; PR #10 and PR #12 (voice paragraph on older bases) not merged; no pr-reviewer report for PRs #5 to #15 except #10; Javier's `javier-x-*`, `javier-max*` and `javier-quote-guard` branches have no runs or journal entries in this repo; the cause of the 3,012 is read from 20 scorer runs, not reproduced.
+- **Members at the end:** Juan: d-line d1 to d11, benchmark and deploy decisions. Javier: offer-selection and the 10% hotfix, both deployed. Pablo: v1 (the one proven gain), then the coach's loop, gate, metrics and the voice changes.
+- **Why it ended here:** [RETRO.md](RETRO.md).
+
+## Snapshot at 15:22
 - **Deployed:** `development-branch` head 01a2223d-a48a = `d1-on-offer` (PR #6, 14:00), on top of the 10% hotfix and offer-selection (`coach/CHAMPION.md`). No deploy since 14:00. Measured: 6,519 EUR per pass over 3 passes (Juan, `team/juan/journal.md` 14:44), 6,441 pooled over 4 runs per buyer when the coach's 6,207 pass is added (`team/juan/journal.md` 15:12).
 - **Deadlines (`coach/PLAN.md`):** no new branch or test after 15:30; last deploy 15:55; freeze 16:00. Eight minutes left to start anything that needs passes.
 - **Candidates in flight:** `juan-d7-d1d2-facts` (pass 1 = 8,595, pass 2 and controls launched 15:20) and `juan-d9-deployed-v3answer` (pass 1 = 5,833, pass 2 and control pass 2 running). Nothing else is above the deployed text.

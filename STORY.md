@@ -1,8 +1,8 @@
 # The story of the day · Team 07
 
-_Kept by the repo steward for the final presentation. Last update 15:22._
+_Kept by the repo steward for the final presentation; steward's last update 15:22. The last 40 minutes and the final rows were added after the freeze from `CHANGELOG.md` and the journals. What it adds up to: [RETRO.md](RETRO.md)._
 
-## Three-minute demo script (draft, 15:22)
+## Three-minute demo script (draft written at 15:22, before the last five deploys; not updated)
 1. (0:00-0:30) The problem: a sales agent, Pablo, sells fibre plans to buyers it has never met. The starting agent earns 4,886 EUR per pass on the first pass and 5,796 averaged over two, of a ~11,776 ceiling (`runs/development-branch/01a21ea0-6f9a/`).
 2. (0:30-1:15) The loop: three members each take one failure pattern; the coach collects every branch's runs, scores them with our scorer and trusts a gain only above the noise. Show the noise honestly: the same text swings from ~4,900 to ~6,700 per pass and up to ~3,900 in the coach's backtest, so one pass proves nothing.
 3. (1:15-2:00) What it found and did: v1 (quote before order, smallest discount step) claimed +1,481, shrank to +571 and then +1,018 once the baseline had two passes: tell it as the loop correcting itself. Then the day moved under us: at 13:45 the market rules changed (cap 10%, price 49, a competitor); the team hotfixed the cap in minutes and the scorer now scores each run under the rules in force at its start. Deployed so far: v1, offer-selection, the 10% hotfix, and d1-on-offer (language lock, skip questions for decided buyers, nearest plan as cover). Show the rollback path and the revert policy.
@@ -45,6 +45,13 @@ _Kept by the repo steward for the final presentation. Last update 15:22._
 | 15:17 | `juan-d9-deployed-v3answer`, pass 1 | 5,833 | not read | 1 | -608 vs deployed 6,441; pass 2 partial pulls pooled to about -1,064; held-out control pass 1 3,351 vs reference 2,173.6 (mixed pass counts) |
 | 15:18 | `juan-d7-d1d2-facts` (d1 + d2 + cap + facts block), pass 1 | 8,595 | not read | 1 | +2,075 vs deployed, 8 buyers up, 0 down, close rate 75%: one pass, not a verdict; pass 2 (16 runs) and control launched 15:20 |
 
+| 15:23 | `juan-d9-deployed-v3answer`, 2 passes | 5,497 | 19 of 40 runs | 2 | -944 vs deployed 6,441, P(gain) 0.12: rejected; control 2,366 vs 2,174 |
+| 15:28 | `juan-d7-d1d2-facts`, 3 passes | 6,918 | 35 of 60 runs | 3 | passes 8,595 / 7,501 / 4,657; +398 vs deployed, below the 720 threshold; control 3,347 vs 2,174 |
+| 15:36 | `development-branch` = d7 (deployed 15:30), post-deploy pass | 7,141 | 11 of 20 | 1 | "keep"; the organizers' leaderboard read 3,012 for the same text at 15:32 |
+| 15:39 | `juan-d8-pass3-fixes` (d7 + four lines), 19 buyers | 6,553 | 10 of 19 | 1 | deployed 15:40 on this one pass |
+| 15:4x | `coach-8-voice-followup` on d7 | 6,073 | 10 of 20 | 1 | -845 vs d7 inside noise; symbols 55% to 0%, proactive close 0% to 100%; not deployed as measured |
+| 15:46 | `development-branch` rolled back to d1-on-offer | 6,519 (earlier runs) | | 3 | rollback after the leaderboard reading |
+| 15:50-15:56 | `development-branch` = d10, then coach-10, then d11 (frozen) | not measured | | 0 | three deploys in six minutes, no runs |
 ## Timeline
 - **10:25** · 20 baseline runs on the starting agent.
 - **11:00** · Facts, principles and research filed in `docs/`.
@@ -89,3 +96,13 @@ _Kept by the repo steward for the final presentation. Last update 15:22._
 - **15:1x** · Pablo's `pablo-v4-recommend` (recommend_plan tool): first workflow-lever experiment; works, no gain visible, not deployed.
 - **15:17-15:20** · d9 pass 1 -608; d5 and d6 at 3 passes (not better); d7 pass 1 8,595, the only candidate above the deployed text; Juan approved running d7 passes and controls at 15:20.
 - **Open at 15:22:** d7 pass 2 and 3 and its held-out control; d9 pass 2 and control; the decision to deploy anything by 15:55; pr-reviewer report and CHANGELOG evidence for the deployed text; PR #2 stale; Javier's status; the live-call content.
+- **15:22-15:23** · d9 finished 2 passes at 5,497 (-944): rejected, the deployed text stays. The "I don't have that detail on this call" line fired in 12 of 40 runs.
+- **15:25-15:30** · d7 after 2 passes looked +1,529; pass 3 came in at 4,657 and the gain fell to +398, below the threshold. Juan deployed it on the control buyers' result (3,347 vs 2,174), PR #7.
+- **15:32** · The organizers' leaderboard showed Team 07 at 3,012 EUR, 7 orders. Our post-deploy pass of the same text said 7,141 and "keep".
+- **15:40** · d8 (four lines for d7's pass-3 failures) deployed on one pass of 19 buyers, PR #8.
+- **15:44-15:46** · Scorer branch checked: its head is d7's merge, so the 3,012 is d7. **Rolled back** to d1-on-offer, PR #9. First read of the organizers' scored conversations.
+- **15:48-15:50** · Juan asked to bring d7 back with d1-on-offer's BlueWave line (d10, PR #11), against the session's recommendation; deployed with no runs.
+- **15:52** · Reading of the 20 scored runs of d7: 6 of 10 winnable losses on "I can't confirm X" plus the same close, 2 on BlueWave answered with "I can't verify", 2 invalid orders on "yes" plus a question.
+- **15:54** · Pablo merged the voice and follow-up paragraph on d10 (coach-10, PR #13), unmeasured. Juan's d11 (PR #14) was refused by a merge conflict with it.
+- **15:56** · d11 rebuilt on the new head and deployed (PR #15), one minute past the team's limit. **Frozen text: d7 + d8 + d10 + coach-10 + d11, never run as a whole.**
+- **16:1x** · After the event: `gate.py` gets `--preflight`, `--smoke` and tool-call guardrails; the coach gets a freeze clock and the "market update first" rule.

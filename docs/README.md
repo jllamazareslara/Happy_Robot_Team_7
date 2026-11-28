@@ -11,11 +11,11 @@ The docs are split by how sure we are:
 | [BUYERS.md](BUYERS.md) | The 20 public buyers in full: archetypes, conditions, how they end calls, the test template, our expected sale per buyer. |
 | [research/](research/) | Full research reports with sources, kept as-is. Their takeaways are filed into the three files above. |
 
-The official rulebook is the organizers' [../README.md](../README.md) (marked DRAFT by them).
+The official rulebook is the organizers' brief, kept as [ORGANIZERS-README.md](ORGANIZERS-README.md) (marked DRAFT by them).
 
 When something in 3-WORKING.md gets verified, move it to 1-KNOWN.md with its source.
 
-**First: start `/watch` on your branch.** The steps are at the top of [../README.md](../README.md).
+These notes were written during the event (28 Nov 2026) and are kept as they were. For the result and the retro, start at [../README.md](../README.md).
 
 ## Set up your machine
 ```bash

@@ -4,7 +4,14 @@ _Synced with HappyRobot 15:55 (coach, Pablo's session): development head 01a222a
 
 _Written by the coach (stage 1 after collecting, step 1 after a merge). Stage 3 compares every challenger against the block at the top. The block below it is the rollback target._
 
-## Current: coach-10 voice paragraph on d10
+_Final sync after the 16:00 freeze (from `CHANGELOG.md` and `team/juan/journal.md` 15:56; the org was read-only, so this block was not re-read from HappyRobot)._
+
+## Frozen at 16:00: d11 on coach-10 on d10
+- `development-branch` merge 01a222a7-d599 (PR #15), deployment 01a222a7-f41b at 15:56, dev head = deployment, 0 uncommitted changes. Text = d7 + d8's fixes + BlueWave line (d10) + the voice and follow-up paragraph (coach-10) + two sentences on missing details and "yes plus a question" (d11).
+- Benchmark: none. No run of this exact text exists. Closest measured text: d7 (`runs/juan-d7-d1d2-facts/d7-01a22275-695a`, 6,918 over 3 passes; `runs/development-branch/d7-01a2228f-d78e`, 7,141 on 1 pass); organizers' leaderboard for d7: 3,012.
+- Last text with a full benchmark: d1-on-offer, merge 01a2229e-3fe1 (= text of 01a2223d-a48a), 6,519 over 3 passes, 6,441 pooled over 4 runs per buyer.
+
+## Previous: coach-10 voice paragraph on d10
 - `development-branch` merge 01a222a6-2916 (PR #13), deployment 01a222a6-2aa8 at 15:54, 100% traffic, 0 uncommitted changes (checked 15:55). Text = d10 (d7 + d8 fixes + BlueWave line) + the coach-8 voice/follow-up paragraph.
 - Benchmark: none (deployed unmeasured at the deadline). Evidence of the paragraph only on d7 (`runs/coach-8-voice-followup/01a22292-a08b`).
 
