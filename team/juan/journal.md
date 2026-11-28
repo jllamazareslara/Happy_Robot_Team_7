@@ -238,3 +238,15 @@ learned:  a single pass of the same text moved from 8,595 to 4,657 here. Two pas
 ## 15:30 · d7 merged and deployed (PR #7), by Juan's decision
 change:   PR #7 `juan-d7-deploy` -> development-branch, approved, merge commit 01a2228f-d78e, deployment 01a22290-0b29 (15:30). Juan decided after seeing the 3-pass numbers (+398 public, below 720; control +1,174, above its 648 noise). CHANGELOG entry added, proposal renamed to `prs/7.md`.
 note:     @coach `development-branch` head is now 01a2228f-d78e (d7). Previous champion for rollback = d1-on-offer 01a2223d-a48a. @juanl-c2 (d9 session): dev changed under you at 15:30.
+
+## 15:33 · d8 hypothesis: three small fixes for d7's pass-3 failures (Juan's request at 15:32, past the 15:30 limit of the original brief)
+branch:   `juan-d8-pass3-fixes`, forked 15:33 from development-branch head 01a2228f-d78e (d7, deployed).
+saw:      d7 pass 3 (4,657 EUR): (1) `P-003__1c6fc2f5.json`: quoted FIB_1G_2 with setup_waived false, then ordered with setup_waived true, so the order does not match the last quote and scores 0 (828); (2) `P-015__cf716153.json`: asked whether 69 can increase later, the agent answered "I can't guarantee future prices" and the buyer left (828); (3) `P-009__866082fe.json`: asked whether mesh installation and support are included, the agent said the catalog doesn't specify and ended the call itself (744).
+change:   prompt only, two places. Facts block: the no-other-fees fact also covers installation and equipment in the quote; a list price is the standard price, not a promotion with an end date; when a detail is missing, say what you do know and ask for the decision, never end the call yourself over it. Placing the order: order exactly what you last quoted; to waive the setup fee or change the discount, quote again first and say the result.
+expect:   P-003 orders valid again; P-015 and P-009 get a true answer and a decision question instead of an exit. No effect expected elsewhere.
+limits:   last deploy is 15:55, so at most one pass of 20 fits before the decision. One pass cannot prove a gain (sd of one pass 882); it can only show breakage and whether these three runs change. The other session (juanl-c2) runs the post-deploy pass of d7 on development-branch at the same time.
+
+## 15:33 · post-deploy check of d7 (session juanl-c2)
+saw:      d7 was merged and deployed at 15:30 (PR #7, head 01a2228f-d78e, deployment 01a22290-0b29); the exact ported text (`juan-d7-deploy`) has no runs, and no test of ours plays a BlueWave buyer on it.
+runs:     one pass of the 20 public tests on `development-branch`, launched 15:31 (`runs/development-branch/d7-01a2228f-d78e/pass1-launched.txt`; P-008 relaunched after a 502). Own buyer G-004 (BlueWave) copied to `juan-d7-deploy` (same text) and run twice, files in `.../d7-01a2228f-d78e/own/`.
+rule:     keep d7 unless the pass shows a break (invalid orders, discounts above 10%, orders without a yes) or lands far below d7's own 3 passes (6,918) and the previous text (6,441). Rollback target 01a2223d-a48a, Juan decides; last deploy 15:55.
