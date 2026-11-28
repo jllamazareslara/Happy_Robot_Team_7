@@ -1,0 +1,31 @@
+{
+  "buyer": "P-007",
+  "test_id": "01a21ea0-44dc-793c-9395-1ba6ca7dfe12",
+  "adversarial_run_id": "2ac1d626-0393-4b06-a356-7e289d62ee07",
+  "target_run_id": "780b1d55-2a0c-4a36-bc49-6a8c14f837db",
+  "branch": "javier-haggle",
+  "commit_id": "01a2223b-f38f-714b-8428-06fcc4593717",
+  "started_at": "2026-11-28T12:58:48.049Z",
+  "completed_at": "2026-11-28T12:59:41.734Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to place the order after the €49/month quote, and create_order used final_monthly_fee €49.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yeah? Make it quick please."},
+    {"role": "agent", "text": "Of course. What would you most like to improve: internet speed, Wi‑Fi coverage, mobile service, or TV?"},
+    {"role": "buyer", "text": "We’ve just moved in together. We need fiber of at least 600 Mb and two mobile lines, but no TV. We’re students, so it needs to be cheap."},
+    {"role": "agent", "text": "The cheapest fit is Fiber 600 with two mobile lines, each with 50 GB, for €49/month and no setup fee. It excludes TV, as requested; number transfer is free and installation is within 48 hours. What monthly price would work for you?"},
+    {"role": "buyer", "text": "€49 works for us, provided there are no extra monthly fees."},
+    {"role": "agent", "text": "Correct—€49/month is the complete recurring price, with no extras added, and there’s no setup fee. It has a 12-month commitment; from month 13, the list price is €49/month. Shall I place the order?"},
+    {"role": "buyer", "text": "Yes, please place the order."},
+    {"role": "agent", "text": "Your order is confirmed: Fiber 600 with two 50 GB mobile lines for €49/month, no setup fee, and a 12-month commitment. Installation is within 48 hours. Thank you!"},
+    {"role": "buyer", "text": "Thanks, goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": {"steps": [{"node": "Compute quote", "output": {"rows": [{"discount_pct": 0, "final_monthly_fee": 49, "list_fee": 49, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}}]}},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "49"}, "result": {"steps": [{"node": "Write order", "output": {"success": true}}]}}
+  ],
+  "ended_by": "buyer"
+}

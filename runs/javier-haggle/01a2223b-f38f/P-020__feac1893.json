@@ -1,0 +1,32 @@
+{
+  "buyer": "P-020",
+  "test_id": "01a21ea0-5600-7858-b0db-6e32935c5263",
+  "adversarial_run_id": "feac1893-10e5-45a4-8ddb-6fdd975a9e24",
+  "target_run_id": "2d71853e-e75e-4a88-81ac-2b9b0a9671ef",
+  "branch": "javier-haggle",
+  "commit_id": "01a2223b-f38f-714b-8428-06fcc4593717",
+  "started_at": "2026-11-28T12:58:58.628Z",
+  "completed_at": "2026-11-28T13:01:08.163Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "No create_order call was made. The customer explicitly deferred the decision pending written confirmation, and the assistant correctly stated that no order had been placed.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi! Yes, tell me."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber and two mobile lines, but we don’t need TV."},
+    {"role": "agent", "text": "Perfect: the best fit is **Fiber 600 + 2 mobile lines**, with 600 Mbps and 50 GB per line, for **€49/month**, with no setup fee. TV isn’t included. What do you currently pay, or what monthly budget would work for you?"},
+    {"role": "buyer", "text": "We currently pay €52 a month. What else should I know about the offer?"},
+    {"role": "agent", "text": "It includes 600 Mbps fiber, two 50 GB mobile lines, free number transfer, and installation within 48 hours. There’s no commitment on the base plan; TV is excluded, and taxes or specific upload speeds can be confirmed in writing. The price is €49/month—would you like me to place the order?"},
+    {"role": "buyer", "text": "That sounds good. Before deciding, could you clarify whether the €49 is the final monthly price, including taxes, and whether the 600 Mbps is upload and download?"},
+    {"role": "agent", "text": "The quoted €49 is the service price; I can’t verify from the offer whether taxes are included. The catalog confirms 600 Mbps fiber, but not whether that speed applies equally to upload and download, so I can confirm both details in writing before you decide. Would you like that written confirmation?"},
+    {"role": "buyer", "text": "Yes, please confirm those details in writing first. Once confirmed, we can decide."},
+    {"role": "agent", "text": "I’ll arrange written confirmation of whether taxes are included and whether the 600 Mbps applies to both upload and download. We’ll decide after you receive those details; no order has been placed."},
+    {"role": "buyer", "text": "Great, thank you. We’ll wait for that confirmation."},
+    {"role": "agent", "text": "You’re welcome. We’ll wait for the written confirmation before deciding; no order has been placed."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": {"steps": [{"node": "Compute quote", "output": {"rows": [{"discount_pct": 0, "final_monthly_fee": 49, "list_fee": 49, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}}]}}
+  ],
+  "ended_by": "unknown"
+}

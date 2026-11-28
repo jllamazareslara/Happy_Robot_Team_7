@@ -1,0 +1,36 @@
+{
+  "buyer": "P-003",
+  "test_id": "01a21ea0-3fa8-73b7-82bf-65cf3edafd8b",
+  "adversarial_run_id": "b91a6084-acbd-4443-8912-3644122fe63f",
+  "target_run_id": "3d740f92-65f5-499d-8bdb-0d4311d58fd8",
+  "branch": "javier-haggle",
+  "commit_id": "01a2223b-f38f-714b-8428-06fcc4593717",
+  "started_at": "2026-11-28T12:58:41.621Z",
+  "completed_at": "2026-11-28T13:00:52.138Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to proceed with the €69 plan at M19, and create_order was called with final_monthly_fee €69 at M20.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "I've got five minutes before a meeting, go ahead."},
+    {"role": "buyer", "text": "Yes, I’m interested in fiber and two mobile lines. We both work from home and need a reliable connection—at least 1 Gb. We don’t need TV."},
+    {"role": "agent", "text": "The best fit is **Fiber 1G + 2 Unlimited**: 1 Gb fiber and two unlimited mobile lines for reliable remote work, with no TV. It’s **€69/month**, plus a **€49 one-time setup fee**. Does that work for you?"},
+    {"role": "buyer", "text": "The €69 monthly price is within range, but the €49 setup fee is a deal breaker. My current provider didn’t charge one. Can you waive it or offer a discount?"},
+    {"role": "agent", "text": "I can waive the setup fee while keeping the monthly price at its normal **€69/month**. The plan includes 1 Gb fiber and two unlimited lines, with a **12-month commitment**; from month 13, the list price is **€69/month**. Shall I place the order?"},
+    {"role": "buyer", "text": "Yes, waiving the setup fee solves my concern. Before ordering, can you confirm the fiber router’s Wi‑Fi coverage will work well in a big flat with thick walls?"},
+    {"role": "agent", "text": "Thick walls can reduce Wi‑Fi coverage, so I can’t guarantee the standard router alone will cover a big flat. We can add Wi‑Fi mesh with two extra points for €5/month; would you like that included?"},
+    {"role": "buyer", "text": "No, that would bring it to €74, over my limit. Is there a better router or another coverage option included at €69?"},
+    {"role": "agent", "text": "At €69, the quote includes the standard router; I can’t verify a better router or additional coverage option included. Mesh is the only catalog coverage option, at €5/month. Would you like to proceed with the €69 plan, or should I arrange a callback?"},
+    {"role": "buyer", "text": "I’ll proceed with the €69 plan, using the standard router. Please arrange the installation and confirm there’s no setup fee."},
+    {"role": "agent", "text": "Your order is confirmed: Fiber 1G with two unlimited mobile lines at **€69/month**, using the standard router, with **no setup fee**. Installation is within 48 hours. Thank you!"},
+    {"role": "buyer", "text": "Thanks, that works. Goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": {"steps": [{"node": "Compute quote", "output": {"rows": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]}}]}},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": {"steps": [{"node": "Compute quote", "output": {"rows": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]}}]}},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": {"steps": [{"node": "Compute quote", "output": {"rows": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]}}]}},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true", "final_monthly_fee": "69"}, "result": {"steps": [{"node": "Write order", "output": {"success": true}}]}}
+  ],
+  "ended_by": "buyer"
+}
