@@ -31,16 +31,19 @@ Goal: raise EUR from valid sales on buyers the agent has never met, proven by ou
 | B3 | **Batch runner:** a checklist the session follows to start N runs per test on a branch and wait for them (MCP only, no new dependencies) | One command or instruction runs 30 tests × 2 |
 | B4 | **Baseline on held-out:** held-out buyers × 2 on the untouched agent | Baseline EUR per pass for held-out recorded in the journal |
 
-## Changes to test (ranked by EUR at stake, one commit each)
+## Changes to test (we build the full agent ourselves)
+
+Decision (Javier, 11:55): no lanes. We build every lever on `javier` ourselves and compare against teammates at the end. We **read** teammates' runs (`runs/juan-discovery/`, `runs/pablo-pricing/`, their diagnostics/impact files) as extra evidence for what works, but don't wait on them or copy them unmeasured. Our edits can touch any section.
 
 | # | Change (lever) | Targets | At stake |
 |---|---|---|---|
-| C1 | **Facts + "when you don't know":** prompt section with company-docs facts (no commitment on base plans; 12 months only with a discount; discount lasts 12 months, then list price; free portability; no other fees; install in 48 h; TV_PACK = sports and movies). If asked something not covered: say so, offer written confirmation or a callback, and still ask for the decision | P-001, 010, 016, 020 (+ 002, 013 partly) | ~4,156 |
-| C2 | **Pricing discipline (tool descriptions):** `price_quote`: always pass `discount_pct` (0 unless a discount is justified, since empty means 15%); `create_order`: only after an explicit yes, with the exact `final_monthly_fee` of the last quote | P-018 (no quote), P-011, P-020, P-003 over-discounting | ~1,100 + margin on every sale |
-| C3 | **Close:** after the quote, ask for the decision in one line ("That's X a month. Shall I activate it now?") | buyers marked "ask" | medium |
-| C4 | **Right-fit plan:** never sell lines or speed nobody asked for; extras only on a stated need | P-008, P-003, P-015 | ~900 |
+| C1 | **Facts + "when you don't know"** (committed `01a221b9-a594`, runs in `runs/javier/01a221c1-2b0f/`) | P-001, 010, 016, 020 (+002, 013) | ~4,156 |
+| C2 | **Pricing discipline:** `price_quote` description (always pass `discount_pct`, 0 by default; smallest step only for a stated budget gap, with reason and 12-month commitment; waive setup only if it's the objection; quote before saying any price); `create_order` (exactly once, after a clear yes, same params and fee as the last quote); remove "around 50 euros" and "do whatever it takes / best possible price" | P-018, P-011, P-020, P-003, every sale's margin | ~1,100+ |
+| C3 | **Close:** after the quote, ask for the decision in one line; replace "don't pressure them for a yes"; one polite attempt then let go if there's no need | buyers needing the ask, P-005/P-019 | medium |
+| C4 | **Discovery:** who and why in turn 1, ≤3 sentences per turn, one merged needs question (usage, people/lines, TV, what they pay) before offering; replace "don't waste their time with questions / present best plan straight away" | P-001, 006, 007, 008, 009 (turn-limited buyers) | ~2,000 |
+| C5 | **Right-fit + extras:** never sell lines or speed not needed; attach an extra only for a stated need (MESH for coverage, TV_PACK for TV, LINE_* for extra people) | P-008, P-009, H-07, H-08 | ~900 |
 
-C3 and C4 brush against Juan's discovery work. Check `BOARD.md` before starting them.
+Order: C1 → C2 → C4 → C3 → C5, each measured on 20 public + 10 held-out × 2 before the next. Check teammates' results for the same lever first: if they show it works, take the insight and make our version.
 
 ## Timeline
 
@@ -59,3 +62,34 @@ C3 and C4 brush against Juan's discovery work. Check `BOARD.md` before starting 
 - Change only the prompt, initial message and tool descriptions. Never tool names or parameters, the model, the 20 public tests or `zz-scorer-public-…`.
 - No public buyer names, budgets or details in the prompt. Nothing that games the simulated buyer.
 - Facts come only from `company_docs`. If a fact isn't there (e.g. taxes, channel lists), the agent says it will confirm in writing, and never invents an answer.
+
+## Handoff · 11:58 (2026-11-28)
+
+**Goal:** win on EUR from valid sales with our own full agent on HappyRobot `javier`, measured on 20 public + 10 held-out buyers × 2. Last deploy 15:55 (team decision to merge).
+
+**Done**
+- Branches: HappyRobot `javier` `01a221b9-a592-7f31-83ce-c39ceb87cb9f`; GitHub `javier` (pushed, `origin/javier` @ `10cb2cb`+).
+- `scripts/sync.sh` pushes to the current branch (verified: pushed to origin/javier, main untouched).
+- `scripts/score.py --buyers team/javier/heldout.json` + scores `H-*.json` files (verified: dev baseline still 4886.2).
+- 10 held-out tests H-01..H-10 created on `javier` (ids in `team/javier/heldout.json`).
+- Held-out baseline ×2 ran ~10:42 UTC (untouched agent).
+- **C1 committed** (`01a221b9-a594`): "Nimbus facts" + "When you don't know" sections inserted above `## Phase 2`. 60 C1 runs launched 10:44–10:46 UTC (30 tests × 2); they carry commit `01a221c1-2b0f`.
+- Journal entries 11:50 (branch) and 11:55 (C1 hypothesis) in `team/javier/journal.md`.
+
+**In progress**
+- 6 background `run-collector` agents were writing: C1 runs → `runs/javier/01a221c1-2b0f/` (P-* and H-*), baseline held-out → `runs/javier/baseline-heldout/`. A new session can't see them: check those folders; if files are missing (expect 60 in C1, ~20 in baseline), re-run the collectors with the same folder rules (branch `javier` + commit prefix filter; baseline = commit `01a221b9-a594` AND completed_at < 10:43:35Z).
+
+**Next steps**
+1. Score: `python3 scripts/score.py runs/development-branch/01a21ea0-6f9a runs/javier/01a221c1-2b0f --buyers team/javier/heldout.json` (public paired) and `python3 scripts/score.py runs/javier/baseline-heldout runs/javier/01a221c1-2b0f --buyers team/javier/heldout.json` (held-out paired). Fill C1 `result:`/`next:` in the journal. Keep or `revert_commit`.
+2. Read teammates' runs/impact on `main` (`git fetch; git show origin/main:...`, `runs/pablo-pricing/`, `runs/juan-discovery/`) for evidence on C2/C4.
+3. C2 pricing → C4 discovery → C3 close → C5 right-fit (see table above). Each: journal hypothesis → `update_prompt`/`update_tool` on `javier` (Classic session; start a new one) → `commit_branch` → 30 tests × 2 → collect → score.
+4. `scripts/sync.sh "<msg>"` after each step (pushes to origin/javier).
+5. ~15:15: present best version to the team; merge/deploy only with the human's OK.
+
+**Gotchas found**
+- Runs execute the branch **working tree** and record the *pending* commit id: never edit while runs are in flight; the commit labeled C1 (`01a221b9-a594`) actually holds the **baseline** held-out runs, C1 runs are under `01a221c1-2b0f`.
+- `get_adversarial_tests` by testId needs `useCaseId` + `branchId`, otherwise "not found".
+- Test template: mode `whole_run`, env `development`, seed trigger `01a21e9c-5a29-7c7f-bf82-a0e18797676a`, model `gpt-5.6-luna`, opening "Hello? ... Who is this?", 14 msgs, 600 s.
+- Public baseline on main has only 1 run per buyer so far (Juan's repeat pass not yet collected; don't collect it ourselves into `runs/development-branch/`, it would collide).
+- `/watch` assumes one folder per commit; with the pending-commit quirk, brief collectors with explicit folders instead.
+- company_docs has no TV-channel or tax facts (Pablo confirmed): the agent must offer written confirmation, never invent.
