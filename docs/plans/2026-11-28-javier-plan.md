@@ -382,3 +382,29 @@ Clean on `javier` (matches `origin/javier`) except untracked `.DS_Store` files. 
 - company_docs: only "There are no other fees" on fees; nothing on taxes/VAT or TV channels; "no commitment" covers base plans only, not extras.
 - Max ~20 runs in flight (audit_failed risk); the platform lists only ~25 runs per test across branches, so collect promptly.
 - **Overlap (found 14:30):** Juan is running his own candidate B, `juan-d4-reassure` (d4, commit 01a2224a-f12c, public pass 1 launched 14:23, control ×2 on 8 tests). The coach backs Juan's version (coach journal 14:27). Treat our `javier-reassure` as a second phrasing of the same idea: compare both on P-002/P-010/P-013/P-016 and hand the coach the better one. Variant C (price that won't go up) is ours alone. Read `git show origin/main:team/juan/journal.md` for d4's text and results.
+
+## Handoff · ~14:35 CET (2026-11-28) · loss scan done, A side scored, B looks worse
+
+**Goal:** help pick what's on `development-branch` at the 15:10 decision. Deploy by 15:55, freeze at 16:00.
+
+**Done (verified)**
+- `team/javier/losses-main.md`: all 15 folders merged, 204 lost runs, 136,108 EUR, with a Patterns section. P-002 and P-013: 0 orders in 64 runs. Commits `f7e7d5e`, `f840bf0`, `4612f2f`.
+- `team/javier/a-side-d1.md`: A side = deployed d1-on-offer, 6,388.0 EUR per pass, 2 runs per buyer (`coach-4-d1-on-offer/01a22234-6931` + `development-branch/d1-on-offer-01a2223d-a48a`). It includes the can't-confirm baseline and the hedge counter script. Commit `411ec9c`.
+- Candidate B `javier-reassure` (`runs/javier-reassure/01a2224f-ccba`, 1 run per buyer): 4,801. Paired against A it's **−1,587**, 1 buyer up and 6 down, close rate 50% → 35%. P-002, P-013 and P-016 are still 0. Lost P-009, P-015, P-006 and P-004. Command: rebuild A as in `a-side-d1.md`, then `python3 scripts/score.py /tmp/hr-aside/A-d1 runs/javier-reassure/01a2224f-ccba`. Not written to any repo file yet: that folder and the journal's 14:21 entry belong to another session.
+- Ranking (current rules, after the 12:45Z market change): Juan d2 6,793 (1 run per buyer) ≈ deployed d1-on-offer 6,388 (2) > hotfix 5,329 (1) > javier-reassure 4,801 (1). Before the change: d1 on v1 7,096 (3 runs per buyer) was the best.
+
+**In progress:** nothing half-done in this session.
+
+**Next steps**
+1. Tell Juan and the coach: our B is −1,587 on one pass, so keep the deployed version unless `juan-d4-reassure` or d2 beats 6,388 by more than ~1,000 with 2+ runs per buyer.
+2. When Juan's pass 2 and the coach's 14:21 dev pass land on main, add their P-* files to A (recipe in `a-side-d1.md`) and re-score.
+3. Ask Javier: close stale HappyRobot PR #3 (`javier` → dev, already deployed through #4)? Ask what `javier-reassure-c` (01a22254-33f8) is.
+4. Two candidate B versions exist: `juan-d4-reassure` (the coach backs it) and `javier-reassure`. Don't build a third.
+
+**Gotchas found**
+- Scores before and after 12:45Z (13:45 CET market change: 10% cap, FIB_600_2 at €49) aren't comparable: the ceilings dropped.
+- `score.py` takes one folder per side. Combine A batches into a temp folder (`/tmp/hr-aside/A-d1`); `/tmp` is lost on reboot.
+- Never `git show` a whole teammate commit: the coach leaked held-out transcripts that way. Use `--stat` first, then exact paths.
+- A worker claimed "the 12-month term isn't in price_quote output". That's wrong: the discount policy requires 12 months.
+
+**git status:** clean on `javier` apart from untracked `.DS_Store` files.
