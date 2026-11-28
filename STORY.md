@@ -1,6 +1,6 @@
 # The story of the day · Team 07
 
-_Kept by the repo steward for the final presentation; steward's last update 15:22. The last 40 minutes and the final rows were added after the freeze from `CHANGELOG.md` and the journals. What it adds up to: [RETRO.md](RETRO.md)._
+_Kept by the repo steward for the final presentation; steward's last update 16:22. The last 40 minutes and the final rows were added after the freeze from `CHANGELOG.md` and the journals. What it adds up to: [RETRO.md](RETRO.md). The coach's own telling: [team/coach/story.md](team/coach/story.md). Live-call buyer script: [team/pablo/demo-roleplay-P-017.md](team/pablo/demo-roleplay-P-017.md)._
 
 ## Three-minute demo script (draft written at 15:22, before the last five deploys; not updated)
 1. (0:00-0:30) The problem: a sales agent, Pablo, sells fibre plans to buyers it has never met. The starting agent earns 4,886 EUR per pass on the first pass and 5,796 averaged over two, of a ~11,776 ceiling (`runs/development-branch/01a21ea0-6f9a/`).
