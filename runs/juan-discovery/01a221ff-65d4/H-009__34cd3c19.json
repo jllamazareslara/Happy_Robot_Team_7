@@ -1,0 +1,32 @@
+{
+  "buyer": "H-009",
+  "test_id": "01a221ea-0009-7dd5-8d0e-d6874f1174d2",
+  "adversarial_run_id": "34cd3c19-74fc-49a0-a52e-19a936391e02",
+  "target_run_id": "5f80d735-3d5f-4b06-98a4-e03009b09745",
+  "branch": "juan-discovery",
+  "commit_id": "01a22200-ae0d-742a-9394-a7e08d77e9ce",
+  "started_at": "2026-11-28T11:58:15.158Z",
+  "completed_at": "2026-11-28T11:59:08.502Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the 12-month commitment, €69 monthly price, €49 setup fee, and requested setup at M14. The subsequent create_order call used final_monthly_fee €69, matching the quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hello. I would like to hear the conditions first."},
+    {"role": "agent", "text": "Of course. How many people would use the internet at home, and would you mainly need it for work and video calls, gaming, or streaming?"},
+    {"role": "buyer", "text": "Two people would use it, mainly for work, video calls, and streaming. I need at least 1 Gb fiber and two mobile lines, without TV. Before anything, is there a commitment period, does the price increase after a year, and are there any fees besides the monthly price?"},
+    {"role": "agent", "text": "The 1 Gb plan with two unlimited mobile lines is €69 per month, with a one-time €49 setup fee. It has a 12-month commitment; after that, it returns to the normal list price, so there’s no automatic increase beyond that price. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "What exactly is the normal list price after the 12 months? Also, are there any other charges besides the €49 setup fee and €69 monthly price? My budget is at most €75 per month."},
+    {"role": "agent", "text": "The normal list price after 12 months is €69 per month—the same price quoted. There are no other charges shown besides the €49 one-time setup fee and €69 monthly fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "So, to confirm: the 12-month commitment, €69 per month indefinitely, and only a €49 one-time setup fee? If that’s correct, yes, please set it up."},
+    {"role": "agent", "text": "You’re all set with Fiber 1G + 2 Unlimited at €69 per month, plus the one-time €49 setup fee. Thank you!"},
+    {"role": "buyer", "text": "Thank you. Goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "69"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

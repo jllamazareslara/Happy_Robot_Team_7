@@ -35,3 +35,7 @@ result:   pass 1 of 3 launched 12:5x. A side = new development-branch: confirmat
 saw:      second full pass of the OLD baseline (development-branch text before PR #1, 12:38-12:47, runs/development-branch/01a21ea0-6f9a): with both passes the baseline is 5,796 EUR per pass (2 runs per buyer; first pass alone was 4,886). Pablo's v1 (3 runs per buyer) 6,367 vs that baseline: +571 per pass, 6 buyers up, 8 down, 6 tied. Noise from the baseline batches (sd of one pass 553; threshold 553 with 2 runs per side, 452 with 3).
 learned:  v1 is above the noise threshold only barely (+571 vs 553), not by the +1,481 in PR #1, because the first baseline pass was low. Wide pass-to-pass spread (4,886 to ~6,700 for the same text) means any claim needs 3+ passes on both sides. v1 is not worse than baseline, so no revert.
 next:     run confirmation passes on the NEW development-branch (v1) as A side for coach-3-facts-on-v1; compare coach-3 against those, not against the old baseline.
+
+## 13:1x · frozen branches, v1 confirmation pass 1
+change:   `coach/frozen_branches.txt` now lists `pablo-pricing-v1` (source of merged PR #1), and the coach's own `coach-1-facts` and `coach-2-quote` (rejected / cancelled). Did not create `pablo-pricing-v1-r2`: Pablo already has `pablo-v2` (id 01a22209-c6d2) cut from the new development-branch; he should note it in his journal and the CLAUDE.md branch table.
+runs:     confirmation pass 1 of the NEW development-branch (v1, commit 01a221fc-5618) launched 13:1x as A side for coach-3-facts-on-v1; coach-3 pass 1 (launched 12:55) being collected.
