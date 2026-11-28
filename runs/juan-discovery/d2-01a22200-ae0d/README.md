@@ -1,0 +1,1 @@
+Runs of d2 (agent commit 01a22200-ae0d = d1 + d2) on juan-discovery. The platform tags runs with the NEXT commit id, so the commit_id inside these files is not this folder's name; select by the launched-id lists.
