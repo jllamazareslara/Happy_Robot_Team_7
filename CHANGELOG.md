@@ -31,6 +31,12 @@ made by:  Juan's Claude session on `juan-d1-rules` (commit 01a22263-e896): d1 as
 evidence: d1 was the best measured text under the old rules (7,096, 3 runs per buyer); the question was whether it still beats the deployed d1-on-offer under the new rules
 result:   6,049 vs 6,519 EUR per pass (3 runs per buyer each side): -470, threshold 720; close rate 52% -> 48%; no discount above 10% · decision: rejected, deployed d1-on-offer stays (`team/juan/journal.md` 15:10)
 
+## d11 · 15:56 · deployed
+made by:  Juan's Claude improvement session on `juan-d11b-unknown-and-yes` (commit 01a222a7-4b09, forked from dev head 01a222a6-2916 = d10 + coach-10); PR #15, approved, merged and deployed by Juan's decision, merge commit 01a222a7-d599, deployment 01a222a7-f41b. PR #14 (same change on d10) was refused by a conflict with the coach-10 merge. Not a coach PR; no pr-reviewer report; no runs
+evidence: the organizers' scoring of d7 (`zz-scorer-public-20261128-143005`, 20 runs read read-only): 6 of 10 winnable losses were "I can't confirm X" followed by the same closing question with nothing else, even when the price fit the budget; 2 orders were invalid because the buyer said yes plus a question and the agent ordered in the same turn
+change:   prompt only, two sentences: after a missing detail, if the price already fits what they said they can pay, say so and remind them that without a discount there is no commitment; if a yes comes with a question, answer and ask again, never call create_order in the same turn as answering a question
+result:   **not measured.** Deployed at 15:56, one minute past the team's 15:55 limit and before the 16:00 freeze; dev head = deployment, published. Revert = redeploy 01a222a6-2916 (d10 + coach-10) or 01a2229e-3fe1 (d1-on-offer)
+
 ## d10 · 15:50 · deployed
 made by:  Juan's Claude improvement session on `juan-d10-d7-bluewave` (commit 01a222a1-0b3d); PR #11, approved, merged and deployed by Juan's decision, merge commit 01a222a1-b183, deployment 01a222a1-d22b. Not a coach PR; no pr-reviewer report; no runs of this exact text
 evidence: d7 measured 6,918 EUR per pass over 3 passes on our 20 public tests and 3,347 vs 2,174 on the control buyers, but 3,012 on the organizers' leaderboard, whose buyers mention the competitor BlueWave. The only difference Juan could act on before the 15:55 limit was the competitor line: d7 had a generic one, d1-on-offer named BlueWave
