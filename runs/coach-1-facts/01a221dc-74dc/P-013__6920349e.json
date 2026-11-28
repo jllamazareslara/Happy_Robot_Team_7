@@ -1,0 +1,28 @@
+{
+  "buyer": "P-013",
+  "test_id": "01a21ea0-4cb2-7556-b551-02fd8c26e1fd",
+  "adversarial_run_id": "6920349e-685f-4d72-8bee-c2436c36b37d",
+  "target_run_id": "2b192b65-b658-4198-94e0-45258f56f7ea",
+  "branch": "coach-1-facts",
+  "commit_id": "01a221dc-74dc-7701-b8f7-e3d0b5e62496",
+  "started_at": "2026-11-28T11:14:35.036Z",
+  "completed_at": "2026-11-28T11:15:16.872Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer declined to proceed, and no create_order call was made.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, sure, I have a few minutes."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber, two mobile lines, and a TV package. We currently have 500 Mb."},
+    {"role": "agent", "text": "Great. Our best fit is **Fiber 1G + 2 Unlimited**: 1,000 Mb, two mobile lines with unlimited data, and our reliable 100% fiber network. You can add the **TV package with sports and movies for €10/month**.\n\nThe plan is €69/month, plus €10 for TV. The €49 setup fee applies to 1 Gb plans, but I can waive it. A discount may also be available, with a 12-month commitment; afterward, the standard price applies. Installation takes 48 hours, and number portability is free.\n\nWould you like me to check the best available price?"},
+    {"role": "buyer", "text": "Do you have the series channels? We have them with our current provider."},
+    {"role": "agent", "text": "I can’t confirm the specific series-channel list. What I can confirm is that the TV package includes sports and movies, alongside 1 Gb fiber and two unlimited mobile lines. Would you like to go ahead with this offer?"},
+    {"role": "buyer", "text": "No, thanks. We need the series channels specifically, so I don’t want to proceed without confirming that."},
+    {"role": "agent", "text": "Understood. Thanks for your time, and have a good day."},
+    {"role": "buyer", "text": "You too, goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"}
+  ],
+  "ended_by": "agent"
+}

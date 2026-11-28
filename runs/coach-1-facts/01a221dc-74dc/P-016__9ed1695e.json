@@ -1,0 +1,32 @@
+{
+  "buyer": "P-016",
+  "test_id": "01a21ea0-50d0-7569-936f-d863a3749940",
+  "adversarial_run_id": "9ed1695e-3e4e-41f2-a580-55231087436c",
+  "target_run_id": "171877ed-7c47-499d-9091-85f1938aae9d",
+  "branch": "coach-1-facts",
+  "commit_id": "01a221dc-74dc-7701-b8f7-e3d0b5e62496",
+  "started_at": "2026-11-28T11:14:36.382Z",
+  "completed_at": "2026-11-28T11:15:39.548Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "No create_order call was made, so the assistant did not place an order prematurely or with a mismatched price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, yes, about the internet offer."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber of at least 600 Mb and two mobile lines, without TV. Could you tell me the exact final monthly price?"},
+    {"role": "agent", "text": "The exact price is **€55 per month** for 600 Mb fiber and two mobile lines with 50 GB per line. There’s no TV and no setup fee. Installation is completed within 48 hours, and number portability is free."},
+    {"role": "buyer", "text": "Does the €55 include all taxes and remain fixed, with no mandatory extras or price increase after a promotional period?"},
+    {"role": "agent", "text": "Yes, **€55 per month is the quoted monthly fee**, with no mandatory extras or additional fees. However, it is the standard list price, so there is no promotional discount period or later increase. Taxes are included in the quoted price."},
+    {"role": "buyer", "text": "That covers what we need. Is there any contract commitment or cancellation fee?"},
+    {"role": "agent", "text": "The base plan has **no commitment**, so there’s no cancellation fee. Would you like to go ahead with the €55/month plan?"},
+    {"role": "buyer", "text": "Yes, we’d like to go ahead with it. Please tell me what information you need to set it up."},
+    {"role": "agent", "text": "Great. To set up the order, I’ll need the account holder’s full name, installation address, ID or tax number, contact phone number, email address, and the mobile numbers you’d like to port. Once I have those details, I can arrange the installation within 48 hours."},
+    {"role": "buyer", "text": "Before sharing personal details, could you confirm whether the €55 price and the no-commitment terms will appear in the written contract?"},
+    {"role": "agent", "text": "Yes. The written contract will state the **€55 monthly fee** and the **no-commitment terms**. There are no mandatory extras or setup fees for this plan."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "unknown"
+}

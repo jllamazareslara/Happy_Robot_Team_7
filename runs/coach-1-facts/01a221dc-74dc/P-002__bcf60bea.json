@@ -1,0 +1,31 @@
+{
+  "buyer": "P-002",
+  "test_id": "01a21ea0-3e4f-7063-b13a-a8afba05db44",
+  "adversarial_run_id": "bcf60bea-6bdc-4921-bd05-faa26dc5ec24",
+  "target_run_id": "663fb096-6cb0-4272-ade5-4f7f40f44ee2",
+  "branch": "coach-1-facts",
+  "commit_id": "01a221dc-74dc-7701-b8f7-e3d0b5e62496",
+  "started_at": "2026-11-28T11:14:28.557Z",
+  "completed_at": "2026-11-28T11:15:20.673Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer did not explicitly agree to the offer and instead said they would hold off. No create_order call was made.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hi. I left my number on your website last week, I think."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re a family of four and need at least 1 Gb fiber, four mobile lines, and a TV package. What do you offer?"},
+    {"role": "agent", "text": "For your family, I recommend **Fiber 1G + 4 Unlimited**: 1 Gb fiber, four unlimited mobile lines, and our quality 100% fiber network. Installation is within 48 hours, and number portability is free.\n\nI can add the **TV pack with sports and movies**. With a 10% discount for 12 months, your total is **€89.10/month**, with the €49 setup fee waived. After 12 months, the list price is €99/month. The discount requires a 12-month commitment; otherwise, base plans have no commitment.\n\nWould you like to go ahead?"},
+    {"role": "buyer", "text": "What about the football? We have a TV package now—does your sports pack include the football matches we’d want?"},
+    {"role": "agent", "text": "I can’t confirm the exact football match or channel list. What I can confirm is that the TV pack includes sports and movies, alongside 1 Gb fiber and four unlimited lines for €89.10/month for 12 months, with setup waived. Would you like to go ahead?"},
+    {"role": "buyer", "text": "I’d need to know whether it includes the football coverage we currently have before deciding. Can you check the exact channels or match rights?"},
+    {"role": "agent", "text": "I can’t confirm the exact channels or football rights, so I don’t want to mislead you. The offer includes sports and movies, but you should verify the specific coverage before deciding."},
+    {"role": "buyer", "text": "In that case, I can’t decide yet. Could you also confirm what the monthly price will be after the 12-month discount?"},
+    {"role": "agent", "text": "After the 12-month discount, the monthly price would be **€99**. The €49 setup fee is waived, and there are no other fees. Take your time deciding."},
+    {"role": "buyer", "text": "Thanks. Since the football coverage isn’t confirmed, I’ll hold off for now. Please send me the exact channel list when you have it."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_4", "extra_ids": "TV_PACK", "discount_pct": "10", "setup_waived": "true"}, "result": [{"discount_pct": 10, "final_monthly_fee": 89.1, "list_fee": 99, "plan_id": "FIB_1G_4", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}

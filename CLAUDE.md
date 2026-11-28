@@ -16,11 +16,11 @@ Do these before anything else, without waiting to be asked:
 | Member | Branch | Topic |
 |---|---|---|
 | Juan | `juan-discovery` | Ask needs and budget before offering (baseline pattern 2) |
-| Javier | `javier-facts` | Answer the company questions the agent can't (pattern 1) |
+| Javier | `javier` | Javier's working branch (`javier-facts` is unused: the coach skips it) |
 | Pablo | `pablo-pricing` | Pricing, discounts and closing (patterns 3 and 4) |
 | Coach | `coach-<n>-<idea>` | Integrates the best idea from the three, measures it, opens the PR into `development-branch` |
 
-There's also a branch called `javier`, not in the table: ask Javier before using it. Each member's journal (`team/<member>/journal.md`) has the branch id and the latest state. To start a new topic, fork a new branch from `development-branch` and update this table and your journal.
+Each member's journal (`team/<member>/journal.md`) has the branch id and the latest state. To start a new topic, fork a new branch from `development-branch` and update this table and your journal.
 
 ## Where things are
 | Need | Look in |

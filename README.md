@@ -2,7 +2,7 @@
 
 ## Team 07: how we work (read this first)
 
-1. **Each member works on their own HappyRobot branch:** Juan `juan-discovery`, Javier `javier-facts`, Pablo `pablo-pricing`. Change the agent there and run the tests there.
+1. **Each member works on their own HappyRobot branch:** Juan `juan-discovery`, Javier `javier`, Pablo `pablo-pricing`. Change the agent there and run the tests there.
 2. **The coach** (one session, `/loop 20m /coach`, see [coach/CLAUDE.md](coach/CLAUDE.md)) reads the tests of all three branches, rewrites the best idea in general terms on a `coach-*` branch, measures it (3 runs per buyer) and opens a pull request into `development-branch`.
 3. **The PR reviewer** writes a confidence report and the three of us get a GitHub issue. **We approve the PR in HappyRobot**; only then does the coach merge and deploy to dev.
 4. **The steward** (cloud, hourly) keeps [BOARD.md](BOARD.md), [insights/LEARNINGS.md](insights/LEARNINGS.md) and [STORY.md](STORY.md) for the final presentation.

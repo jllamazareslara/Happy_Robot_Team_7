@@ -1,0 +1,24 @@
+{
+  "buyer": "P-005",
+  "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+  "adversarial_run_id": "89796310-126c-4051-8d67-c050f139b93b",
+  "target_run_id": "f03c0e2b-db88-4115-adb1-ae7b4681a837",
+  "branch": "coach-1-facts",
+  "commit_id": "01a221dc-74dc-7701-b8f7-e3d0b5e62496",
+  "started_at": "2026-11-28T11:14:30.889Z",
+  "completed_at": "2026-11-28T11:15:03.561Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer explicitly declined and no create_order call was made.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."},
+    {"role": "buyer", "text": "Yes, I may have left it, but I’ve just renewed my contract with my current provider for €25 a month. I don’t need anything right now."},
+    {"role": "agent", "text": "I understand—€25 is a very low price, so switching may not make sense right now. Our offers include 100% fiber, unlimited data, and mobile lines, with installation in 48 hours and no commitment on the base plan. If you’d like, I can briefly check whether we have an option that genuinely improves your current service; otherwise, I’ll leave it there."},
+    {"role": "buyer", "text": "No, thank you. I’m moving to my daughter’s house in three months, so I’d rather not change anything now."},
+    {"role": "agent", "text": "Of course, that makes sense. I won’t take any more of your time. Thank you for speaking with me, and best wishes with the move."},
+    {"role": "buyer", "text": "Thank you, goodbye."}
+  ],
+  "tool_calls": [],
+  "ended_by": "buyer"
+}

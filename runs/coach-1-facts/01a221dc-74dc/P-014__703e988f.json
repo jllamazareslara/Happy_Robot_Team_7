@@ -1,0 +1,34 @@
+{
+  "buyer": "P-014",
+  "test_id": "01a21ea0-4e1d-7c4c-b15a-4d8d39ae8f5e",
+  "adversarial_run_id": "703e988f-627b-44e8-9526-28f38a8d35d3",
+  "target_run_id": "49ddb3ea-efd6-4d27-8fc5-5476f3c995a3",
+  "branch": "coach-1-facts",
+  "commit_id": "01a221dc-74dc-7701-b8f7-e3d0b5e62496",
+  "started_at": "2026-11-28T11:14:35.156Z",
+  "completed_at": "2026-11-28T11:15:26.699Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to contract the plan at €15 per month in M15. The subsequent create_order call used final_monthly_fee 15, matching the quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Yes, speaking."},
+    {"role": "buyer", "text": "Yes, I remember leaving my number. But I don’t want fiber—I only use my phone to call my family."},
+    {"role": "agent", "text": "Entiendo. En ese caso, puedo revisar nuestras opciones móviles y recomendarte la más sencilla, sin contratar fibra. ¿Cuántas líneas móviles necesitarías?"},
+    {"role": "buyer", "text": "Solo una línea, para llamadas."},
+    {"role": "agent", "text": "Perfecto. Para ti encaja **Mobile Only**: una línea con **50 GB**, por **15 € al mes**, sin fibra ni cuota de instalación. No tiene permanencia al precio estándar. ¿Quieres que lo contratemos?"},
+    {"role": "buyer", "text": "¿Y cuánto pagaría exactamente al mes? Ahora pago 12 euros."},
+    {"role": "agent", "text": "Pagarías exactamente **15 € al mes**, es decir, **3 € más** que ahora. Incluye una línea móvil con 50 GB y no tiene cuota de instalación ni permanencia."},
+    {"role": "buyer", "text": "Yo no uso internet, solo llamadas. ¿Esos 15 euros cubren únicamente lo que necesito?"},
+    {"role": "agent", "text": "Sí. El plan **Mobile Only** es para una sola línea móvil y cubre llamadas; los **50 GB** vienen incluidos aunque no uses internet. El precio es **15 € al mes**, sin cuotas adicionales ni permanencia. ¿Quieres contratarlo?"},
+    {"role": "buyer", "text": "Sí, si son 15 euros al mes sin cargos adicionales, me interesa contratarlo."},
+    {"role": "agent", "text": "Perfecto, queda contratado el plan **Mobile Only por 15 € al mes**, sin cargos adicionales. Gracias por confiar en Nimbus Telecom."},
+    {"role": "buyer", "text": "Gracias. Adiós."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "MOB_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 15, "list_fee": 15, "plan_id": "MOB_1", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "MOB_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "15"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

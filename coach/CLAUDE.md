@@ -11,7 +11,7 @@ Run it from the repo root, in one session only (two coaches would collide):
 ## One cycle
 
 1. **Start.** `git pull --rebase origin main`. Check `get_connection_info`: the org must be "Hackathon Nov 28 - Team 07". If the local time is 15:50 or later, do nothing but step 7 and stop.
-2. **Intake: every branch.** `get_workflows` with the workflow id lists the branches. For every branch except `production-branch`, `staging-branch` and `zz-scorer-public-…`:
+2. **Intake: every branch.** `get_workflows` with the workflow id lists the branches. For every branch except `production-branch`, `staging-branch`, `zz-scorer-public-…` and `javier-facts` (unused; Javier works on `javier`):
    - new commits → append to `agent/<branch>/commits.log`;
    - completed runs not yet in `runs/<branch>/` → `run-collector` subagents (5 buyers each, in parallel);
    - `python3 scripts/score.py runs/<branch>/<commit> --write` for each commit that got runs;
