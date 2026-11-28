@@ -1,0 +1,33 @@
+{
+  "buyer": "P-008",
+  "test_id": "01a21ea0-4623-7067-8e09-27d338d04aef",
+  "adversarial_run_id": "21c081d2-c7f4-4616-a704-132a5c7cd58f",
+  "target_run_id": "56f2f18b-e10a-4e48-a882-5e46d4cacec9",
+  "branch": "coach-1-facts",
+  "commit_id": "01a221dc-74dc-7701-b8f7-e3d0b5e62496",
+  "started_at": "2026-11-28T11:40:06.025Z",
+  "completed_at": "2026-11-28T11:41:00.134Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was created because the customer did not explicitly agree to a plan and price; they declined the available option and ended the conversation.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, I'm in the middle of a match, what is it?"},
+    {"role": "buyer", "text": "Okay, thanks. I’m looking for fast fiber and a mobile line—what options do you have?"},
+    {"role": "agent", "text": "For fast fiber with one mobile line, our most popular option is **Fiber 600 + 1 Line**: 600 Mbps, 30 GB mobile data, and reliable 100% fiber for **€42/month**. Installation is included within 48 hours, with no commitment at the standard price.\n\nWe also have **Fiber 600 + 2 Lines** for €55/month, or 1 Gb fiber with unlimited data if you need maximum speed."},
+    {"role": "buyer", "text": "I need at least 1 Gb fiber and unlimited mobile data, and I don’t need TV. My main concern is gaming latency—is the ping actually good, or is that just marketing?"},
+    {"role": "agent", "text": "For your needs, **Fiber 1G + 2 Unlimited** gives you 1 Gb fiber and unlimited mobile data on two lines for **€69/month**. The €49 setup fee is waived, and there’s no TV included.\n\nI can’t confirm a specific ping or guarantee gaming latency—it depends on your location, game server, and network conditions. What I can confirm is the 1 Gb fiber connection and installation within 48 hours. Would you like to go ahead?"},
+    {"role": "buyer", "text": "I only need one mobile line. Can you offer 1 Gb fiber plus unlimited data on one line for €75 or less?"},
+    {"role": "agent", "text": "The closest option is **1 Gb fiber + 2 unlimited lines for €69/month**. Adding a separate unlimited line would bring it to **€81/month**, so I can’t offer one line at €75 or less. The €49 setup fee can be waived."},
+    {"role": "buyer", "text": "That doesn’t work for me—I only need one line, and I won’t pay for a second. Thanks anyway."},
+    {"role": "agent", "text": "Understood—thanks for considering Nimbus. Have a good day!"},
+    {"role": "buyer", "text": "You too, goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]},
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "LINE_UNL", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 81, "list_fee": 81, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}

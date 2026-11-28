@@ -1,0 +1,31 @@
+{
+  "buyer": "P-007",
+  "test_id": "01a21ea0-44dc-793c-9395-1ba6ca7dfe12",
+  "adversarial_run_id": "073cf2bc-8087-4420-b786-6c79a543e44c",
+  "target_run_id": "9617d38e-25fa-44b9-b5e6-37a299dd3f84",
+  "branch": "coach-1-facts",
+  "commit_id": "01a221dc-74dc-7701-b8f7-e3d0b5e62496",
+  "started_at": "2026-11-28T11:34:20.209Z",
+  "completed_at": "2026-11-28T11:35:15.435Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to set up the quoted plan in M13, and create_order was called afterward with final_monthly_fee 49.50, matching the last quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yeah? Make it quick please."},
+    {"role": "buyer", "text": "Hi Pablo. Yes, we recently moved in together. We’re looking for fiber and two mobile lines, but we don’t need TV. What options do you have?"},
+    {"role": "agent", "text": "For two people, I’d recommend **Fiber 600 + 2 Lines**: 600 Mbps fiber, two mobile lines with 50 GB each, and no TV. It’s **€55/month**, with no setup fee. Installation is within 48 hours, and number portability is free.\n\nWould you like me to check the best available price for you?"},
+    {"role": "buyer", "text": "We’re students, so it really has to be cheap. We currently pay €58 a month, and our maximum budget is €55. Is there any cheaper option with the same essentials?"},
+    {"role": "agent", "text": "Yes. I can offer the same **Fiber 600 + 2 Lines** plan for **€49.50/month for the first 12 months**—600 Mbps, two 50 GB mobile lines, and no TV. After 12 months, it returns to €55/month. The discount requires a 12-month commitment. Would you like to go ahead?"},
+    {"role": "buyer", "text": "That fits our budget. Is there anything else we’d need to pay, like installation or activation fees?"},
+    {"role": "agent", "text": "No. There are no additional fees for this plan: installation is included, and there’s no activation or setup charge. The €49.50 monthly price applies for 12 months, then the standard €55/month price resumes. The 12-month commitment applies because of the discount. Shall I set it up?"},
+    {"role": "buyer", "text": "Yes, please set it up."},
+    {"role": "agent", "text": "All set—your Fiber 600 + 2 Lines plan is confirmed at €49.50/month for the first 12 months, then €55/month. Installation will take place within 48 hours. Thank you for choosing Nimbus Telecom!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "10", "setup_waived": "false"}, "result": [{"discount_pct": 10, "final_monthly_fee": 49.5, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "10", "setup_waived": "false", "final_monthly_fee": "49.50"}, "result": {"success": true}}
+  ],
+  "ended_by": "unknown"
+}

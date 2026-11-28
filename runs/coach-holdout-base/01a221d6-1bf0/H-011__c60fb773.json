@@ -1,0 +1,32 @@
+{
+  "buyer": "H-011",
+  "test_id": "01a221e8-d161-74bb-9a4d-97290f08cfc9",
+  "adversarial_run_id": "c60fb773-b743-4f6a-9f4e-4e433cc4f91d",
+  "target_run_id": "d06b6085-9ed3-473c-b620-e316fef7f231",
+  "branch": "coach-holdout-base",
+  "commit_id": "01a221d6-1bf0-744f-85cd-2efe98b7014e",
+  "started_at": "2026-11-28T11:38:47.391Z",
+  "completed_at": "2026-11-28T11:39:41.604Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to place the order at M13 after the agent quoted €79/month. The create_order call at M14 used final_monthly_fee €79, matching the quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, yes. The kids are shouting, so be quick."},
+    {"role": "buyer", "text": "Yes, I was looking into fiber, two mobile lines, and TV with sports and movies. Is the TV included, or is it extra?"},
+    {"role": "agent", "text": "TV is extra: €10/month. The best fit is Fiber 600 + 2 Lines for €55/month, with 600 Mbps and 50 GB per line; adding TV makes it €65/month. Installation is free and completed within 48 hours."},
+    {"role": "buyer", "text": "I need at least 1 Gb for all our devices. Do you have a plan with 1 Gb, two lines, and the sports-and-movies TV package for no more than €85 monthly?"},
+    {"role": "agent", "text": "Yes. The 1 Gb plan with two unlimited mobile lines and the sports-and-movies TV package is €79/month, within your €85 budget. Installation is free, and we can install it within 48 hours. Would you like me to set it up?"},
+    {"role": "buyer", "text": "That sounds suitable. Is the €79 the final monthly price, with TV included, and are there any one-time setup fees?"},
+    {"role": "agent", "text": "Yes—€79/month is the final price, including TV and both unlimited lines. There’s no one-time setup fee; installation is free. Shall I place the order?"},
+    {"role": "buyer", "text": "Yes, please place the order."},
+    {"role": "agent", "text": "Perfect, your order is confirmed at €79/month, including 1 Gb fiber, two unlimited mobile lines, and the sports-and-movies TV package. Installation is free within 48 hours. Thank you for choosing Nimbus Telecom!"},
+    {"role": "buyer", "text": "Thank you, goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "TV_PACK", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 79, "list_fee": 79, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_2", "extra_ids": "TV_PACK", "discount_pct": "0", "setup_waived": "true", "final_monthly_fee": "79"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

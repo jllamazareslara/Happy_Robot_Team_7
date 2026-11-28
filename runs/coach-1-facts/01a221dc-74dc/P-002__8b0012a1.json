@@ -1,0 +1,28 @@
+{
+  "buyer": "P-002",
+  "test_id": "01a21ea0-3e4f-7063-b13a-a8afba05db44",
+  "adversarial_run_id": "8b0012a1-269c-4255-adb3-8ca20a761464",
+  "target_run_id": "44bca08a-e2e4-4878-adc8-cc41f555ad93",
+  "branch": "coach-1-facts",
+  "commit_id": "01a221dc-74dc-7701-b8f7-e3d0b5e62496",
+  "started_at": "2026-11-28T11:39:16.687Z",
+  "completed_at": "2026-11-28T11:40:11.403Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "No create_order call was made. The customer never explicitly agreed and stated they were not ready to proceed.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hi. I left my number on your website last week, I think."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re a family of four, and we’re looking for fast fiber, four mobile lines, and a TV package. What do you offer?"},
+    {"role": "agent", "text": "For your family, I recommend **Fiber 1G + 4 Unlimited**: 1 Gb fiber, four unlimited mobile lines, and our TV pack with sports and movies. Installation is within 48 hours, and number portability is free.\n\nWith the TV pack, it’s **€99 per month**, with no setup fee when waived. There’s no commitment at the base price. Would you like to go ahead?"},
+    {"role": "buyer", "text": "Before deciding, what exactly does the sports pack include—particularly the football? We currently have a TV package and don’t want to lose the matches."},
+    {"role": "agent", "text": "I can’t confirm the specific football channels or matches included. What I can confirm is that the TV pack includes sports and movies, alongside 1 Gb fiber and four unlimited mobile lines for €99/month, with installation in 48 hours and no setup fee.\n\nWould you like to go ahead with this offer?"},
+    {"role": "buyer", "text": "If you can’t confirm the football coverage, I’m not ready to proceed. Could you check which football channels and competitions are included?"},
+    {"role": "agent", "text": "I’m sorry, but I can’t confirm the specific football channels or competitions included. I understand that’s important, so it’s best not to proceed until you have that information."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_4", "extra_ids": "TV_PACK", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 99, "list_fee": 99, "plan_id": "FIB_1G_4", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "unknown"
+}
