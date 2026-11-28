@@ -45,3 +45,19 @@ saw:      `get_commit_history` reports 1 uncommitted change on `pablo-pricing`; 
 effect:   the 40 v1 runs record snapshot commit `01a221c1-5ec0-…` (not my commit `01a221bf-de54`), so they may have run on gpt-6-luna. Their result mixes two changes: v1 text plus possibly a stronger model. The README doesn't list the model among the things we may change.
 decision: (human) keep and score these runs, labelled "possibly gpt-6-luna", then revert the model to gpt-5.6-luna and rerun on the clean commit for the real v1 number.
 team:     if anyone changed the model on purpose, say so in your journal. Drafts are shared per branch, so an edit from another session lands on whoever's branch is open.
+
+## 12:20 · v1 result (40 runs, snapshot 01a221c1-5ec0, possibly gpt-6-luna)
+result:   4910.0 EUR/pass vs baseline 4886.2 → +23.8, far inside the ~1,200 EUR noise floor Juan measured. Verdict: not confirmable (impact: `impact/pablo-pricing__01a221bf-de54.md`, diagnosis: `diagnostics/pablo-pricing/01a221c1-5ec0.md`).
+          17/40 valid sales, 13 of 20 buyers with at least one (baseline: 8 of 20).
+what v1 fixed (mechanics hold):
+          - discount_pct explicit in 40/40 runs; all 21 orders match their last quote; 0 double orders; 0 orders without a quote (P-018 2/2 valid, +504).
+          - all 4 discounted quotes stated reason + 12-month commitment + month-13 list price; setup waived only after a stated setup objection.
+          - P-020 sold at 5% (the smallest step) with full disclosure; P-009 and P-016 now sell.
+what hides the gain: 7 of 40 runs came back `audit_failed` (platform, no Northstar grade) and score 0. All 7 started within 6 s of each other (10:46:11–17 UTC), so it looks like load on the grader. They hold 2,689 EUR/pass; 3 are complete correct orders (P-015, P-016, P-017: +1,302/pass). Excluding them: 6,958 EUR/pass (+2,072), but then several buyers rest on 1 run.
+what v1 got wrong (agent, not platform):
+          1. P-003: create_order fired on "please confirm the total is 69" (a question, not a yes). Northstar failed it (−414/pass).
+          2. Ladder has no "does the list price already fit?" check: P-011 got 15% when list 37 fit 38; P-008 got 10% when 69 fit 75 (~890 EUR/pass across both).
+          3. P-008: added LINE_UNL to a plan that already includes unlimited lines (81 instead of 69), lost 877.
+biggest general failure left (closing, my lane): after "I can't confirm X" (channels, VAT, upload speed) the agent asks "proceed, or would you prefer not to continue?", handing the buyer the exit. 6 runs, ~2,683 EUR/pass (P-002, P-010, P-012, P-013). Not a v1 regression: the baseline lost these too.
+next:     (a) clear the uncommitted model change and rerun v1 3× per buyer on the clean commit (team threshold), to get the real v1 number;
+          (b) then v2, one closing family: never offer the exit after an unknown (say what is confirmed, ask for the decision), treat "confirm X" / questions as not-yet-yes, check list price against the stated budget before any discount, never add an extra the plan already includes.
