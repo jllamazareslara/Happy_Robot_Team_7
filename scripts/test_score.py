@@ -37,6 +37,35 @@ class GradeCrossCheck(unittest.TestCase):
         self.assertFalse(r["valid"])
         self.assertIn("order_not_last_quote", r["why"])
 
+    def test_quote_after_order_does_not_count(self):
+        r = score.score_run(run([ORDER, QUOTE]))
+        self.assertFalse(r["valid"])
+        self.assertIn("no_quote", r["why"])
+
+    def test_quote_without_returned_fee_does_not_count(self):
+        for result in (None, {"final_monthly_fee": "NaN"}):
+            with self.subTest(result=result):
+                r = score.score_run(run([QUOTE, dict(QUOTE, result=result), ORDER]))
+                self.assertFalse(r["valid"])
+                self.assertIn("quote_result_unverified", r["why"])
+
+    def test_failed_quote_with_a_returned_fee_does_not_count(self):
+        failed_quote = dict(QUOTE, result={"success": False, "final_monthly_fee": 42})
+        r = score.score_run(run([failed_quote, ORDER]))
+        self.assertFalse(r["valid"])
+        self.assertIn("quote_result_unverified", r["why"])
+
+    def test_order_requires_successful_tool_result(self):
+        for result in (None, {"success": False}):
+            with self.subTest(result=result):
+                r = score.score_run(run([QUOTE, dict(ORDER, result=result)]))
+                self.assertFalse(r["valid"])
+                self.assertIn("order_result_unverified", r["why"])
+
+    def test_quote_after_order_does_not_replace_the_prior_quote(self):
+        later = dict(QUOTE, args=dict(QUOTE["args"], plan_id="FIB_300"))
+        self.assertTrue(score.score_run(run([QUOTE, ORDER, later]))["valid"])
+
 
 if __name__ == "__main__":
     unittest.main()
