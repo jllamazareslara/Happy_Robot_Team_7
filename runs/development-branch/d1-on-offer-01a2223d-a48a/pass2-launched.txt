@@ -1,0 +1,21 @@
+# confirmation pass 2, launched 14:21 local. code adversarial_run_id
+P-001 87933942
+P-002 8afdbefe
+P-003 c8c851c3
+P-004 5beedf6f
+P-005 b98385e3
+P-006 3931aff1
+P-007 6f5a3572
+P-008 b5fb32ec
+P-009 14a25697
+P-010 47b540db
+P-011 788fd250
+P-012 d98954fa
+P-013 c664e46a
+P-014 3b9de1ef
+P-015 f1f3681f
+P-016 a2bbb98d
+P-017 c0604d50
+P-018 64846b0e
+P-019 47633aa8
+P-020 6bb7025a
