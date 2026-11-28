@@ -1,5 +1,21 @@
 ![Claude Community × HappyRobot](https://images.lumacdn.com/uploads/1c/87652ac4-f30b-4a53-a286-507bfc2040a1.png)
 
+## Team 07: do this before you start (2 minutes)
+
+Your tests and changes in HappyRobot only reach this repo if `/watch` is running in your Claude Code session. Without it, the rest of the team and the repo steward can't see your work.
+
+1. Get the latest repo: `git pull`
+2. In HappyRobot, create your own branch from `development-branch`: `juan-<topic>`, `javier-<topic>` or `pablo-<topic>`.
+3. Open Claude Code in this repo and leave this running, with your name and your branch:
+   ```
+   /loop 5m /watch javier javier-discovery
+   ```
+4. Work as usual: change the agent on your branch, run the tests. Every 5 minutes `/watch` copies what's new to the repo (transcripts, EUR, diagnosis, your journal) and pushes to `main`. It only reads HappyRobot.
+
+If you switch branch, stop the loop and start it again with the new branch name. Full workflow: [WORKFLOW.md](WORKFLOW.md). Who is doing what: [BOARD.md](BOARD.md).
+
+---
+
 # Agents coaching agents · Starter
 
 **Claude Community × HappyRobot hackathon** · Saturday, Nov 28 · Madrid

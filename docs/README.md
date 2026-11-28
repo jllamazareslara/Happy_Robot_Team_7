@@ -15,6 +15,8 @@ The official rulebook is the organizers' [../README.md](../README.md) (marked DR
 
 When something in 3-WORKING.md gets verified, move it to 1-KNOWN.md with its source.
 
+**First: start `/watch` on your branch.** The steps are at the top of [../README.md](../README.md).
+
 ## Set up your machine
 ```bash
 claude mcp add --transport http happyrobot https://mcp.platform.eu.happyrobot.ai/prisma/mcp
