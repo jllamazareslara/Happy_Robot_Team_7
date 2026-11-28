@@ -1,19 +1,17 @@
 # Team 07 · start here
 
-Read in this order:
+The docs are split by how sure we are:
 
-1. [../README.md](../README.md): the organizers' official challenge README (rules, scoring, timeline). It's marked DRAFT by them.
-2. [FIRST_PRINCIPLES.md](FIRST_PRINCIPLES.md): what we're really optimising, which limits are real and which are only our defaults.
-3. [CONTEXT.md](CONTEXT.md): everything read from our HappyRobot org: IDs, prompt, tools, catalog, policy, the 20 buyers.
-4. [BRIEFING.md](BRIEFING.md): event framing and sales-technique ideas for the coach's strategy library.
-5. [plans/](plans/): the latest handoff with status and next steps.
+| File | What's in it |
+|---|---|
+| [1-KNOWN.md](1-KNOWN.md) | **Facts only.** From the organizers' README or read directly from our HappyRobot org. Every section names its source. |
+| [2-PRINCIPLES.md](2-PRINCIPLES.md) | **Overall truths.** Conclusions that follow directly from the facts (what we optimise, what a euro is, how to know a change worked). |
+| [3-WORKING.md](3-WORKING.md) | **What we think and what we're doing.** Status, next steps, open questions, estimates, hypotheses, our breakable defaults, coach design, strategy ideas. |
+| [plans/](plans/) | Session handoffs (status snapshots). |
 
-Anything marked **NOT CONFIRMED** is our inference or hasn't been verified in a real run yet.
+The official rulebook is the organizers' [../README.md](../README.md) (marked DRAFT by them).
 
-## Status (2026-11-28, about 11:00)
-- HappyRobot MCP works for our org ("Hackathon Nov 28 - Team 07").
-- 20 baseline runs started at about 09:25 on `development-branch`. **Results NOT CONFIRMED** (not read yet).
-- No coach code yet, and no changes made to the agent yet.
+When something in 3-WORKING.md gets verified, move it to 1-KNOWN.md with its source.
 
 ## Set up your machine
 ```bash
