@@ -1,0 +1,5 @@
+# pablo-v4-recommend (branch 01a2227b-8454-758a-a8ca-bee501c3e47e, UNCOMMITTED working tree: recommend_plan tool + 1 prompt sentence on dev head 01a2223d-a48a), smoke batch 1, launched ~15:15 local
+P-008 5d8aa240-bebd-4c0b-ae18-e058f7be9a9a
+P-009 a042cc25-9931-4917-9af3-ac0c956d5f76
+P-011 f0013105-b911-4d4b-923c-b4586776c415
+P-014 f30299b6-9777-4ada-bccc-bf11a21279e7
