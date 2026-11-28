@@ -187,3 +187,33 @@ Order: C1 → C2 → C4 → C3 → C5, each measured on 20 public + 10 held-out 
 - The consent rewrite fell from 4,319 to 2,893 on held-out. Do not repeat it without a held-out check.
 
 **Uncommitted changes:** none in the repo (`git status` clean at `c925bec` before this file edit).
+
+## Handoff · ~13:10 (2026-11-28) · two disposable-branch retests in flight
+
+**Goal:** judge two one-sentence prompt changes on disposable branches, without touching `javier`. User rules: launch no other test; do not edit `javier`.
+
+**Done**
+- Test A is a sealed callback fix (commit `01a221f3-de3f`, branch `javier-strategy-test`, id `01a221f3-7260-7cac-8e9b-49bbd9f61ec8`). Its closing step offers or schedules a callback only through a verified capability.
+- Test B is a new branch `javier-setup-waiver-test` (id `01a22203-e1a4-745a-bbf5-041b3384a3e4`), forked from the restored candidate `01a221ed-647c`, sealed as `01a22203-e1aa`. One sentence was added after "Waive setup if that charge is the blocker.": a setup-only waiver keeps the monthly price and commitment, say the new setup fee, ask once, and state 12 months only with a monthly discount.
+- 12 runs submitted at about 11:57 UTC (12:57 CET). At 13:00 CET: 2 completed, 1 running, 9 queued. HappyRobot's queue is shared, so it is slow.
+
+**In progress** (scenario run ids, first 8 characters)
+- Test A: P-002 `fc2d54cf` `8be174ba`; P-007 `e74372cd` `f89431ad`; P-013 `b2c4a042` `c5142506`.
+- Test B: P-003 `2295c9c8` `71f8ce2f`; P-012 `e9c1286a` `33eab71c`; P-015 `6991da15` `c5673a59`.
+
+**Next steps**
+1. Check that all 12 are `completed` (parse the saved `get_adversarial_test_runs` output with `python3 -I`; filter by the ids above). Do not launch replacements for queued runs.
+2. Collect with `run-collector` into `runs/javier-strategy-test/` and `runs/javier-setup-waiver-test/`. Brief: "do not run any git command".
+3. Test B: score against `runs/javier/integrated-01a221de-c6f0/` for P-003, P-012 and P-015. Keep only if the setup-only waiver keeps the monthly price, adds no 12-month term, and P-012 and P-015 still sell. Read the quote args and the spoken terms, not only the EUR.
+4. Test A: count, not EUR. P-002 and P-013 have never ordered. Count promises to send or arrange follow-up, and offered callbacks Pablo cannot arrange. The control is the 10 earlier runs on `01a221f3-7262` (6 of 10 made unsupported promises; the candidate offered 1 callback, P-013 `09a4634b`).
+5. Record the results in `team/javier/strategy-test.md` (coach worktree) and report. Do not commit without asking.
+
+**Gotchas found**
+- Conflict to resolve: the 13:05 handoff above plans the setup-waiver edit on `javier`, and the user said to leave `javier` alone. Test B is the disposable-branch version of the same idea. Reconcile before editing `javier`.
+- Runs record a pending commit id (`01a22204-6144…`), not the sealed commit. Select runs by branch and time.
+- `t3_background_wait` returns at once, so it does not block. Use a background `sleep` and end the turn to be woken.
+- The first run call used a made-up test id built from a 13-character prefix. Always take the full id from `data/buyers.json`.
+
+**Uncommitted changes:** `team/javier/strategy-test.md` in `/Users/javiercruz/Desktop/Coding/HAPPYROBOT-javier-coach` (launch notes), and this plan edit in the main checkout.
+
+**Environment:** `ANTHROPIC_API_KEY` was appended to `~/.zshenv` at the user's request. It takes effect after a T3 restart. Which account is billed is unconfirmed. The user will rotate the key.
