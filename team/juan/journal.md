@@ -35,3 +35,9 @@ runs:     2 per test: 13 H on `juan-discovery` (baseline agent, 26 runs) and the
 expect:   baseline loses H-006 (no discovery, sells under-spec), H-011/H-012 (no extras), maybe H-013 with an over-policy discount. H-004 should already sell on baseline (it pitches straight away): it is the guard against my discovery change.
 result:   pending
 next:     collect, validate each new buyer once (behaves as written? discriminates?), then mark valid / easy / broken in `data/holdout.json`.
+
+## 12:38 · held-out validation, first results
+result:   26 H runs on `juan-discovery` + 10 on `coach-holdout-base`, both baseline agent text. Held-out per pass (11 buyers, H-006/H-011 excluded): 2971 on juan-discovery, 1999 on coach-holdout-base. Same agent, so the ~1,000 gap is noise: the held-out veto needs its own noise threshold before it can block anything.
+validation: H-004 valid (guard against over-asking), H-012 valid, H-013 valid as guard (ceiling 0). H-006 v1 broken (buyer hinted the questions) and H-011 v1 off-target (lost on a channel list): both rewritten to v2 at 12:40, 2 baseline runs each relaunched on `coach-holdout-base`; v1 runs moved to `superseded/`.
+finding (general terms, held-out → needs public evidence before it touches the prompt): when nothing in the catalog fits the budget, the baseline agent can quote and order discounts above the 15% policy (cost -200 per order). Not seen yet in the public runs. It belongs to the pricing topic (Pablo), not discovery.
+next:     validate H-006 v2 and H-011 v2; then my first discovery change on `juan-discovery`, judged on the public 20 with H as veto.

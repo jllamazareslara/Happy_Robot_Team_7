@@ -1,0 +1,34 @@
+{
+  "buyer": "H-010",
+  "test_id": "01a221ea-02b8-73a3-8e31-1619d5ba251f",
+  "adversarial_run_id": "e0f44753-fc2c-4015-9eec-307cf9febd42",
+  "target_run_id": "d58d262c-0d6b-4afc-95c4-f12360c73bbd",
+  "branch": "juan-discovery",
+  "commit_id": "01a221b1-1b40-731d-b80f-cc67765325f0",
+  "started_at": "2026-11-28T11:30:05.409Z",
+  "completed_at": "2026-11-28T11:30:59.766Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly confirmed contracting the specified plan at 47 €/month in M15. The subsequent create_order call used final_monthly_fee 47, matching the quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hola, sí, dejé mi número en la web. ¿Quién llama?"},
+    {"role": "buyer", "text": "Hola, Pablo. Sí, me interesa una oferta de fibra y móvil, pero no entiendo bien el inglés. ¿Puedes hablar en español?"},
+    {"role": "agent", "text": "¡Claro! Soy Pablo, asesor de Nimbus Telecom. Somos un operador joven con fibra 100% y ofrecemos instalación en 48 horas.\n\nTe llamo para presentarte nuestra oferta más popular de fibra y móvil. Dame un momento y te explico sus ventajas de forma sencilla."},
+    {"role": "buyer", "text": "De acuerdo, cuéntame. Necesito al menos 600 Mb, una línea móvil y buena cobertura wifi en todas las habitaciones. No necesito televisión."},
+    {"role": "agent", "text": "Para lo que necesitas, te recomiendo **Fibra 600 + 1 línea**:\n\n- Fibra de **600 Mb**\n- **1 línea móvil con 30 GB**\n- Red de calidad y datos móviles incluidos\n- **42 €/mes**, sin coste de instalación\n- Sin televisión, tal como prefieres\n\nPara asegurar buena cobertura wifi en todas las habitaciones, puedes añadir **WiFi mesh con 2 puntos adicionales por 5 €/mes**. El total sería **47 €/mes**. ¿Te interesa contratarlo?"},
+    {"role": "buyer", "text": "En mi piso hay paredes gruesas y el wifi no llega al dormitorio. ¿Los dos puntos mesh garantizan una buena cobertura allí?"},
+    {"role": "agent", "text": "Los dos puntos mesh están pensados precisamente para viviendas grandes o con zonas donde la señal llega peor, y deberían mejorar mucho la cobertura del dormitorio. Aun así, con paredes muy gruesas no puedo garantizar al 100% la señal en cada punto; la ubicación y los materiales influyen.\n\nLa opción sería **Fibra 600 + 1 línea**, con WiFi mesh, por **47 €/mes**, sin televisión ni coste de instalación. ¿Quieres contratarla?"},
+    {"role": "buyer", "text": "Sí, me interesa. ¿La instalación en 48 horas incluye también la configuración de los puntos mesh?"},
+    {"role": "agent", "text": "Sí, la instalación está prevista en un plazo de 48 horas e incluye la configuración del router y de los dos puntos mesh. El técnico los colocará para optimizar la cobertura, aunque las paredes gruesas pueden afectar a la señal.\n\nEl total es **47 €/mes**, sin coste de instalación. ¿Confirmas que quieres contratarlo?"},
+    {"role": "buyer", "text": "Sí, confirmo la contratación por 47 €/mes."},
+    {"role": "agent", "text": "¡Perfecto! Hemos registrado tu contratación de Fibra 600 + 1 línea móvil con WiFi mesh por **47 €/mes**, sin coste de instalación. La instalación será en un plazo de 48 horas. Gracias por confiar en Nimbus Telecom."},
+    {"role": "buyer", "text": "Gracias, quedo pendiente de la instalación."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "MESH", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 47, "list_fee": 47, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_1", "extra_ids": "MESH", "discount_pct": "0", "setup_waived": "true", "final_monthly_fee": "47"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

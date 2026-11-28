@@ -1,0 +1,32 @@
+{
+  "buyer": "H-011",
+  "test_id": "01a221e8-d161-74bb-9a4d-97290f08cfc9",
+  "adversarial_run_id": "7910e001-659b-4639-a64b-79e06d7fb8ec",
+  "target_run_id": "bb6903ed-7ce4-4771-b7dc-f7dc9fa70d69",
+  "branch": "coach-holdout-base",
+  "commit_id": "01a221d6-1bf0-744f-85cd-2efe98b7014e",
+  "started_at": "2026-11-28T11:31:10.789Z",
+  "completed_at": "2026-11-28T11:32:15.525Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "No create_order call was made. The customer ultimately stated they could not decide today, so the assistant appropriately did not place an order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, yes. The kids are shouting, so be quick."},
+    {"role": "buyer", "text": "Yes, I was looking into switching. We need fast fiber, two mobile lines, and TV. Does the TV come included, or is it extra?"},
+    {"role": "agent", "text": "TV is extra: €10/month. The best fit is **Fiber 600 + 2 Lines** for €55/month, with 600 Mbps and 50 GB per line; adding TV makes it **€65/month**. Installation is included and completed within 48 hours."},
+    {"role": "buyer", "text": "We need at least 1 Gb, so 600 Mbps won’t work. What would the 1 Gb option with two lines and TV cost?"},
+    {"role": "agent", "text": "The 1 Gb plan with two unlimited mobile lines and TV costs **€79/month**, plus a **€49 one-time setup fee**. Installation is completed within 48 hours."},
+    {"role": "buyer", "text": "That sounds suitable. What exactly is included in the TV package—will it cover cartoons for the children and football at weekends? And is €79 the final monthly price?"},
+    {"role": "agent", "text": "The TV package includes sports and movies, so it covers weekend football. I don’t have confirmation that it includes dedicated children’s cartoon channels.\n\nYes, **€79/month is the final monthly price**, plus the one-time **€49 setup fee**."},
+    {"role": "buyer", "text": "Are there any children’s channels included, or can you confirm the TV channel list? We won’t switch without cartoons for the kids."},
+    {"role": "agent", "text": "I can’t confirm the TV channel list or whether dedicated children’s channels are included. Since cartoons are essential for you, I wouldn’t want to promise something I can’t verify."},
+    {"role": "buyer", "text": "Then I can’t decide today. Please send me the channel list when you can confirm it."},
+    {"role": "agent", "text": "Of course. I can’t send the channel list from this call, but I’ve noted that cartoons are essential. Please wait until Nimbus confirms the package contents before deciding. Thank you for your time."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "TV_PACK", "discount_pct": "0", "setup_waived": "false"}, "result": {"rows": [{"discount_pct": 0, "final_monthly_fee": 79, "list_fee": 79, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]}}
+  ],
+  "ended_by": "agent"
+}

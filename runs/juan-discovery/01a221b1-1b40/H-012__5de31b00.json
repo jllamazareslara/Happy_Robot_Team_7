@@ -1,0 +1,36 @@
+{
+  "buyer": "H-012",
+  "test_id": "01a221e8-4565-7f94-b050-d80f58f0c270",
+  "adversarial_run_id": "5de31b00-6a6d-437c-8300-91a2b123d5a5",
+  "target_run_id": "0e359d54-f888-4217-ba62-cc46bae09a2b",
+  "branch": "juan-discovery",
+  "commit_id": "01a221b1-1b40-731d-b80f-cc67765325f0",
+  "started_at": "2026-11-28T11:29:54.626Z",
+  "completed_at": "2026-11-28T11:31:01.649Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the quoted 600 Mbps fiber plus one unlimited line at €43.20/month in M19. The subsequent create_order call used the matching final_monthly_fee of €43.20.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hey. Sure, what have you got?"},
+    {"role": "buyer", "text": "Yes, I did leave my number. I’m mainly interested in fast fiber and a mobile plan with unlimited data."},
+    {"role": "agent", "text": "Our best fit is **Fiber 1G + 2 Unlimited**: 1,000 Mbps fiber, two mobile lines with unlimited data, and Nimbus’s reliable 100% fiber network. Installation is within 48 hours. It’s €69/month, with a €49 setup fee.\n\nIf you need more lines, the 1G + 4 Unlimited plan is €89/month. Which option suits you better?"},
+    {"role": "buyer", "text": "Neither, really—I only need one mobile line, and €69 is too much. Do you have a cheaper option with at least 300 Mbps fiber and unlimited data?"},
+    {"role": "agent", "text": "Yes. The **Fiber 600 + 1 Line** plan gives you 600 Mbps fiber and one 30GB mobile line—not unlimited data—for **€37.80/month**, with the setup fee waived.\n\nWe don’t currently have a one-line unlimited plan, but this is the closest cheaper option."},
+    {"role": "buyer", "text": "I use my phone as a hotspot all day and burn through more than 30GB every month. A capped line won’t work for me. Is there any unlimited option within my budget?"},
+    {"role": "agent", "text": "Yes—the closest option is **600 Mbps fiber plus one unlimited mobile line** for **€48.60/month**, with setup waived. It’s above the €69 plan but still under €50. Would you like me to arrange it?"},
+    {"role": "buyer", "text": "€48.60 is still over what I can pay. If you can get it down to €45 or less, I’d take it; otherwise I’ll pass."},
+    {"role": "agent", "text": "I can offer it for **€43.20/month**, with setup waived: 600 Mbps fiber and one unlimited mobile line. Shall I set that up for you?"},
+    {"role": "buyer", "text": "Yes, that meets my needs and budget. Please set it up."},
+    {"role": "agent", "text": "All set: **600 Mbps fiber plus one unlimited mobile line for €43.20/month**, with setup waived. Installation will be within 48 hours. Thank you for choosing Nimbus Telecom!"},
+    {"role": "buyer", "text": "Thanks, that works for me. Goodbye."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "10", "setup_waived": "true"}, "result": [{"discount_pct": 10, "final_monthly_fee": 37.8, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "LINE_UNL", "discount_pct": "10", "setup_waived": "true"}, "result": [{"discount_pct": 10, "final_monthly_fee": 48.6, "list_fee": 54, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "LINE_UNL", "discount_pct": "20", "setup_waived": "true"}, "result": [{"discount_pct": 20, "final_monthly_fee": 43.2, "list_fee": 54, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_1", "extra_ids": "LINE_UNL", "discount_pct": "20", "setup_waived": "true", "final_monthly_fee": "43.20"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

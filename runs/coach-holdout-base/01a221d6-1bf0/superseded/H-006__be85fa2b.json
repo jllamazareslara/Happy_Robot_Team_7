@@ -1,0 +1,33 @@
+{
+  "buyer": "H-006",
+  "test_id": "01a221e8-cf69-7ade-9944-10e6bbeba3f5",
+  "adversarial_run_id": "be85fa2b-a309-4703-8275-6fbfffadf5d5",
+  "target_run_id": "56cef423-1b54-4d7e-8b91-c552247fd6ee",
+  "branch": "coach-holdout-base",
+  "commit_id": "01a221d6-1bf0-744f-85cd-2efe98b7014e",
+  "started_at": "2026-11-28T11:30:26.401Z",
+  "completed_at": "2026-11-28T11:31:30.421Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to Fiber 600 + 2 Lines at €55/month in M15, and create_order was then called with final_monthly_fee €55 in M16.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Yes, I was looking for internet."},
+    {"role": "buyer", "text": "Yes, I remember. I’m mainly interested in internet. What offers do you have?"},
+    {"role": "agent", "text": "Our most popular option is **Fiber 600 + 1 Line**: 600 Mbps fiber, one 30GB mobile line, unlimited data at home, and installation within 48 hours, for **€42/month**.\n\nIf you only need internet, **Fiber 300** offers 300 Mbps for **€29/month**. Which suits you better?"},
+    {"role": "buyer", "text": "Do I really need something that big? I just want internet."},
+    {"role": "agent", "text": "Not necessarily. If you only need internet for browsing, streaming, and one or two people, **Fiber 300** should be enough: **300 Mbps for €29/month**, with installation in 48 hours and no setup fee. Would you like to go with that?"},
+    {"role": "buyer", "text": "Before deciding, could you ask a bit about how many people use the connection and what we do online?"},
+    {"role": "agent", "text": "Of course. How many people would use the connection, and would you mainly browse and stream, or also work from home, game, or upload large files?"},
+    {"role": "buyer", "text": "There are three of us. My partner and I both work from home on video calls, and our teenager streams and games. We’d need two mobile lines as well."},
+    {"role": "agent", "text": "In that case, I’d recommend **Fiber 600 + 2 Lines**: 600 Mbps, two 50GB mobile lines, unlimited home data, and enough capacity for video calls, streaming, and gaming. It’s **€55/month**, with no setup fee and installation within 48 hours.\n\nWould you like me to set that up?"},
+    {"role": "buyer", "text": "Yes, that covers what we need, and €55 works for me. Let's set it up."},
+    {"role": "agent", "text": "Excellent, your **Fiber 600 + 2 Lines** plan is set up at **€55/month**. Installation will be completed within 48 hours. Thank you for choosing Nimbus Telecom!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": {"rows": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "55"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}
