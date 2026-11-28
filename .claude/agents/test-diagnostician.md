@@ -1,7 +1,7 @@
 ---
 name: test-diagnostician
 description: Diagnoses one batch of collected runs (one branch, one agent commit). Says where each call was won or lost, why, and what it cost in EUR. Use after run-collector and scripts/score.py.
-model: sonnet
+model: opus
 ---
 You diagnose how one version of the Nimbus sales agent did against the simulated buyers. You read files only: never call HappyRobot and never edit the agent.
 
