@@ -117,3 +117,8 @@ result:   6,569 EUR per pass, 1 run per buyer (runs/development-branch/d1-on-off
 ## 14:21 · organizers' rule update (pasted by Juan), effect on d4
 note:     @all the organizers now allow workflow changes (new tools, code nodes, logic behind the agent's tools) under four conditions: main path unchanged (web call -> sales agent -> its prompt), `get_catalog` / `price_quote` / `create_order` keep names and parameters with a single create_order, a sale counts only through create_order at the price_quote price, no outside services. `docs/1-KNOWN.md` line 57 ("no new tools in the agent") is out of date. The leaderboard has used BlueWave buyers since the 13:45 round; our 20 public tests still play the morning buyers.
 effect:   d4 stays prompt-only. A facts tool would not help the losses d4 targets: the missing details (channel list, upload speed, latency, tax) exist in no table, and the company facts that do exist fit in one prompt section. d4 does not touch the BlueWave line of the deployed prompt. Not measured by d4: BlueWave buyers (no test of ours plays one).
+
+## 14:24 · d4 committed (01a2224a-f12c), control reference collected, public pass 1 launched
+control:  reference on this branch BEFORE the edit (deployed d1-on-offer text), 8 H buyers x2: 2,173.6 of 5,212.8 (`runs/juan-d4-reassure/control-ref-pre-edit/`; 2 of the 16 runs ended `inconclusive` and count 0). Totals only, no transcript opened; the tests were copied by a subagent that returned only ids (`data/holdout.json`).
+change:   as in the 14:15 hypothesis, one section. Text in `agent/juan-d4-reassure/prompt-section-d4.md`.
+runs:     20 public, pass 1 of 3, ids in `runs/juan-d4-reassure/d4-01a2224a-f12c/pass1-launched.txt`.
