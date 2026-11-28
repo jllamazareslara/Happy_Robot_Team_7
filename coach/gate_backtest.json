@@ -1,0 +1,23 @@
+{
+  "_note": "Historical pairs to test the gate (scripts/gate.py --backtest). expect: accept | not accept | reject | info (shown, not counted). Split-half A/A pairs of every batch with 2+ runs per buyer are added automatically (expect: not accept). runs/juan-discovery/01a221b1-1b40 holds the same runs as runs/javier/baseline-public-2, so only the latter is used.",
+  "pairs": [
+    {"name": "A/A starting agent: dev pass 1-2 vs Javier's baseline pass", "expect": "not accept",
+     "a": ["runs/development-branch/01a21ea0-6f9a"], "b": ["runs/javier/baseline-public-2"]},
+    {"name": "A/A v1: v1 on Pablo's branch vs v1 deployed", "expect": "not accept",
+     "a": ["runs/pablo-pricing-v1/01a221d4-99d6"], "b": ["runs/development-branch/01a221fc-5621"]},
+    {"name": "Known win: starting agent vs v1 (PR #1)", "expect": "accept",
+     "a": ["runs/development-branch/01a21ea0-6f9a", "runs/javier/baseline-public-2"], "b": ["runs/pablo-pricing-v1/01a221d4-99d6", "runs/development-branch/01a221fc-5621"]},
+    {"name": "Known loss: v1 vs pablo-close", "expect": "reject",
+     "a": ["runs/pablo-pricing-v1/01a221d4-99d6"], "b": ["runs/pablo-close/01a221d6-bd9b"]},
+    {"name": "info: v1 vs offer-selection (deployed 13:28)", "expect": "info",
+     "a": ["runs/pablo-pricing-v1/01a221d4-99d6", "runs/development-branch/01a221fc-5621"], "b": ["runs/javier/offer-selection-01a221ed-661a"]},
+    {"name": "info: v1 vs Juan d1", "expect": "info",
+     "a": ["runs/pablo-pricing-v1/01a221d4-99d6", "runs/development-branch/01a221fc-5621"], "b": ["runs/juan-discovery/01a221ff-65d4"]},
+    {"name": "info: v1 vs coach-3-facts-on-v1", "expect": "info",
+     "a": ["runs/pablo-pricing-v1/01a221d4-99d6", "runs/development-branch/01a221fc-5621"], "b": ["runs/coach-3-facts-on-v1/01a221fd-5d9a"]},
+    {"name": "info: starting agent vs coach-1-facts", "expect": "info",
+     "a": ["runs/development-branch/01a21ea0-6f9a", "runs/javier/baseline-public-2"], "b": ["runs/coach-1-facts/01a221dc-74dc"]},
+    {"name": "info: starting agent vs Javier C1", "expect": "info",
+     "a": ["runs/development-branch/01a21ea0-6f9a", "runs/javier/baseline-public-2"], "b": ["runs/javier/01a221c1-2b0f"]}
+  ]
+}

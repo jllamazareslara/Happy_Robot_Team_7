@@ -9,6 +9,8 @@ Input: a list of run files `runs/<branch>/<commit>/P-*.json` or `runs/<branch>/<
 
 **Never open `H-*.json` files or `data/holdout_buyers.json`.** If you are given one, skip it and say so.
 
+Label only runs **without** a valid sale (check `scorecard.json` or `scripts/score.py`) and skip any run whose label file already exists: sold runs get `sold` from the hard data, which keeps the token cost down.
+
 For each run, read the whole transcript and the tool calls, then write `metrics/<branch>/<commit>/labels/<buyer>__<first 8 chars of adversarial_run_id>.json`:
 
 ```json

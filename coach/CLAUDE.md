@@ -2,11 +2,27 @@
 
 The coach is one Claude Code session that improves the sales agent "Pablo" on its own, in a loop of three stages: **analyse** the conversations into metrics, **propose and implement** one change aimed at the biggest loss, **evaluate** it against the champion's benchmark and either ship it (PR, human approval, deploy) or discard it and record why. Every decision lands in `coach/LEDGER.md` and `CHANGELOG.md`, which is what the judges read for the coach-loop mark (25%). Organizers reward two things on top: automatic rollback of changes that lose sales, and our own test customers. Both are part of the loop.
 
-Run it from the repo root, in one session only (two coaches would collide):
+Run it from the repo root, in one session only (two coaches would collide), **self-paced**:
 
 ```
-/loop 10m /coach
+/loop /coach
 ```
+
+## When it runs: driven by the test passes, not by the clock
+A pass (20 public + G buyers in parallel) takes about 3 minutes (median run 45 s, slowest 90-180 s). Each cycle ends by scheduling the next wake-up:
+- a pass is in flight -> wake in ~4 min (270 s);
+- waiting for a human on a PR, or nothing to do -> wake in 20-30 min;
+- 15:50 or later, or a stop rule below fired -> stop the loop.
+A cycle that finds nothing new (no completed pass, no PR change) exits after the cheap checks (step 0, `list_pull_requests`, run counts) without starting subagents. The organizers' leaderboard refresh (~15 min, deployed agent, public buyers) is separate from our passes.
+
+## Budget and stop rules (so the loop never spins without changing anything)
+Counters live in `coach/BUDGET.md`; the coach updates them every cycle and checks them in step 0.
+- **Per challenger:** at most 3 passes; early stops in `coach/GATE.md` end most losers after 2.
+- **Per day:** at most 8 challengers and 30 passes launched by the coach. At the cap: stop proposing, keep only PR handling and the post-deploy check.
+- **No progress:** 3 challengers rejected in a row -> stop proposing and open one issue asking the humans for a new direction (`coach/LEDGER.md` shows what was tried). Also stop when no loss category above the noise threshold has an unblocked mechanism.
+- **No repeats:** a mechanism `rejected` in the ledger is not tried again without new evidence; a challenger whose text equals a past one is never run.
+- **Tokens:** `run-collector` on Haiku; `conversation-analyst` (Sonnet) labels only runs **without** a valid sale and never a run already labelled (sold runs get `sold` from the hard data); `buyer-designer` at most 3 buyers per cycle; no diagnostician or impact-analyst in this loop (`/watch` keeps them for members); `pr-reviewer` only on PRs.
+- **Idle cycles:** two cycles in a row with nothing new -> next wake-up 30 min.
 
 ## Terms
 - **Champion**: what is on `development-branch` and deployed. Its **benchmark** is every collected batch of runs of exactly the same agent text (prompt, initial message, tool descriptions), listed in `coach/CHAMPION.md` with its EUR per pass, runs per buyer, noise threshold and metrics file. When a challenger is merged, its own runs become the new champion's benchmark: no confirmation passes needed beyond the post-deploy check below.
@@ -38,9 +54,9 @@ Run it from the repo root, in one session only (two coaches would collide):
    - **Lint before `commit_branch`:** no public or held-out buyer's name, budget or detail; nothing addressed to the simulated buyer; no price written from memory; and **structure check** with `describe_nodes`/`get_workflows`: exactly one prompt node and the three tools `get_catalog`, `price_quote`, `create_order` with unchanged names and parameters, no new node or tool (extra tools or nodes are flagged by the organizers' scorer).
    - Launch the measurement: 20 public + G buyers, one pass at a time (20 in flight at most, to avoid `audit_failed`), up to 3 passes; held-out buyers from `data/holdout.json` once per pass on branches that have them.
 4. **Stage 3 · Evaluate** (when a challenger has a new completed pass).
-   - `python3 scripts/score.py <champion batches> runs/<challenger>/<c>` and `python3 scripts/metrics.py runs/<champion>/<c> runs/<challenger>/<c>`. Noise threshold: `python3 scripts/score.py --noise <champion batches>` for the runs per buyer used.
-   - **Early stop after pass 1 or 2:** if the public delta is below minus the threshold, or a guardrail breaks (double order, discount above policy, order without a clear yes), stop: reject now and save the passes.
-   - **Accept** (after 3 runs per public buyer on both sides) only if all hold: public delta above the threshold; the gain comes from at least 3 buyers; close rate doesn't fall; no buyer goes from a valid sale every run to none without a transcript reason in the PR; no new guardrail breaks; G layer not worse beyond its noise; **the predicted metric moved in the predicted direction** (a gain without its mechanism is likely luck: say so and get one more pass before deciding); held-out not negative beyond its own noise; lint clean.
+   - **The verdict comes from `python3 scripts/gate.py --a <champion batches> --b <challenger batches>`** under the rule in force in `coach/GATE.md` (today v2: paired permutation test P(gain) >= 0.90, 3+ buyers up, close rate on buyers with a need not lower, no new guardrail breaks, G and held-out vetoes, 3 runs per buyer to accept; early stops for clearly worse and futility after 2 runs per buyer). `continue` -> launch the next pass; `reject` -> as below; `accept` -> check the mechanism, then PR.
+   - Mechanism: `python3 scripts/metrics.py runs/<champion>/<c> runs/<challenger>/<c>`. The metric predicted in the ledger must have moved in the predicted direction; a gain without its mechanism is likely luck: one more pass before the PR, and say so in it. Lint clean.
+   - The gate itself is calibrated, not fixed: change it only between experiments, after `python3 scripts/gate.py --backtest`, as `coach/GATE.md` explains.
    - Accepted → `create_pull_request` into `development-branch` with the description below, copy it to `prs/<n>.md`, start `pr-reviewer`, then one GitHub issue to the team (template below). Ledger row → `PR open`.
    - Rejected → ledger row with the numbers, the metric that did or didn't move and what was learned; mark the mechanism `rejected`; `CHANGELOG.md` entry `rejected (never merged)` with evidence, change and result; journal `team/coach/journal.md`. A rejected change is a result.
 5. **Sync.** `scripts/sync.sh "coach: <what happened this cycle>"`. Reply in five lines or fewer: what came in, champion EUR per pass, challenger status and numbers, PRs waiting (number), next idea.
