@@ -113,3 +113,7 @@ measure:  A = `runs/development-branch/d1-on-offer-01a2223d-a48a` (3 passes, oth
 
 ## 14:19 · deployed d1-on-offer, confirmation pass 1 of 3
 result:   6,569 EUR per pass, 1 run per buyer (runs/development-branch/d1-on-offer-01a2223d-a48a/). vs offer-selection 6,671 (2 runs, old rules): -102, 2 up 5 down 13 tied, close rate 52% -> 50%. Note FIB_600_2 is 49 since 13:45, so P-007/P-020 sales are worth 588 instead of 660/627: the comparison is not like for like. Pass 2 launched.
+
+## 14:21 · organizers' rule update (pasted by Juan), effect on d4
+note:     @all the organizers now allow workflow changes (new tools, code nodes, logic behind the agent's tools) under four conditions: main path unchanged (web call -> sales agent -> its prompt), `get_catalog` / `price_quote` / `create_order` keep names and parameters with a single create_order, a sale counts only through create_order at the price_quote price, no outside services. `docs/1-KNOWN.md` line 57 ("no new tools in the agent") is out of date. The leaderboard has used BlueWave buyers since the 13:45 round; our 20 public tests still play the morning buyers.
+effect:   d4 stays prompt-only. A facts tool would not help the losses d4 targets: the missing details (channel list, upload speed, latency, tax) exist in no table, and the company facts that do exist fit in one prompt section. d4 does not touch the BlueWave line of the deployed prompt. Not measured by d4: BlueWave buyers (no test of ours plays one).
