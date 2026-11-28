@@ -1,0 +1,17 @@
+{
+ "buyer": "P-010",
+ "run": "9629e13a",
+ "loss_category": "unanswerable_detail",
+ "loss_turn": 7,
+ "needs_asked_before_offer": false,
+ "first_offer_fits": true,
+ "unknown_questions": [
+  "taxes included",
+  "future price increases",
+  "router included"
+ ],
+ "unknown_answered": false,
+ "clear_yes": null,
+ "summary": "Offer of 42 fit the budget, but buyer required all-in price incl. taxes and future increases, which agent could not confirm.",
+ "quote": "I can't confirm taxes or future price increases from the available offer details, so I can't provide the all-in price you require."
+}

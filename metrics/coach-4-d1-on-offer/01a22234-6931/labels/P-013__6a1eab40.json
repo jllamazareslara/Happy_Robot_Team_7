@@ -1,0 +1,16 @@
+{
+ "buyer": "P-013",
+ "run": "6a1eab40",
+ "loss_category": "unanswerable_detail",
+ "loss_turn": 5,
+ "needs_asked_before_offer": true,
+ "first_offer_fits": true,
+ "unknown_questions": [
+  "exact TV series channel list",
+  "equipment fees"
+ ],
+ "unknown_answered": false,
+ "clear_yes": null,
+ "summary": "Offer fit (59 EUR, TV pack) but agent could not give the series channel list; buyer left waiting for written details.",
+ "quote": "I can confirm that the TV package includes sports and movies, but I can’t verify the exact channel list here."
+}

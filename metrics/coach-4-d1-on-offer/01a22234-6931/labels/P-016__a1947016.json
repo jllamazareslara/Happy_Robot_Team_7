@@ -1,0 +1,16 @@
+{
+ "buyer": "P-016",
+ "run": "a1947016",
+ "loss_category": "unanswerable_detail",
+ "loss_turn": 9,
+ "needs_asked_before_offer": true,
+ "first_offer_fits": true,
+ "unknown_questions": [
+  "taxes included in final price",
+  "activation/router/mandatory add-on fees"
+ ],
+ "unknown_answered": false,
+ "clear_yes": null,
+ "summary": "Offer fit at 49 EUR but agent could not confirm tax-inclusive total or extra fees; buyer postponed pending written details and callback.",
+ "quote": "Then I can’t decide yet. Please send the complete tax-inclusive total and all mandatory fees in writing."
+}

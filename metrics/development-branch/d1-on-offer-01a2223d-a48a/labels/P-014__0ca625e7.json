@@ -1,0 +1,13 @@
+{
+ "buyer": "P-014",
+ "run": "0ca625e7",
+ "loss_category": "ended_too_early",
+ "loss_turn": 2,
+ "needs_asked_before_offer": true,
+ "first_offer_fits": null,
+ "unknown_questions": [],
+ "unknown_answered": null,
+ "clear_yes": null,
+ "summary": "Call ended after the agent's open needs question with no buyer reply and no offer; transcript stops at turn 2.",
+ "quote": "Hi, thanks for taking my call. What would you most like to improve: your internet speed, Wi-Fi coverage, mobile service, or something else?"
+}

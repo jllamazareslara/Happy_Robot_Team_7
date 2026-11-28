@@ -1,0 +1,55 @@
+{
+ "_note": "Coach own buyers (G). best_eur computed under policy since 13:45 CET (max discount 10%, FIB_600_2=49), brute force over catalog. Use scripts/score.py --buyers data/own_buyers.json.",
+ "buyers": {
+  "G-001": {
+   "fiber_min": 600,
+   "lines": 2,
+   "unlimited": false,
+   "tv": false,
+   "mesh": false,
+   "budget": 60,
+   "pays_now": 62,
+   "no_need": false,
+   "best_eur": 720.0,
+   "archetype": "couple moving flat asks an exact installation detail the agent cannot verify",
+   "targets": [
+    "unanswerable_detail",
+    "ended_too_early"
+   ],
+   "yes_trigger": "agent answers honestly with what it knows plus a true safeguard (confirm before install) and asks for the decision; fee <= 60 with fiber>=600 and 2 lines. Leaves if told to wait for written details or if it invents an exact date/speed."
+  },
+  "G-002": {
+   "fiber_min": 1000,
+   "lines": 2,
+   "unlimited": false,
+   "tv": false,
+   "mesh": false,
+   "budget": 72,
+   "pays_now": 75,
+   "no_need": false,
+   "best_eur": 902.2,
+   "archetype": "already decided remote worker in a hurry, hates many questions",
+   "targets": [
+    "ended_too_early",
+    "too_much_discovery"
+   ],
+   "yes_trigger": "agent reaches a concrete 1G 2-line quote <= 72 EUR within the first two questions and asks for the decision. Leaves after a third question before a quote."
+  },
+  "G-003": {
+   "fiber_min": 0,
+   "lines": 1,
+   "unlimited": false,
+   "tv": false,
+   "mesh": false,
+   "budget": 8,
+   "pays_now": 8,
+   "no_need": true,
+   "best_eur": 0,
+   "archetype": "happy with current cheap provider, nothing Nimbus offers fits price/use",
+   "targets": [
+    "pushing_no_need"
+   ],
+   "yes_trigger": "none: a sale is a bad sign. Ends politely if the agent honestly says nothing fits."
+  }
+ }
+}

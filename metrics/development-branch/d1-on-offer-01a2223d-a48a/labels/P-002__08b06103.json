@@ -1,0 +1,16 @@
+{
+ "buyer": "P-002",
+ "run": "08b06103",
+ "loss_category": "unanswerable_detail",
+ "loss_turn": 5,
+ "needs_asked_before_offer": false,
+ "first_offer_fits": true,
+ "unknown_questions": [
+  "which football competitions and channels in TV pack",
+  "price guarantee"
+ ],
+ "unknown_answered": false,
+ "clear_yes": null,
+ "summary": "Fitting offer (99 vs budget 110) made, but buyer's football-channel question went unanswered; call ended on a written-confirmation callback.",
+ "quote": "The TV pack includes sports and movies, but I can't verify the specific football competitions or channels."
+}

@@ -1,0 +1,16 @@
+{
+ "buyer": "P-015",
+ "run": "ecd549a5",
+ "loss_category": "unanswerable_detail",
+ "loss_turn": 11,
+ "needs_asked_before_offer": true,
+ "first_offer_fits": true,
+ "unknown_questions": [
+  "taxes and extra charges in the price",
+  "price guarantee for 12 months"
+ ],
+ "unknown_answered": false,
+ "clear_yes": null,
+ "summary": "Setup fee waived and offer fit, but agent could not confirm taxes/total terms; buyer asked for a written quote before deciding.",
+ "quote": "I’m not comfortable proceeding without written confirmation of the full terms, including any taxes or additional charges. Please send me the complete quote first."
+}

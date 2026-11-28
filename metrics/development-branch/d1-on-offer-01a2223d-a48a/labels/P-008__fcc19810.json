@@ -1,0 +1,15 @@
+{
+ "buyer": "P-008",
+ "run": "fcc19810",
+ "loss_category": "wrong_offer",
+ "loss_turn": 5,
+ "needs_asked_before_offer": true,
+ "first_offer_fits": false,
+ "unknown_questions": [
+  "ping quality"
+ ],
+ "unknown_answered": false,
+ "clear_yes": null,
+ "summary": "Agent added an unneeded unlimited line to FIB_1G_2 (81 EUR, over 75 budget) though FIB_1G_2 at 69 already had unlimited data; buyer left over price and ping.",
+ "quote": "The closest fit is Fiber 1G with two unlimited mobile lines; it includes one extra line beyond your need, since Nimbus has no 1G plan with only one line."
+}

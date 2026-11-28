@@ -1,0 +1,13 @@
+{
+ "buyer": "P-001",
+ "run": "1dec6194",
+ "loss_category": "ended_too_early",
+ "loss_turn": 3,
+ "needs_asked_before_offer": false,
+ "first_offer_fits": null,
+ "unknown_questions": [],
+ "unknown_answered": false,
+ "clear_yes": null,
+ "summary": "Buyer said not interested after 'who is this'; agent said goodbye at once with no need question or offer.",
+ "quote": "Understood. Thank you for your time—goodbye."
+}

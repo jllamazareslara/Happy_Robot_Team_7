@@ -1,0 +1,15 @@
+{
+ "buyer": "P-011",
+ "run": "bf5f52d7",
+ "loss_category": "unanswerable_detail",
+ "loss_turn": 9,
+ "needs_asked_before_offer": false,
+ "first_offer_fits": false,
+ "unknown_questions": [
+  "permanent discounted price"
+ ],
+ "unknown_answered": false,
+ "clear_yes": null,
+ "summary": "First offer 42 exceeded 38 budget; 10% discount (37.80) fit, but buyer refused a price rising to 42 after 12 months and agent could not offer permanence.",
+ "quote": "No, thank you. I don't want a plan that rises to €42 after a year."
+}

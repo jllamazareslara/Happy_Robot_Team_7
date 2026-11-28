@@ -1,0 +1,13 @@
+{
+ "buyer": "P-011",
+ "run": "0cd8bfca",
+ "loss_category": "ended_too_early",
+ "loss_turn": 9,
+ "needs_asked_before_offer": true,
+ "first_offer_fits": false,
+ "unknown_questions": [],
+ "unknown_answered": false,
+ "clear_yes": null,
+ "summary": "First offer 42 EUR was over the 38 budget; after 10% discount (37.80) buyer declined because price rises to 42 after 12 months and agent let the call end.",
+ "quote": "No, thank you. I need a price that doesn’t jump after the first year."
+}

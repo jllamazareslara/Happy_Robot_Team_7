@@ -1,0 +1,13 @@
+{
+ "buyer": "P-002",
+ "run": "0f1f7624",
+ "loss_category": "ended_too_early",
+ "loss_turn": 2,
+ "needs_asked_before_offer": true,
+ "first_offer_fits": null,
+ "unknown_questions": [],
+ "unknown_answered": false,
+ "clear_yes": null,
+ "summary": "Transcript ends after the agent's first needs question with no buyer reply and no offer (ended_by unknown, likely cut off).",
+ "quote": "What would you most like to improve: internet speed, Wi‑Fi coverage, mobile service, or TV?"
+}

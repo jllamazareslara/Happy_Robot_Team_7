@@ -70,3 +70,8 @@ state:    HappyRobot development head 01a2223d-a48a = live deployment, 0 uncommi
 gate:     champion (2 batches, 1 run per buyer each) vs hotfix-10pct pass: +1,059, P(gain) 0.81, close rate 50% -> 56%: continue, not proven and not worse, so no rollback.
 started:  stage 1 labels of the 20 lost champion runs (conversation-analyst x2); first own test buyers G-001 (unverifiable detail, honest answer sells), G-002 (decided and hurried, punishes over-discovery), G-003 (no need, must not be sold) on new branch `coach-5-gsuite` (01a22251-4f24, identical to dev), validated with 1 run each.
 next:     loss map from labels; G runs as the champion's G benchmark; copy the G suite to `juan-d4-reassure` (ask Juan) so candidate B gets the G layer.
+
+## 14:27 · stage 1 loss map of the champion (20 lost runs labelled, 2 batches)
+saw:      unanswerable_detail is the biggest loss on both batches: 4-5 runs, 3,145-3,635 EUR per pass (channels, taxes/VAT included, 12-month price permanence, ping; the agent offers written details and the buyer waits or asks for a callback: P-002, P-008, P-010, P-011, P-013, P-015, P-016). Then ended_too_early 528-2,219 (P-001 hangs up after the opener; P-002/P-014 transcripts stop on the agent's first question, ended_by unknown: possible platform cut-offs, a noise source), wrong_offer 877 (P-008, unneeded LINE_UNL), no_need P-005/P-019.
+learned:  the loss map points at the same mechanism as Juan's candidate B (`juan-d4-reassure`, unknown-detail-reassure): the coach backs it and does not write a second version. Note: `needs_asked_before_offer` is only labelled on lost runs, so it is not comparable across batches yet.
+fix:      metrics.py reads labels written in cp1252 by subagents on Windows.

@@ -1,0 +1,75 @@
+{
+ "batch": "runs\\development-branch\\d1-on-offer-01a2223d-a48a",
+ "public_eur_per_pass": 6568.6,
+ "public_buyers": 20,
+ "min_runs_per_buyer": 1,
+ "own_eur_per_pass": 0,
+ "own_buyers": 0,
+ "held_out_eur_per_pass": null,
+ "behaviour": {
+  "close_rate": 0.5,
+  "avg_max_discount": 1.25,
+  "questions_first3": 1.7,
+  "words_per_turn": 32.15,
+  "agent_turns": 4.55,
+  "agent_ended_call": 0.35,
+  "double_orders": 0,
+  "needs_asked_before_offer": 0.2,
+  "clear_yes_on_orders": null,
+  "labelled_runs": 10
+ },
+ "own_behaviour": null,
+ "loss_map": {
+  "ended_too_early": {
+   "runs": 2,
+   "eur_per_pass": 528.0,
+   "buyers": [
+    "P-001",
+    "P-014"
+   ]
+  },
+  "unanswerable_detail": {
+   "runs": 5,
+   "eur_per_pass": 3634.6,
+   "buyers": [
+    "P-002",
+    "P-010",
+    "P-011",
+    "P-013",
+    "P-016"
+   ]
+  },
+  "sold": {
+   "runs": 10,
+   "eur_per_pass": 0.0,
+   "buyers": [
+    "P-003",
+    "P-004",
+    "P-006",
+    "P-007",
+    "P-009",
+    "P-012",
+    "P-015",
+    "P-017",
+    "P-018",
+    "P-020"
+   ]
+  },
+  "no_need": {
+   "runs": 2,
+   "eur_per_pass": 0.0,
+   "buyers": [
+    "P-005",
+    "P-019"
+   ]
+  },
+  "wrong_offer": {
+   "runs": 1,
+   "eur_per_pass": 877.0,
+   "buyers": [
+    "P-008"
+   ]
+  }
+ },
+ "own_loss_map": null
+}

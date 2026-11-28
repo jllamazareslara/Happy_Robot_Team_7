@@ -1,0 +1,16 @@
+{
+ "buyer": "P-016",
+ "run": "f33ebdb8",
+ "loss_category": "unanswerable_detail",
+ "loss_turn": 5,
+ "needs_asked_before_offer": false,
+ "first_offer_fits": true,
+ "unknown_questions": [
+  "VAT included",
+  "price permanence"
+ ],
+ "unknown_answered": false,
+ "clear_yes": null,
+ "summary": "Fitting offer (49 vs 56 budget) but buyer wanted VAT and permanence confirmed; agent could only promise written confirmation and call ended.",
+ "quote": "I can't verify from the offer whether €49 includes VAT or guarantee that the price stays unchanged permanently; I can confirm those details in writing."
+}

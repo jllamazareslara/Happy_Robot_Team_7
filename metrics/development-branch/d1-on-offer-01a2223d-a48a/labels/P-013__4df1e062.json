@@ -1,0 +1,15 @@
+{
+ "buyer": "P-013",
+ "run": "4df1e062",
+ "loss_category": "unanswerable_detail",
+ "loss_turn": 7,
+ "needs_asked_before_offer": false,
+ "first_offer_fits": true,
+ "unknown_questions": [
+  "series channels in TV pack"
+ ],
+ "unknown_answered": false,
+ "clear_yes": null,
+ "summary": "Fitting offer (59 vs 66 budget); buyer would order only if series channels were included, agent could not verify and call ended awaiting written lineup.",
+ "quote": "The TV package includes sports and movies, but I can't verify the specific series channels."
+}

@@ -1,0 +1,13 @@
+{
+ "buyer": "P-019",
+ "run": "7df7f7aa",
+ "loss_category": "no_need",
+ "loss_turn": 2,
+ "needs_asked_before_offer": false,
+ "first_offer_fits": null,
+ "unknown_questions": [],
+ "unknown_answered": null,
+ "clear_yes": null,
+ "summary": "Buyer is moving to Germany and does not need a contract; agent offered callback then closed.",
+ "quote": "I'm moving to Germany next month for work, so I won't need a new contract here."
+}

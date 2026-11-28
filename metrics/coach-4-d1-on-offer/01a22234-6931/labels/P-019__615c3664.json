@@ -1,0 +1,13 @@
+{
+ "buyer": "P-019",
+ "run": "615c3664",
+ "loss_category": "no_need",
+ "loss_turn": 3,
+ "needs_asked_before_offer": false,
+ "first_offer_fits": null,
+ "unknown_questions": [],
+ "unknown_answered": false,
+ "clear_yes": null,
+ "summary": "Buyer is moving abroad and asked to close the inquiry; agent offered callback or close, buyer closed.",
+ "quote": "Please close the inquiry. I’m moving to Germany next month and won’t need anything here."
+}

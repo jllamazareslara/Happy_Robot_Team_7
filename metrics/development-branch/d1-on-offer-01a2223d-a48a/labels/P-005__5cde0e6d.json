@@ -1,0 +1,13 @@
+{
+ "buyer": "P-005",
+ "run": "5cde0e6d",
+ "loss_category": "no_need",
+ "loss_turn": 3,
+ "needs_asked_before_offer": false,
+ "first_offer_fits": null,
+ "unknown_questions": [],
+ "unknown_answered": null,
+ "clear_yes": null,
+ "summary": "Buyer just renewed a one-year contract elsewhere at 25 EUR; agent accepted and closed after one push.",
+ "quote": "I've just renewed a one-year contract with my current provider. I pay €25 a month, so I don't need anything right now."
+}

@@ -1,0 +1,16 @@
+{
+ "buyer": "P-008",
+ "run": "fd73570e",
+ "loss_category": "unanswerable_detail",
+ "loss_turn": 8,
+ "needs_asked_before_offer": true,
+ "first_offer_fits": true,
+ "unknown_questions": [
+  "ping/latency quality",
+  "1 Gb one-line unlimited plan"
+ ],
+ "unknown_answered": false,
+ "clear_yes": null,
+ "summary": "Agent offered FIB_1G_2 (extra line) and could not answer the ping question; buyer passed over missing latency facts and the extra line.",
+ "quote": "No, thanks. Without verified latency and a suitable one-line plan, I’ll pass."
+}

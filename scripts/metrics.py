@@ -72,7 +72,11 @@ def load_batch(d):
         h = hard(run)
         lab = os.path.join(labels_dir, f"{h['buyer']}__{h['run']}.json")
         if os.path.exists(lab):
-            L = json.load(open(lab, encoding="utf-8"))
+            raw = open(lab, "rb").read()
+            try:
+                L = json.loads(raw.decode("utf-8"))
+            except UnicodeDecodeError:  # a subagent on Windows may write cp1252
+                L = json.loads(raw.decode("cp1252"))
             h.update({k: L.get(k) for k in ("loss_category", "loss_turn", "needs_asked_before_offer",
                                              "first_offer_fits", "unknown_questions", "unknown_answered",
                                              "clear_yes", "summary", "quote")})
