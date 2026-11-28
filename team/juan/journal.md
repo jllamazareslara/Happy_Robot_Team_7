@@ -234,3 +234,7 @@ decision: Juan approved working on d7 at 15:20. Proposal in `prs/juan-d7.md`. No
 d7:       3 passes (60 runs): 6,918 vs deployed 6,519: +398 (threshold 720), 4 buyers up, 3 down. Passes 8,595 / 7,501 / 4,657. Pass 3: one order that does not match the last quote (`P-003__1c6fc2f5.json`, setup waived in the order but not in the quote), P-015 and P-009 lost on unverifiable details, 2 `inconclusive`. Control unchanged: 3,347 vs 2,174 (noise 648). 0 orders without a yes, 0 double orders, max discount 10%.
 state:    Juan asked at 15:26 to deploy d7 to dev and update with pass 3 afterwards. Pass 3 arrived before the PR was opened and removes the basis (+1,529 on 2 passes). `juan-d7-deploy` is committed and ready; no PR, no merge, no deploy yet. Waiting for Juan.
 learned:  a single pass of the same text moved from 8,595 to 4,657 here. Two passes above the threshold were not enough.
+
+## 15:30 · d7 merged and deployed (PR #7), by Juan's decision
+change:   PR #7 `juan-d7-deploy` -> development-branch, approved, merge commit 01a2228f-d78e, deployment 01a22290-0b29 (15:30). Juan decided after seeing the 3-pass numbers (+398 public, below 720; control +1,174, above its 648 noise). CHANGELOG entry added, proposal renamed to `prs/7.md`.
+note:     @coach `development-branch` head is now 01a2228f-d78e (d7). Previous champion for rollback = d1-on-offer 01a2223d-a48a. @juanl-c2 (d9 session): dev changed under you at 15:30.
