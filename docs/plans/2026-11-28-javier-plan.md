@@ -101,3 +101,31 @@ Order: C1 → C2 → C4 → C3 → C5, each measured on 20 public + 10 held-out 
 - Public baseline on main has only 1 run per buyer so far (Juan's repeat pass not yet collected; don't collect it ourselves into `runs/development-branch/`, it would collide).
 - `/watch` assumes one folder per commit; with the pending-commit quirk, brief collectors with explicit folders instead.
 - company_docs has no TV-channel or tax facts (Pablo confirmed): the agent must offer written confirmation, never invent.
+
+## Coach v1 plan (proposed 12:05, awaiting OK)
+
+**Goal:** a loop that on its own diagnoses lost calls → picks one change → edits `javier` → runs 30 buyers ×2 → scores → keeps or reverts → logs. It makes C2–C5 itself, so the demo shows the coach finding them. Stop by 15:30.
+
+**Split by who can touch HappyRobot:** only Claude sessions have the HappyRobot MCP (OAuth in Claude Code). So:
+- **Deterministic Python** (no MCP) → built by **GPT subagents** (Codex, gpt-6.2-sol) in worktrees, in parallel.
+- **HappyRobot steps** (edit, commit, run, collect, revert) → `claude -p` headless with a `coach-step` skill (Sonnet), called by the Python driver.
+- **Proposer** (diagnose + choose edit) → `claude -p` (Sonnet now, Opus later), reads run files + current prompt, outputs a JSON edit spec.
+
+| # | Piece | Builder | Done when |
+|---|---|---|---|
+| K1 | `coach/evaluate.py`: one command `uv run coach/evaluate.py --base <dir> --cand <dir> [--buyers heldout.json]` → JSON verdict: per-buyer delta, total, noise band (pass-to-pass spread), KEEP if total > noise and no buyer that sold in all base runs sells in 0 cand runs, and held-out not worse; else REVERT. Reuses `scripts/score.py` functions. pytest on fixture runs | GPT | tests pass; verdict on C1 data matches hand reading |
+| K2 | `coach/guard.py`: lints a proposed prompt/tool-description diff: no public buyer names/budgets/persona phrases (from data/buyers.json + heldout), tool names/params unchanged, no "the buyer/customer will hang up if" style text, length cap | GPT | tests with good/bad examples |
+| K3 | `coach/loop.py` driver: state in `coach/state.json` (iteration, current commit, baseline dir, time budget), calls proposer → guard → coach-step apply → coach-step run+collect → evaluate → coach-step revert if needed → writes `coach/LOG.md` row + journal entry + `scripts/sync.sh`. Dry-run mode with stubbed steps | GPT | dry-run completes 2 iterations on stubs |
+| K4 | `coach/runs_by_window.py`: split collected run files into iteration folders by `branch_name` + `created_at` window (fixes the pending-commit-id quirk) | GPT | test on today's mislabelled C1/baseline files |
+| K5 | `.claude/skills/coach-step/SKILL.md`: `apply <spec.json>` (update_prompt/update_tool, commit_branch), `run` (30 tests ×2, wait, collect with run-collector into `runs/javier/<iter>/`), `revert <commit>` | me (Claude) | one live apply+run on C2 |
+| K6 | `coach/propose.md` prompt: inputs = diagnosis of latest iteration, strategy library (docs/3-WORKING.md techniques), log of tried/failed changes; output = one change as JSON ops + hypothesis + expected buyers | me, Opus refines later | produces C2-like spec from C1 runs |
+
+**Timeline**
+- 12:05–12:15: finish C1 collection + score (me), launch K1–K4 to 4 GPT subagents in parallel.
+- 12:15–12:45: K5 + K6 (me) while GPT builds; review their diffs as they land.
+- 12:45–13:00: first live iteration (coach makes C2), check numbers by hand.
+- 13:00–14:30: loop runs unattended (~25 min/iteration → 3–4 iterations); Opus refines proposer between iterations.
+- 14:30: best `javier` commit vs teammates' branches (same evaluate.py); combine.
+- 15:15 confirm run · 15:45 merge+deploy (team OK) · screen-capture the loop + `coach/LOG.md` for the demo.
+
+**Risks:** each iteration costs ~60 runs and ~20 min wall time; if the org rate-limits runs, drop to public ×2 + held-out ×1. GPT children can't call HappyRobot, so their tests use recorded run files only.
