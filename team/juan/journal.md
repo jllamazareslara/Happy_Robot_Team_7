@@ -229,3 +229,8 @@ verdict:  by the rule written at 15:14 (public not below 6,441) d9 fails: no PR,
 ## 15:25 · d7 after 2 passes and control: passes the PR conditions, proposal written
 d7:       2 passes (40 runs): 8,048 EUR per pass vs deployed 6,519 (3 passes): +1,529, 7 buyers up, 1 down; threshold 882 (2 runs per side). Close rate 52% -> 68%. 27 orders, all valid, 0 double orders, max discount 10%, 0 Northstar failures. Control 8 x2: 3,347 of 5,213 vs deployed reference 2,174 (noise 648): no veto.
 decision: Juan approved working on d7 at 15:20. Proposal in `prs/juan-d7.md`. Not opened, not merged, not deployed: Juan decides. Pass 3 launched 15:24.
+
+## 15:28 · d7 pass 3: public gain falls to +398, below the threshold; deploy held for Juan's decision
+d7:       3 passes (60 runs): 6,918 vs deployed 6,519: +398 (threshold 720), 4 buyers up, 3 down. Passes 8,595 / 7,501 / 4,657. Pass 3: one order that does not match the last quote (`P-003__1c6fc2f5.json`, setup waived in the order but not in the quote), P-015 and P-009 lost on unverifiable details, 2 `inconclusive`. Control unchanged: 3,347 vs 2,174 (noise 648). 0 orders without a yes, 0 double orders, max discount 10%.
+state:    Juan asked at 15:26 to deploy d7 to dev and update with pass 3 afterwards. Pass 3 arrived before the PR was opened and removes the basis (+1,529 on 2 passes). `juan-d7-deploy` is committed and ready; no PR, no merge, no deploy yet. Waiting for Juan.
+learned:  a single pass of the same text moved from 8,595 to 4,657 here. Two passes above the threshold were not enough.

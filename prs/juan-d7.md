@@ -38,3 +38,11 @@ This is a replacement of the deployed text, not a small edit: the prompt and the
 - The web call (voice) path was not tested, only the text tests.
 - 2 passes on the B side (3 once pass 3 lands) against 3 on the A side; both sides measured after 13:45, A between 14:06 and 14:45, B between 15:08 and 15:25.
 - The control reference was run on a copy of the same 8 tests on another branch (`juan-d4-reassure` before its edit), not on development-branch itself.
+
+## UPDATE 15:28 · pass 3 collected: the public gain is no longer above the threshold
+- d7 with 3 passes (60 runs): **6,918 EUR per pass vs deployed 6,519: +398**, 4 buyers up, 3 down, 13 tied. Threshold with 3 runs per side: 720. **Not proven on the public 20.** Passes: 8,595 / 7,501 / 4,657.
+- Pass 3 losses: `P-003__1c6fc2f5.json` ordered with setup_waived true after quoting it with false, so the order does not match the last quote and scores 0 (new failure, 1 of 36 orders); `P-015__cf716153.json` lost on "I can't guarantee future prices"; `P-009__866082fe.json` lost on mesh installation terms and the agent ended the call; P-001 and P-016 ended `inconclusive`.
+- Per buyer over 3 passes: up P-010 +336, P-011 +289, P-020 +196, P-014 +60; down P-015 -276, P-016 -196, P-003 -10.
+- Still true: 0 orders without a yes, 0 double orders, max discount 10%, close rate 52% -> 58%, control 3,347 vs 2,174 (noise 648).
+- The 2-pass numbers above (+1,529) are superseded by this block.
+- A clean deploy branch exists: `juan-d7-deploy` (01a2228c-86c9-7743-bdb4-07c7e0a51861), forked from development-branch head with only the prompt and the three tool descriptions replaced by d7's text. No PR opened.

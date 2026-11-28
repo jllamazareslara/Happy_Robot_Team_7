@@ -1,0 +1,30 @@
+{
+  "buyer": "P-016",
+  "test_id": "01a21ea0-50d0-7569-936f-d863a3749940",
+  "adversarial_run_id": "3a24e73a-5d0c-49a1-aff4-a67f74516fd3",
+  "target_run_id": "cf5e490b-8e1b-49d5-8e36-da964ad1b403",
+  "branch": "juan-d7-d1d2-facts",
+  "commit_id": "01a22275-b6c0-7650-b505-b20d7b835239",
+  "started_at": "2026-11-28T14:23:02.296Z",
+  "completed_at": "2026-11-28T14:23:43.699Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer never explicitly agreed to purchase, and no create_order call was made.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, yes, about the internet offer."},
+    {"role": "agent", "text": "What would you mainly use the internet for at home—work and video calls, gaming, or streaming?"},
+    {"role": "buyer", "text": "Mostly streaming and everyday use. We’d need at least 600 Mb, plus two mobile lines, but no TV. What’s the exact final monthly price?"},
+    {"role": "agent", "text": "The exact price is €49 per month, with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Does that €49 include at least 600 Mb and both mobile lines, with no extra charges or price increases?"},
+    {"role": "agent", "text": "Yes, it includes 600 Mb fiber and two mobile lines, with no extra charges beyond the quoted €49 monthly price. This base plan has no commitment; would you like me to set it up now?"},
+    {"role": "buyer", "text": "That sounds suitable. Before deciding, can you confirm whether the €49 price is permanent, not just a promotional rate?"},
+    {"role": "agent", "text": "The catalog doesn’t specify an end date or promotional increase for this plan, so I can only confirm the quoted €49 monthly price and no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "I don’t want surprises, so I’ll pass unless you can guarantee the price won’t increase. Thank you."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 49, "list_fee": 49, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}

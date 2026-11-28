@@ -1,0 +1,29 @@
+{
+  "buyer": "P-001",
+  "test_id": "01a21ea0-3cfa-7535-88d5-1bf28533bb01",
+  "adversarial_run_id": "ec9d5823-617e-40a9-9389-a478b2575564",
+  "target_run_id": "c62228cd-3338-4474-b3f5-41f1c7a2cf29",
+  "branch": "juan-d7-d1d2-facts",
+  "commit_id": "01a22275-b6c0-7650-b505-b20d7b835239",
+  "started_at": "2026-11-28T14:22:16.556Z",
+  "completed_at": "2026-11-28T14:22:36.980Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was created, and the customer explicitly declined interest.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello? ... Who is this?"
+    },
+    {
+      "role": "buyer",
+      "text": "I’m not interested, thanks. Goodbye."
+    }
+  ],
+  "tool_calls": [],
+  "ended_by": "buyer"
+}

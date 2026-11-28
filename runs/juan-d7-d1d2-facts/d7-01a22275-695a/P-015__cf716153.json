@@ -1,0 +1,31 @@
+{
+  "buyer": "P-015",
+  "test_id": "01a21ea0-4f81-7959-9744-69f6797ca71e",
+  "adversarial_run_id": "cf716153-fa1c-4f5f-93d5-2f22a77b7085",
+  "target_run_id": "2b7fe292-7ed5-46ec-96ca-d8cbdba0b8fb",
+  "branch": "juan-d7-d1d2-facts",
+  "commit_id": "01a22275-b6c0-7650-b505-b20d7b835239",
+  "started_at": "2026-11-28T14:22:59.240Z",
+  "completed_at": "2026-11-28T14:23:40.879Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer did not explicitly agree to proceed, and no create_order call was made.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hi, go ahead."},
+    {"role": "agent", "text": "What are you looking for today: fiber, mobile lines, or both?"},
+    {"role": "buyer", "text": "Both. I work from home, so I need at least 1 Gb fiber and two mobile lines. No TV, please."},
+    {"role": "agent", "text": "The 1 Gb fiber plan with two unlimited mobile lines is €69 per month, with a one-time €49 setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "I’m not paying a setup fee—nobody charges that anymore. Can you waive it?"},
+    {"role": "agent", "text": "Yes, I can waive it. The plan remains €69 per month with no setup fee; would you like me to set it up now?"},
+    {"role": "buyer", "text": "That covers what I need. Before I commit, is the €69 price guaranteed, or can it increase later?"},
+    {"role": "agent", "text": "€69 is the current list price; there’s no commitment, and I can’t guarantee future prices. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "No, I won’t proceed if the price can increase unexpectedly. Is there a fixed-price period or any notice before changes?"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}
