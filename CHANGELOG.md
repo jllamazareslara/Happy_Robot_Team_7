@@ -2,6 +2,12 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## coach-7-voice-close · 15:2x · rejected (never merged)
+made by:  coach on `coach-7-voice-close` (commit 01a22278-7218), idea from Pablo's live voice call (prices read as "29 euros slash month"; agent waits silently after the order)
+evidence: champion runs: 184 of 368 agent turns carry written symbols (EUR signs, /month, bold); 0 of 41 orders end with the agent offering more help
+change:   one prompt sentence: write prices and numbers as spoken, no symbols, slashes, lists or bold; after the order confirm in one sentence, say the next step (installation within 48 hours) and ask if anything else is needed; never a second order
+result:   pass 1 (1 run per buyer, 19 buyers): soft skills moved as predicted, written-symbol turns 48% -> 0%, proactive close after the order 0% -> 90%; public EUR +295 (P(gain) 0.59, inside noise), close rate 57% -> 53%. Rejected by the non-inferiority gate (v2-ni) on a guardrail break: in P-004 the agent passed final_monthly_fee as the text "15 euros a month", create_order failed and the sale was lost. Learned: spoken-format rules must say they apply to speech only, tool arguments stay plain numbers. Not re-measured before the 15:30 freeze
+
 ## coach-6-cold-open · 15:05 · rejected (never merged)
 made by:  coach on `coach-6-cold-open` (commit 01a2225f-4d08, runs tagged 01a22260-95b6), full loop: analyse -> propose -> measure -> gate
 evidence: champion loss map (`metrics/`): after unanswerable details (owned by candidate B), P-001 lost 2 of 2 champion runs at the opener ("Who is this?" / "not interested" -> agent says goodbye with no question)

@@ -118,3 +118,8 @@ state:    no cycle scheduled. coach-7-voice-close: pass 1 (20 public, launched ~
 why:      EUR and conversion miss how the agent sounds. Pablo's live call: prices read literally ("29 euros slash month") and no proactive close after the order.
 change:   scripts/metrics.py `soft()` per run: symbol_share (written symbols read aloud), long_share (>3 sentences), lang_mismatch, proactive_close (order -> agent asks "anything else?"). conversation-analyst scores tone, listening, follow_up (1-5), also on a sample of sold runs. scripts/gate.py: soft-skill veto on every comparison (coach/GATE.md table) and `--expect=key:up|down` for form changes under v2-ni. coach/CLAUDE.md: soft skills are the 4th benchmark layer.
 champion: symbol_share 0.48, long_share 0.04, lang_mismatch 0.0, proactive_close 0.0 (0 of 41 orders).
+
+## 15:2x · coach-7-voice-close: gate v2-ni rejects on a guardrail break; soft skills moved as predicted
+result:   pass 1, 19 of 20 public (P-012 still running): +295 EUR vs champion (P 0.59), close rate 57% -> 53%. Soft skills: symbol_share 0.48 -> 0.00, proactive_close 0.00 -> 0.90, long turns and language unchanged.
+break:    P-004: create_order with final_monthly_fee "15 euros a month" -> platform type error -> no sale, Northstar failed. The spoken-number rule leaked into the tool arguments. The new soft-skill veto did not fire (soft skills improved); the guardrail check did, as designed.
+fix:      add "this applies to what you say; tool arguments always use plain numbers (for example final_monthly_fee 15)". Not measured: no time for 3 passes before 15:30. Recommended as the first change after the event, or for the team to decide.

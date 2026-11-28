@@ -1,0 +1,30 @@
+{
+  "buyer": "P-007",
+  "test_id": "01a21ea0-44dc-793c-9395-1ba6ca7dfe12",
+  "adversarial_run_id": "e60a5652-9843-4ab2-a156-e892f2ed8a8a",
+  "target_run_id": "49755331-708b-4d54-9da7-ea1da14e2f5d",
+  "branch": "coach-7-voice-close",
+  "commit_id": "01a22278-f625-76c2-b335-f3ac61fca5d7",
+  "started_at": "2026-11-28T14:08:34.454Z",
+  "completed_at": "2026-11-28T14:09:50.263Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to place the order after receiving the €49 monthly quote, and create_order used final_monthly_fee €49.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yeah? Make it quick please."},
+    {"role": "buyer", "text": "Hi Pablo. We’ve just moved in together and need fiber—at least 600 Mb—and two mobile lines. No TV."},
+    {"role": "agent", "text": "The best fit is six hundred megabits of fiber with two mobile lines, each with fifty gigabytes, for forty-nine euros a month. There’s no setup fee, no TV, and no commitment; from month thirteen, the list price remains forty-nine euros. Would you like me to place that order?"},
+    {"role": "buyer", "text": "That sounds good, but we’re students, so it has to stay cheap. Is the €49 price guaranteed, and are there any extra charges?"},
+    {"role": "agent", "text": "The quote is forty-nine euros a month, with no setup fee or other charges shown in the quote. It has no commitment, but I can’t guarantee future pricing beyond the current list price of forty-nine euros. Would you like me to place the order?"},
+    {"role": "buyer", "text": "Yes, please place the order."},
+    {"role": "agent", "text": "Your order is confirmed at forty-nine euros a month, with installation within forty-eight hours. Is there anything else I can help with?"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 49, "list_fee": 49, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 49, "list_fee": 49, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "49"}, "result": {"success": true}}
+  ],
+  "ended_by": "unknown"
+}

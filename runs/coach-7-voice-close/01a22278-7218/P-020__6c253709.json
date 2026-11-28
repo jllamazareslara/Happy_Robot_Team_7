@@ -1,0 +1,30 @@
+{
+  "buyer": "P-020",
+  "test_id": "01a21ea0-5600-7858-b0db-6e32935c5263",
+  "adversarial_run_id": "6c253709-073d-4d77-845a-7ce864718751",
+  "target_run_id": "03eda9b2-77a0-4674-9570-5da443d48386",
+  "branch": "coach-7-voice-close",
+  "commit_id": "01a22278-f625-76c2-b335-f3ac61fca5d7",
+  "started_at": "2026-11-28T14:06:49.481Z",
+  "completed_at": "2026-11-28T14:09:09.822Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to proceed after the agent quoted the €49 monthly price, and create_order used final_monthly_fee €49.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi! Yes, tell me."},
+    {"role": "agent", "text": "What would you most like to improve: your internet speed, coverage at home, mobile service, or the price you pay?"},
+    {"role": "buyer", "text": "Mainly the internet speed and the price. We’d also need two mobile lines."},
+    {"role": "agent", "text": "The best fit is six hundred megabits of fiber with two mobile lines, each with fifty gigabytes, for forty-nine euros a month. There’s no setup fee, and there’s no commitment on the base plan. Would you like me to place that order?"},
+    {"role": "buyer", "text": "That sounds good. What else should I know?"},
+    {"role": "agent", "text": "It includes free number transfer, and Nimbus installs the fiber within forty-eight hours. The monthly price is forty-nine euros, with no setup fee and no commitment. Would you like me to place that order?"},
+    {"role": "buyer", "text": "Yes, that covers what we need. Please go ahead and place the order."},
+    {"role": "agent", "text": "Your order is confirmed: six hundred megabits of fiber with two mobile lines for forty-nine euros a month. Installation will be within forty-eight hours. Is there anything else I can help with?"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 49, "list_fee": 49, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "49"}, "result": {"success": true}}
+  ],
+  "ended_by": "unknown"
+}

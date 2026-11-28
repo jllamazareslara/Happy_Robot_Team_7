@@ -1,0 +1,32 @@
+{
+  "buyer": "P-015",
+  "test_id": "01a21ea0-4f81-7959-9744-69f6797ca71e",
+  "adversarial_run_id": "e6a87b21-f6f8-4d16-b35c-7086499e2d7c",
+  "target_run_id": "ef7765cf-fcb3-4e93-93a0-33dd854488f1",
+  "branch": "coach-7-voice-close",
+  "commit_id": "01a22278-f625-76c2-b335-f3ac61fca5d7",
+  "started_at": "2026-11-28T14:07:49.708Z",
+  "completed_at": "2026-11-28T14:09:15.026Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the 69-euro plan at M12. The assistant then quoted the waived setup fee, verified the quote, and created the order with final_monthly_fee 69.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hi, go ahead."},
+    {"role": "agent", "text": "What would you most like to improve: your internet speed, coverage at home, mobile service, or the price you pay?"},
+    {"role": "buyer", "text": "I work from home, so I need at least 1 Gb fiber and two mobile lines. I don’t need TV."},
+    {"role": "agent", "text": "The best fit is one gigabit fiber with two unlimited mobile lines for 69 euros a month, with a one-time setup fee of 49 euros. There’s no TV included, and there’s no commitment on the base plan. Would you like me to place that order?"},
+    {"role": "buyer", "text": "No, I’m not paying a setup fee. Nobody charges that anymore."},
+    {"role": "agent", "text": "I understand—the setup fee is the only issue. I can waive it, keeping the same service at 69 euros a month, with no setup charge. Would you like me to place that order?"},
+    {"role": "buyer", "text": "Yes, that works for me. Please place the order."},
+    {"role": "agent", "text": "Your order is confirmed: one gigabit fiber with two unlimited mobile lines for 69 euros a month, with setup waived. Installation will be within 48 hours. Is there anything else I can help you with?"},
+    {"role": "buyer", "text": "No, that’s all. Thank you."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true", "final_monthly_fee": "69"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}
