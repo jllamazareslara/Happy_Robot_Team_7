@@ -33,3 +33,9 @@ change:   bundled (one failure family, said so on purpose):
 expect:   P-018 valid (+504), P-003 leak gone (+83), P-011 and P-020 winnable (+450 to +630). The 8 won sales hold. Generalises to any buyer who is price sensitive or ready to buy: no buyer-specific text.
 result:   pending, 2 runs per buyer on `pablo-pricing`
 next:     -
+
+## 11:52 · v1 committed and running
+commit:   `01a221bf-de54-7cb6-b74c-17c3b1728e0f` on `pablo-pricing` ("v1 pricing ladder + quote-before-order + explicit close"). `compare_commits`: exactly 3 nodes modified (Prompt, price_quote, create_order). Tool names and parameters unchanged.
+lint:     no buyer names, budgets or persona details; nothing addressed to the simulated buyer.
+known conflict: Phase 1 still says "don't waste their time with questions" (Juan's lane), while my Phase 2 ladder step 1 asks what they pay and can pay. If Juan's discovery change lands first the conflict disappears; if not, watch for the agent skipping step 1.
+runs:     2 passes × 20 buyers launched at 11:50 (40 runs).
