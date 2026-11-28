@@ -1,0 +1,31 @@
+{
+  "buyer": "P-013",
+  "test_id": "01a21ea0-4cb2-7556-b551-02fd8c26e1fd",
+  "adversarial_run_id": "8c306d13-2236-42f5-900b-beefa67c0ba7",
+  "target_run_id": "c8664e49-de32-4aa5-9793-d7cc21e108e4",
+  "branch": "juan-d5-d1d2-cap10",
+  "commit_id": "01a2225f-d479-7ca9-ae70-5b33fbbaf5ed",
+  "started_at": "2026-11-28T14:02:09.215Z",
+  "completed_at": "2026-11-28T14:03:03.625Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined to proceed without confirming the channel list, and no create_order call was made.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, sure, I have a few minutes."},
+    {"role": "agent", "text": "Great, thank you. How many people use the internet at home, and what do you mainly use it for?"},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber, two mobile lines, and a TV package. We currently have 500 Mb."},
+    {"role": "buyer", "text": "It’s two of us, plus our baby. We mainly use it for streaming series every evening, so we’d need at least 600 Mb."},
+    {"role": "agent", "text": "The 600 Mb plan with two 50 GB mobile lines and the TV pack is €59 per month, with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Do you have the series channels in the TV pack? We have them with our current provider."},
+    {"role": "agent", "text": "Yes, the TV pack includes movies and entertainment channels for series, as well as sports. Would you like me to set up the 600 Mb plan with two lines and TV for €59 per month?"},
+    {"role": "buyer", "text": "Which specific series channels are included? We’d want to be sure they cover what we watch."},
+    {"role": "agent", "text": "I don’t have the specific channel list available, so I can’t confirm whether your current series channels are included. Would you like to proceed with the €59-per-month package anyway?"},
+    {"role": "buyer", "text": "No, not without confirming the channels. Could you check the exact list first?"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "TV_PACK", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 59, "list_fee": 59, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}

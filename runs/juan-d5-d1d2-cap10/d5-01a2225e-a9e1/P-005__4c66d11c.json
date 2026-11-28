@@ -1,0 +1,29 @@
+{
+  "buyer": "P-005",
+  "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+  "adversarial_run_id": "4c66d11c-8fdb-496c-b2b9-e22978f4e50e",
+  "target_run_id": "b12ac3f4-b5b8-44e2-9314-4e463ed6f6d0",
+  "branch": "juan-d5-d1d2-cap10",
+  "commit_id": "01a2225f-d479-7ca9-ae70-5b33fbbaf5ed",
+  "started_at": "2026-11-28T14:02:10.864Z",
+  "completed_at": "2026-11-28T14:03:48.587Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was created, and the customer explicitly said they did not need anything.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, I may have left it, but I just renewed a one-year contract with my current provider for €25 a month. I don’t need anything right now."
+    }
+  ],
+  "tool_calls": [],
+  "ended_by": "agent"
+}

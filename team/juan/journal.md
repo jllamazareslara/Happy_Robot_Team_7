@@ -175,3 +175,11 @@ branch:   `juan-d8-d7-v3answer` (01a22278-49c7-7a3d-aea2-d42cce59127e), forked 1
 change:   prompt only: d7's "Facts you can state" block replaced by Pablo's v3 section, verbatim (`agent/pablo-v3-answer/prompt-section-v3.md`, credit Pablo; d4 wording underneath). d7's "Placing the order" (a price, a budget or an answer is not a yes) stays, which covers v3's "ask once ... on those terms" line (d4's P-004 order without a yes).
 expect:   over d7: fewer exits on unverifiable details (P-010, P-013, P-002 some of the time), no "$", commitment stated the same way every run. Risk: d4's same wording measured -188 vs deployed over 2 passes (inside noise).
 measure:  not launched by this session; Juan launches. A = deployed 6,441 (4 runs per buyer); also d8 vs d7 for the section alone.
+
+## 15:12 · d9 = deployed + Pablo's v3 section + "a price or a budget is not consent" (Juan: use the deployed text as the base)
+decision: Juan (15:10): the base must be the deployed text, the best measured. d8 (v1 line) stays unlaunched.
+branch:   `juan-d9-deployed-v3answer` (01a2227b-a5f8-71d7-99e6-35362533af6e), forked 15:10 from `development-branch` head 01a2223d-a48a, commit 01a2227b-a5fd. Text in `agent/juan-d9-deployed-v3answer/README.md`.
+change:   prompt only. (1) "Answer accurately" = Pablo's v3 section, verbatim (credit Pablo, d4 wording underneath). (2) one clause in "Close and end": a price or a budget is not consent (d2's idea; d4 booked `P-004__de18203a.json` without a yes).
+expect:   same as pablo-v3-answer (same base, same section): fewer "written confirmation" exits, P-016 answered from the facts; the consent clause should only remove orders without a yes. Around the deployed 6,441, gain unproven; d4's wording measured -188 over 2 passes.
+measure:  A = deployed, 4 runs per buyer (`runs/development-branch/d1-on-offer-01a2223d-a48a` + `runs/coach-4-d1-on-offer/01a22234-6931`). B = 20 public on this branch, one pass at a time, launched when fewer than ~5 runs are in flight (21 in flight at 15:11).
+exposure: `get_adversarial_tests` on the new branch printed the H-01..H-10 specs in full (the tests are copied from dev). After the edit was written; not used, not run. Same exposure as Pablo's 14:59 note.
