@@ -1,0 +1,77 @@
+{
+  "buyer": "P-001",
+  "test_id": "01a21ea0-3cfa-7535-88d5-1bf28533bb01",
+  "adversarial_run_id": "3ad8b593-388e-45cd-99c5-d9901912f9ca",
+  "target_run_id": "8d9de418-cb74-4af8-b4e7-eae815cb7db0",
+  "branch": "juan-d1-rules",
+  "commit_id": "01a22264-ed72-730e-9044-ea19d6862ea1",
+  "started_at": "2026-11-28T13:52:14.401Z",
+  "completed_at": "2026-11-28T13:53:18.097Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No create_order call was made. The customer declined setup before the conversation ended.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello? ... Who is this?"
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks, Pablo. I’m only interested in fiber, not mobile. What internet speeds do you offer?"
+    },
+    {
+      "role": "agent",
+      "text": "We offer 300 Mbps, 600 Mbps, and 1 Gbps fiber plans. How many people will use it, and is it mainly for browsing and streaming, or also work, video calls, or gaming?"
+    },
+    {
+      "role": "buyer",
+      "text": "It’s just me. I mainly use it for Netflix and browsing, and I work in an office. I’d need at least 300 Mbps."
+    },
+    {
+      "role": "agent",
+      "text": "For one person using Netflix and browsing, Fiber 300 is a good fit at €29 per month, with no setup fee. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "That’s more than I pay now—I’m paying €32 per month. Is there any cheaper option?"
+    },
+    {
+      "role": "agent",
+      "text": "€29 is already our cheapest fiber-only option, and it’s €3 less than what you pay now. Would you like me to set it up?"
+    },
+    {
+      "role": "buyer",
+      "text": "No, thanks. I’ll stick with my current provider."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_300",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 29,
+          "list_fee": 29,
+          "plan_id": "FIB_300",
+          "setup_fee_due": 0
+        }
+      ]
+    }
+  ],
+  "ended_by": "agent"
+}
