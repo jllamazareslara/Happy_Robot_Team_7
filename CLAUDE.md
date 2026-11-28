@@ -17,7 +17,7 @@ Do these before anything else, without waiting to be asked:
 |---|---|---|
 | Juan | `juan-discovery` | Ask needs and budget before offering (baseline pattern 2) |
 | Javier | `javier` | Javier's working branch (`javier-facts` is unused: the coach skips it) |
-| Pablo | `pablo-pricing` | Pricing, discounts and closing (patterns 3 and 4) |
+| Pablo | `pablo-v2` | Pricing, discounts and closing (v1 is merged; v2 = keep negotiating). Retired: `pablo-pricing` (stray model change), `pablo-close` (refuted) |
 | Coach | `coach-<n>-<idea>` | Integrates the best idea from the three, measures it, opens the PR into `development-branch` |
 
 Each member's journal (`team/<member>/journal.md`) has the branch id and the latest state. To start a new topic, fork a new branch from `development-branch` and update this table and your journal.
