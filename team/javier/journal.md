@@ -1,6 +1,6 @@
 # Journal · Javier Cruz
 
-HappyRobot branch: _not created yet_ (name it `javier-<topic>`)
+HappyRobot branch: `javier-facts` (id `01a221af-da0e-76d0-81aa-446c747f02e7`), forked from `development-branch` at 11:25. Topic: baseline Pattern 1, questions the agent can't answer (commitment, fixed price, taxes, TV channels; ~4156 EUR lost).
 
 Append one entry per hypothesis or finding, newest at the bottom. `/watch` adds its own entries.
 
