@@ -137,3 +137,8 @@ verdict:  gate v2-ni continue: not enough runs to show non-inferiority. Recommen
 ## 15:5x · PR #10 review: do not approve (low confidence)
 review:   prs/10__review.md (also a comment on HappyRobot PR #10). development-branch moved after the fork: d8 merged, then reverted, rollback merge 01a2229e-3fe1 (15:45) puts dev back on the d1-on-offer text. PR #10 now shows Prompt and all three tool descriptions as changed plus 1 merge conflict: merging would bring back d7, which the team rolled back, plus the coach-8 paragraph, none of it measured against the current dev. Numbers reproduce: -845 EUR (1 run), fewer deals (58% -> 50%), soft skills 55% -> 0% symbols, 0% -> 100% proactive close.
 next:     recommend closing PR #10 unmerged; the voice paragraph is the first change to port onto the deployed text after the event.
+
+## 15:50 · PR #10 must not be merged: its base (d7) was rolled back
+saw:      PR #10 (coach-8, source 01a22292-a08b) was forked from d7 (merge 01a2228f-d78e). At 15:46 PR #9 reverted d7 and d8; development-branch head = 01a2229e-3fe1 = d1-on-offer, deployed. Merging PR #10 would bring back the whole d7 text (leaderboard 3,012) plus the coach-8 paragraph.
+decision: PR #10 stays unmerged; recommend closing it. A port of the coach-8 paragraph onto d1-on-offer has no runs and the 15:55 deploy leaves no time for one, so nothing new is deployed by the coach. d1-on-offer stays the champion. PR #3 (Javier, offer-selection only, open since 12:27) is also stale: do not merge.
+next:     after the event, port the coach-8 paragraph onto d1-on-offer as coach-9 and run 3 passes under gate v2-ni.
