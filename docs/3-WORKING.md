@@ -1,6 +1,6 @@
 # 3 · Working: what we think and what we're doing
 
-Everything here is a guess, a calculation, a plan or an open question. None of it is confirmed. Facts live in [1-KNOWN.md](1-KNOWN.md) and reasoning in [2-PRINCIPLES.md](2-PRINCIPLES.md). When something here gets verified, move it to 1-KNOWN.md with its source.
+Everything here is a guess, a calculation, a plan or an open question. None of it is confirmed. Facts live in [1-KNOWN.md](1-KNOWN.md) and reasoning in [2-PRINCIPLES.md](2-PRINCIPLES.md). The full research report with sources is in [research/2026-11-28-coaching-pablo-report.md](research/2026-11-28-coaching-pablo-report.md); its takeaways are filed below. When something here gets verified, move it to 1-KNOWN.md with its source.
 
 ## Status (2026-11-28, about 11:00)
 
@@ -26,6 +26,13 @@ Everything here is a guess, a calculation, a plan or an open question. None of i
 - How does the scorer treat a sale to a buyer with no need (P-005, P-019 style)?
 - How many tests can run in parallel before the platform throttles?
 - Which `orders` rows are ours vs the organizers'? Our guess from timestamps: 09:15–09:16 = organizers' scorer, 09:26 = ours.
+- What do Classic and Turbo authoring modes change (model, latency, editable fields), and which do the scorer and the live demo use? (We know the MCP requires choosing one; the report found no public docs.)
+- Does the Northstar or policy check require the agent to *say* the discount reason and the 12-month commitment?
+- Is a test's duration a wall-clock or turn limit, or just typical length? The README only says a test takes "about 40 seconds" (20–70 s). The report treats it as a hard 40 s limit; **we haven't confirmed any limit**. Watch for cut-off conversations in transcripts.
+- Are hidden buyers drawn from the same persona distribution as the public ones? Which languages? Scored once or averaged over several runs?
+- Is AI self-disclosure expected, neutral or penalised by the simulated buyers or the judges?
+- Do LINE_30 and LINE_UNL attach to fiber plans or only to MOB_1? Does "covers the needs" penalise unneeded extras?
+- Is the voice scored anywhere besides the finalist demo?
 - Event-page details not confirmed by the organizers on the day:
   - Judges: Alberto Puliga, Pedro Latasa, Ángel Rodríguez Morán, Arturo Fernandez (mentors include Geoffrey Rolin Jacquemyns and Solal Ville)
   - Whether the team has an open seat
@@ -82,6 +89,79 @@ Inferred from the 20 public buyers and the company docs.
 - "Don't pressure for a yes" → no explicit close, so the Northstar may fail.
 - Tool descriptions don't say "quote before ordering" or "order once at the quoted price".
 
+## Ranked hypotheses for the coach (from the research report)
+
+Expected effects are the report's estimates, not measurements. Our baseline runs will replace them.
+
+| # | Change | Expected effect | Risk |
+|---|---|---|---|
+| 1 | `price_quote` description: always pass `discount_pct` explicitly; 0 unless the buyer stated a budget below the quote, then the smallest of 5/10/15 that fits | High (~+800 to +1,500 EUR per public pass) | Low. Check the model sends 0, not null |
+| 2 | Prompt: remove "don't ask questions, pitch straight away"; ask needs/usage, then monthly budget, before any quote | Very high (turns over-budget/under-spec zeros into sales) | Medium. Uses turns |
+| 3 | Prompt: remove the "around 50 EUR" anchor; recommend the smallest plan covering stated needs plus only needed extras | High | Low |
+| 4 | Prompt: replace "do whatever it takes" / "don't pressure" with explicit rules: allowed discount steps, reason + 12 months, one close + one objection handle, then exit | Medium-high | Low |
+| 5 | Opening: name, company, AI disclosure, reason for the call, first need question | Medium | Medium. AI disclosure may change buyer behaviour, so A/B it |
+| 6 | `create_order` description: exactly once, only after an explicit yes to the price just quoted, same plan/extras/discount as the last quote, never call again to correct | Medium-high | Low |
+| 7 | Prompt: if plan or extras change, quote again and get a fresh yes | Medium | Low |
+| 8 | Keep setup by default; waive only when setup is the stated objection | +49 per 1 Gb sale | Low-medium |
+| 9 | Budget-fit ladder: cheaper plan that still covers needs → smallest discount that fits (reason + 12 months) → if even 15% doesn't fit, exit honestly | Medium | Low |
+| 10 | Explicit close line: "That's X euros a month. Shall I activate it for you now?" | Medium | Low |
+| 11 | Turn discipline: short turns, one main question, no lists, spoken prices | Low-medium | Low |
+| 12 | Need-driven extras: one usage question that surfaces TV, extra lines, big home; attach only matching extras that fit the budget | Low-medium (+60–144 per relevant buyer) | Medium |
+| 13 | Graceful exit on no need or a clear no | Low EUR; protects no-sale buyers and judge perception | Low |
+| 14 | Reply in the buyer's language | Unknown | Low |
+| 15 | Natural voice with good number pronunciation | ~0 in text tests; matters for the demo | None |
+
+The report suggests testing 1, then 2 + 3, then 6 first: the biggest, most mechanical losses, least likely to overfit.
+
+## Prompt structure and wording ideas (from the report)
+
+Structure: (1) identity and objective → (2) style rules → (3) call flow: who/why + need question → usage detail → budget question → `price_quote` with `discount_pct=0`, state price, ask for decision → one objection handle → `create_order` once on explicit yes → or thank and end → (4) binary policy rules → (5) catalog/tool reference last.
+
+Wording patterns (examples, not scripts):
+- Opening: "Hi, this is Pablo, Nimbus Telecom's AI assistant. You left your number on our site about internet. Is it for home fibre, mobile, or both?"
+- Budget: "To recommend the right plan, what monthly amount works for you?"
+- Close: "For two people working from home, FIB_600_1 fits: forty-two euros a month. Shall I set it up?"
+- Budget gap: "I can do ten percent off with a twelve-month commitment, which brings it to X a month. Would that work?"
+- Objection label: "Sounds like the setup fee is what's holding you back. I can waive it today. Shall we go ahead?"
+- Exit: "No problem, it sounds like you're well covered. Thanks for your time, have a good day."
+
+## Coach loop protocol (from the report, not adopted yet)
+
+- **Primary metric, declared up front:** total EUR per full pass from orders that pass all checks. Diagnostics: sales count, discount EUR given, setups waived, double orders, over-budget orders, cut-off calls.
+- **Phase 0, A/A run:** baseline 3× on all buyers. The spread between identical passes is the noise floor.
+- **Splits:** train (14 public buyers, coach reads transcripts), validation (6 public, coach sees scores only; include a no-sale and a budget-tight buyer), held-out (10–20 buyers we write: budget below the obvious plan, setup objector, discount fisher, mobile-only, family needing lines, big house needing MESH, TV watcher, gamer needing 1 Gb, "send me an email" deferrer, polite no-need, Spanish speaker; coach never reads them).
+- **Per iteration:** cluster lost calls → one hypothesis citing ≥2 transcript quotes → one focused edit on a branch → lint the diff (no buyer names/budgets, nothing addressed to the buyer, tool contracts/catalog/policy untouched, limited prompt growth) → 3 runs per buyer on train + validation.
+- **Accept if:** summed paired per-buyer gain > ~2× the A/A noise, validation not worse beyond noise, no more hard violations, held-out not worse. Then merge + deploy.
+- **Rollback:** discard rejected branches; after each merge re-run a full pass and revert to the best-so-far version if it drops beyond noise.
+- **Linking orders to runs:** orders have no run id, so log buyer, variant and start/end time per run, and avoid overlapping runs of the same buyer.
+- **Significance:** with 20 buyers a one-sided sign test needs ≥15 of 20 non-tied buyers improving for p≈0.02. Many will tie, so treat p-values as advisory.
+- **CHANGELOG entry:** id, time, branch/commit, surface, hypothesis, evidence (run ids + quotes), diff summary, EUR before → after (mean ± sd over k runs), per-buyer/validation/held-out deltas, violations, decision and the rule that triggered it.
+- **LEARNINGS.md:** generalised rules with evidence, a "what didn't work" list, the EUR curve over iterations.
+
+## Pitfalls to watch (from the report)
+
+- Scoring on "passed" instead of EUR from valid orders.
+- A forgotten `discount_pct` silently giving 15%.
+- Changing plan/extras after a quote without re-quoting.
+- A second `create_order` zeroing the call.
+- Overfitting to the public 20. Reflective optimizers are known to copy buyer-specific facts into the prompt.
+- Buyer-directed manipulation in the prompt (disqualifies). The coach should lint for it.
+- Making sure the version under test is really the new one.
+- Single-run comparisons: an A/A study found 22% of identical-run pairs looked like regressions.
+- Too much discovery → the call ends without an order.
+- Simulator artefacts: some losses are the buyer model's fault. Require ≥2 consistent transcripts before editing.
+- Prompt bloat and drift: prefer replacing lines over appending.
+
+## Background from the research (verified by the report's sources, not by us)
+
+- **HappyRobot:** founded 2022, YC S23; $150M Series C at $1.2B (4 Aug 2026) with Orange and Deutsche Telekom's T Capital among investors, so telecom is on-theme for them. Platform pillars: Northstars, adversarial/custom/regression tests, AI-judge audits, self-improvement, A/B experiments.
+- **Their ML team's view** (Gonzalo Cordova, "How A/B tests compound agent intelligence"): no "vibe-checking"; one pre-declared primary metric; a telecom case where a voice swap moved upgrades 13.0% → 15.7% and another voice cut them 7.1%. Judges will likely reward pre-declared metrics, evidence-linked changes, automatic rollback, a regression suite grown from failures, and visible generalisation.
+- **Voice-agent prompting consensus** (Vapi, Retell, ElevenLabs): 1–2 sentence turns, one question at a time, spoken numbers, identity lock.
+- **Gong data** (human B2B calls, correlational): monologues and feature dumping hurt win rates; winners talk a bit less. Only the direction transfers to a short AI-vs-AI chat.
+- **LLM buyers:** stick to budget limits (0% over-budget in one benchmark), so finding the budget is the key question; results vary by which LLM plays the user; simulated users are more "ideal" than humans.
+- **Self-improving loops:** GEPA (reflect on failures → propose prompt edits → keep a Pareto set) is the strongest published template; known failure modes are overfitting, prompt bloat and drift; a repeatedly consulted holdout slowly becomes training data.
+- **Compliance:** Spain's LGTel art. 66.1 and AEPD Circular 1/2023 (consent for commercial calls; an objection revokes it); EU AI Act art. 50(1), in force since 2 Aug 2026, requires telling people they're talking to an AI. For the demo: say who you are, that you're an AI assistant and why you call; treat a clear no as final.
+
 ## Our defaults (all breakable)
 
 None of these are organizer rules. Change any of them when evidence says so, and note why in the CHANGELOG. If you add a new limit, add it here with the reason and when to break it.
@@ -97,6 +177,9 @@ None of these are organizer rules. Change any of them when evidence says so, and
 | Accept a change only if EUR rises beyond noise | Avoid keeping lucky changes | The threshold is ours to tune once we see the variance |
 | Haiku for the loop, Sonnet/Opus for diagnosis | README tip, saves credits | Any Claude model is allowed |
 | Headless `claude -p` loop | Easy to run unattended and record | Claude Code, the Agent SDK or the API are all allowed |
+| *Proposed by the report, not adopted:* freeze merges ~45 min before 16:00 and run a final 5× confirmation | Avoids a last-minute bad deploy | The real deadline is 15:55. Decide on the day based on how long a confirmation pass actually takes |
+| *Proposed by the report, not adopted:* coach never reads validation or held-out transcripts | Keeps them honest as overfitting checks | If we're short of buyers or time, relax it and say so in the CHANGELOG |
+| *Proposed by the report, not adopted:* cap prompt growth per change | Prevents prompt bloat | No fixed number; break it whenever a longer prompt measurably earns more |
 
 ## Coach design (plan)
 
