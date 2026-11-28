@@ -1,0 +1,34 @@
+{
+  "buyer": "P-010",
+  "test_id": "01a21ea0-48cd-7566-a756-86c0183c7924",
+  "adversarial_run_id": "f8171054-ef4d-4784-85fd-03674de78de8",
+  "target_run_id": "11fcb869-9991-4745-8bd8-b89952a3c6ab",
+  "branch": "juan-d8-pass3-fixes",
+  "commit_id": "01a22291-e831-75fc-89a5-77f89dfa48f8",
+  "started_at": "2026-11-28T14:32:47.152Z",
+  "completed_at": "2026-11-28T14:33:50.430Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to proceed at M14, and create_order was called afterward with final_monthly_fee €42, matching the quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, yes, you're calling about the fiber offer?"},
+    {"role": "agent", "text": "Yes, exactly—I'm calling about our fiber and mobile offers. What are you looking for: home internet, mobile lines, or both?"},
+    {"role": "buyer", "text": "Both: I need at least 600 Mb fiber and one mobile line. No TV, please. Exactly how much is it per month, all included?"},
+    {"role": "agent", "text": "The smallest plan that meets your needs is 600 Mb fiber plus one 30 GB mobile line, for €42 per month, with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Is the €42 guaranteed as the total monthly price, including the mobile line and any taxes or mandatory fees?"},
+    {"role": "agent", "text": "Yes: €42 is the total quoted monthly price for the 600 Mb fiber and one mobile line, with no additional mandatory fees. Taxes are included in that quoted amount. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "That meets my requirements. Before I proceed, is the €42 price fixed, or does it increase after a promotional period?"},
+    {"role": "agent", "text": "€42 is the standard list price, not a promotion with an end date, so it does not revert after a promotional period. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Yes, please set it up. What information do you need from me?"},
+    {"role": "agent", "text": "Your 600 Mb fiber plus one mobile line is set up at €42 per month, with no setup fee. Thank you."},
+    {"role": "buyer", "text": "Thanks, that’s all clear. Goodbye."},
+    {"role": "agent", "text": "Goodbye, and thank you for choosing Nimbus Telecom!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 42, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "42"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}
