@@ -1,13 +1,13 @@
 # The story of the day · Team 07
 
-_Kept by the repo steward for the final presentation. Last update 13:25._
+_Kept by the repo steward for the final presentation. Last update 14:25._
 
-## Three-minute demo script (draft, 13:25)
-1. (0:00-0:30) The problem: a sales agent, Pablo, sells fibre plans to buyers it has never met. Baseline earns 4,886 EUR per pass on the first pass and 5,796 averaged over two passes, of a ~11,776 ceiling.
-2. (0:30-1:15) The loop: three members each take one failure pattern; the coach collects every branch's runs, scores them with our scorer and trusts gains only above the noise (~1,000 EUR per pass, measured by two identical baseline passes: 4,886 vs 4,397).
-3. (1:15-2:00) What it found and did: the first v1 test said +24 EUR (noise) and the loop refused to call it a win; it found a stray model change and 7 platform failures hiding the result, forked a clean branch and reran 3 per buyer: 6,367 EUR per pass, 30 of 30 orders valid; first read +1,481, but when the coach re-measured the baseline with a second pass the gain shrank to +571 against a noise threshold of 553. Tell it as the coach correcting itself. That change (quote before order, smallest discount step with reason) was merged and deployed at 12:51. Show honesty: the reviewer gave MEDIUM confidence, because the baseline has 1 run per buyer and the held-out check is not done; a rollback path is written.
-4. (2:00-2:40) Live call with Pablo: [to fill in; `development-branch` now runs v1, not measured live yet].
-5. (2:40-3:00) What the coach learned without being told: a scripted "I can't confirm" fallback made the agent stop looking things up and repeat the same close (-2,597 EUR, rolled back); facts alone do not sell (+148, rejected); parallel runs trigger platform audit failures; branches inherit stray edits; held-out buyers need validation too.
+## Three-minute demo script (draft, 14:25)
+1. (0:00-0:30) The problem: a sales agent, Pablo, sells fibre plans to buyers it has never met. The starting agent earns 4,886 EUR per pass on the first pass and 5,796 averaged over two, of a ~11,776 ceiling (`runs/development-branch/01a21ea0-6f9a/`).
+2. (0:30-1:15) The loop: three members each take one failure pattern; the coach collects every branch's runs, scores them with our scorer and trusts a gain only above the noise. Show the noise honestly: the same text swings from ~4,900 to ~6,700 per pass and up to ~3,900 in the coach's backtest, so one pass proves nothing.
+3. (1:15-2:00) What it found and did: v1 (quote before order, smallest discount step) claimed +1,481, shrank to +571 and then +1,018 once the baseline had two passes: tell it as the loop correcting itself. Then the day moved under us: at 13:45 the market rules changed (cap 10%, price 49, a competitor); the team hotfixed the cap in minutes and the scorer now scores each run under the rules in force at its start. Deployed so far: v1, offer-selection, the 10% hotfix, and d1-on-offer (language lock, skip questions for decided buyers, nearest plan as cover). Show the rollback path and the revert policy.
+4. (2:00-2:40) Live call with Pablo: [to fill in; the agent on `development-branch` is d1-on-offer, 6,569 EUR per pass on 1 run per buyer]. Suggested call: a buyer who asks for a TV channel list or an upload speed that exists nowhere, to show the d4 behaviour if it is deployed by then (not measured at 14:25).
+5. (2:40-3:00) What the coach learned without being told: a scripted "I can't confirm" made the agent stop looking things up (-2,597, rolled back); facts alone do not sell (+148, then -396 on top of v1); deploying before measuring happened four times and the first post-deploy numbers were +878 on 1 run, which the gate rule calls "inside noise, not below"; the platform lists only 25 runs per test across branches, so runs must be collected soon and by branch.
 
 ## EUR per pass over time (20 public buyers, our scorer)
 | Time | Agent version | EUR per pass | Valid sales | Runs per buyer | What changed |
@@ -24,6 +24,15 @@ _Kept by the repo steward for the final presentation. Last update 13:25._
 | 13:16 | `juan-discovery` d1 (Phase 1 rewrite on v1), pass 1 of 3 | 7,396 | not read | 1 | +1,029 vs v1's 6,367, but 1 run vs 3: not a verdict. Held-out 3,730 of 5,213 |
 | 13:16 | `coach-3-facts-on-v1` (facts + look up first), pass 1 of 3 | 8,023.6 | 12 of 20 buyers | 1 | not compared to a v1 A side yet; confirmation pass of v1 launched 13:1x |
 | 13:03 | `pablo-v2` (negotiation, on clean v1) | not measured | | not run | `pablo-pricing` runs were on the wrong model and are discarded |
+| 13:05 | `javier` offer-selection (two passes) | 6,670.8 | all graded | 2 | +304 vs v1's 6,367, inside the noise; deployed 13:28. On the coach's dev benchmark -143 vs v1 (6,814) (`BENCHMARK.md`) |
+| 13:3x | v1 on `development-branch` (confirmation) | 6,814.0 | not read | 2 | +1,018 vs the 2-pass baseline (`runs/development-branch/01a221fc-5621`) |
+| 13:3x | `coach-3-facts-on-v1`, 2 passes | 6,418.3 | not read | 2 | pass 1 alone was 8,023.6; -396 vs v1 on dev: rejected |
+| 13:40 | `juan-discovery` d1 (Phase 1 rewrite on v1), 3 passes | 7,096.0 | not read | 3 | +550 vs the deployed text pooled over 5 runs (6,546); below the ~656 threshold; pass 2 alone 6,891 |
+| 13:4x | `javier` integrated candidates (before offer-selection) | 5,800.3 and 5,782.3 | not read | 2 | +1,159 / +1,141 vs Javier's matched baseline (4,641.6); held-out 4,319 then 2,893; both not promoted |
+| 13:49 | `development-branch` hotfix-10pct (10% cap, new rules from 13:45) | 5,329.0 | not read | 1 | first pass under the new rules; close rate 45% |
+| 14:02 | `coach-4-d1-on-offer` (same text as deployed d1-on-offer) | 6,207.4 | not read | 1 | +878 vs hotfix, inside noise (~945); close rate 50%; no rollback |
+| 14:01 | `juan-discovery` d2 (d1 + budget is not a yes) | 6,793.0 | not read | 1 | confounded by the rule change (old 15% text); held-out 1,554 vs 4,118; rejected as written |
+| 14:19 | `development-branch` d1-on-offer pass 1 of 3 (deployed 14:00) | 6,569.0 | not read | 1 | vs offer-selection 6,671 (old rules) -102, not like for like; passes 2 and 3 pending |
 
 ## Timeline
 - **10:25** · 20 baseline runs on the starting agent.
@@ -47,5 +56,13 @@ _Kept by the repo steward for the final presentation. Last update 13:25._
 - **13:03** · Pablo found the v2-negotiation commit carried the `gpt-6-luna` model, discarded its 22 runs, retired `pablo-pricing` and rebuilt the change on clean `pablo-v2`. Coach froze merged/rejected branches.
 - **13:15** · Juan found the platform returns other branches' runs for shared test ids (6 `javier-strategy-test` runs in his folder) and fixed the collector. 
 - **13:16** · d1 pass 1: 7,396 EUR (1 run per buyer); coach-3 pass 1: 8,023.6 (1 run per buyer). Both unconfirmed.
-- **Open at 12:53 (still open at 13:25 unless noted):** held-out check on the deployed branch, 3-run baseline, v2-negotiation score, Javier and Juan have no agent change yet.
-- **Open at 13:25:** passes 2 and 3 of d1 and coach-3, confirmation passes of v1 as the A side, `pablo-v2` first runs, CHANGELOG correction for v1's gain, Javier's lane (no journal entry), live-call slot of the demo.
+- **13:05-13:28** · Javier's offer-selection (rule out options that miss a minimum, count included lines before extras, quote the cheapest that fits): 6,671 on 2 passes. Merged and deployed 13:28 by team request (PR #4).
+- **13:3x** · Coach rejected `coach-3-facts-on-v1` (-396 vs v1; pass 1 alone had been 8,024). v1 re-measured on dev at 6,814, so +1,018 vs the starting agent after two baseline passes. Juan corrected the CHANGELOG entry.
+- **13:42-13:46** · Juan wrote the rest-of-day plan (`coach/PLAN.md`): measure deployed, d1 on offer-selection, risk reversal, decide at ~15:10; members stop starting new ideas. d1 after 3 passes: 7,096, +550, below threshold; kept as an unproven base.
+- **13:45** · **The market changed:** max discount 15% -> 10%, FIB_600_2 55 -> 49, new competitor BlueWave. Javier shipped the 10% hotfix at 13:47 (PR #5) and the scorer now applies the rules in force at each run's start.
+- **13:51-14:03** · Pablo rebuilt the coach as a 3-stage loop (analyse, propose, evaluate) with metrics, ledger, champion benchmark, gate and automatic rollback. Revert policy added (14:03): a revert to the previous champion is pre-approved.
+- **14:00** · Juan merged and deployed `d1-on-offer` (PR #6) before its own runs; he stopped his loop at 13:58 as the plan asks. Coach check 14:25: +878 vs hotfix on 1 run per buyer, inside noise, no rollback.
+- **14:01-14:02** · d2 rejected as written: held-out 1,554 vs 4,118, one pass, confounded by the rule change.
+- **14:14-14:21** · Juan forked `juan-d4-reassure` for candidate B (answer from known facts, true safeguard, ask once, no "written confirmation" exits: 3 of 10 no-sale runs, 2,317 EUR in the deployed-text pass) and launched control runs before editing. 14:21 the organizers allowed workflow changes; d4 stays prompt-only.
+- **14:3x** · Coach loop stopped at Juan's request; confirmation passes of the deployed text keep running.
+- **Open at 14:25:** passes 2 and 3 of the deployed text, d4 edit and its measurement, pr-reviewer report for PR #6, CHANGELOG result for d1-on-offer, PR #2 (`pablo-v2`) stale and unmeasured, Javier's lane (no result entries for v3 / v2plus), held-out reference of the deployed text, own G buyers (none), BlueWave buyers (no test plays one), live-call slot of the demo.
