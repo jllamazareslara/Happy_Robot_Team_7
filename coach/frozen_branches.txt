@@ -6,3 +6,4 @@ coach-3-facts-on-v1
 coach-4-d1-on-offer
 coach-6-cold-open
 coach-7-voice-close
+coach-8-voice-followup
