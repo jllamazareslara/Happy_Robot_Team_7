@@ -1,0 +1,2 @@
+2026-11-28 15:08 · juan-d8-d7-v3answer (branch 01a22278-49c7-7a3d-aea2-d42cce59127e, commit 01a22278-49cf) · forked from juan-d7-d1d2-facts head 01a22275-695a.
+Only difference vs d7: the prompt section "### Facts you can state" is replaced by Pablo's v3 "## Answer accurately" text, verbatim (as a "###" heading), from `agent/pablo-v3-answer/prompt-section-v3.md`. Model gpt-5.6-luna, tools and initial message untouched. `pablo-v3-answer` itself was not edited.
