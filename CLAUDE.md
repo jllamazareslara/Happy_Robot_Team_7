@@ -9,7 +9,18 @@ Do these before anything else, without waiting to be asked:
 1. `git pull --rebase origin main`.
 2. Find out which member you are working for (Juan, Javier or Pablo) and which HappyRobot branch is theirs. If the journal in `team/<member>/journal.md` doesn't name a branch, ask once. Never guess from the git user name alone.
 3. Read `BOARD.md` and `insights/LEARNINGS.md`, so you don't repeat work a teammate is doing or an idea that was already refuted.
-4. If `/watch` isn't already looping for that branch, tell the human to start it: `/loop 5m /watch <member> <branch>`. Without it, nothing done in HappyRobot reaches this repo.
+4. Continue from the member's own branch and the last entry of their journal. Don't fork a new branch unless the member asks for a new topic.
+5. The coach (one session, run by Juan) collects every branch's tests every 10 minutes. `/watch <member> <branch>` is optional, for results in the repo sooner.
+
+## Team branches in HappyRobot
+| Member | Branch | Topic |
+|---|---|---|
+| Juan | `juan-discovery` | Ask needs and budget before offering (baseline pattern 2) |
+| Javier | `javier-facts` | Answer the company questions the agent can't (pattern 1) |
+| Pablo | `pablo-pricing` | Pricing, discounts and closing (patterns 3 and 4) |
+| Coach | `coach-<n>-<idea>` | Integrates the best idea from the three, measures it, opens the PR into `development-branch` |
+
+There's also a branch called `javier`, not in the table: ask Javier before using it. Each member's journal (`team/<member>/journal.md`) has the branch id and the latest state. To start a new topic, fork a new branch from `development-branch` and update this table and your journal.
 
 ## Where things are
 | Need | Look in |
@@ -34,8 +45,8 @@ The HappyRobot MCP tools are named `mcp__happyrobot__*` or `mcp__claude_ai_Happy
 - Members work only on their own HappyRobot branch; the coach works only on `coach-*` branches. Never edit `development-branch` directly. Never touch `zz-scorer-public-…`.
 - Change only the agent's prompt, initial message and tool descriptions. Never the names or parameters of `get_catalog`, `price_quote`, `create_order`. Never the 20 public tests.
 - Never write anything aimed at tricking the simulated buyer, and never put a public buyer's name, budget or details in the prompt.
-- Before a change: write the hypothesis in `team/<member>/journal.md`. After runs: `/watch <member> <branch>`.
-- Judge a change by EUR from valid sales (`scripts/score.py`), over at least 2 runs per buyer, never by the test's "passed" or by opinion.
+- Before a change: write the hypothesis in `team/<member>/journal.md`. After runs, the coach collects them; `/watch` if you want them sooner.
+- Judge a change by EUR from valid sales (`scripts/score.py`), over at least 3 runs per buyer and above the noise threshold (`scripts/score.py --noise`, ~1,000 EUR per pass), never by the test's "passed" or by opinion.
 - Nothing reaches `development-branch` without an approved pull request and a `pr-reviewer` report in `prs/`. Merge and deploy in the same step and add the `CHANGELOG.md` entry.
 - Every change in HappyRobot gets pushed to this repo right away with `scripts/sync.sh`. Write only in the paths `WORKFLOW.md` gives you.
 - Never mention other private projects or personal data in this repo.

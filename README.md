@@ -1,18 +1,13 @@
 ![Claude Community × HappyRobot](https://images.lumacdn.com/uploads/1c/87652ac4-f30b-4a53-a286-507bfc2040a1.png)
 
-## Team 07: do this before you start (2 minutes)
+## Team 07: how we work (read this first)
 
-The coach (one session, `/loop 10m /coach`, see [coach/CLAUDE.md](coach/CLAUDE.md)) collects the tests of every branch and opens pull requests into `development-branch` for us to approve. Running `/watch` on your own branch is optional: it gets your results into the repo every 5 minutes instead of waiting for the coach's next cycle.
+1. **Each member works on their own HappyRobot branch:** Juan `juan-discovery`, Javier `javier-facts`, Pablo `pablo-pricing`. Change the agent there and run the tests there.
+2. **The coach** (one session, `/loop 10m /coach`, see [coach/CLAUDE.md](coach/CLAUDE.md)) reads the tests of all three branches, rewrites the best idea in general terms on a `coach-*` branch, measures it (3 runs per buyer) and opens a pull request into `development-branch`.
+3. **The PR reviewer** writes a confidence report and the three of us get a GitHub issue. **We approve the PR in HappyRobot**; only then does the coach merge and deploy to dev.
+4. **The steward** (cloud, hourly) keeps [BOARD.md](BOARD.md), [insights/LEARNINGS.md](insights/LEARNINGS.md) and [STORY.md](STORY.md) for the final presentation.
 
-1. Get the latest repo: `git pull`
-2. In HappyRobot, create your own branch from `development-branch`: `juan-<topic>`, `javier-<topic>` or `pablo-<topic>`.
-3. Open Claude Code in this repo and leave this running, with your name and your branch:
-   ```
-   /loop 5m /watch javier javier-discovery
-   ```
-4. Work as usual: change the agent on your branch, run the tests. Every 5 minutes `/watch` copies what's new to the repo (transcripts, EUR, diagnosis, your journal) and pushes to `main`. It only reads HappyRobot.
-
-If you switch branch, stop the loop and start it again with the new branch name. Full workflow: [WORKFLOW.md](WORKFLOW.md). Who is doing what: [BOARD.md](BOARD.md).
+To start: `git pull`, open Claude Code in this repo, and tell it who you are. It reads [CLAUDE.md](CLAUDE.md) and continues from your branch and your journal (`team/<you>/journal.md`). Full detail: [WORKFLOW.md](WORKFLOW.md).
 
 ---
 
