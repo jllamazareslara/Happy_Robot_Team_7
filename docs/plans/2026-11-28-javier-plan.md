@@ -282,3 +282,33 @@ Order: C1 → C2 → C4 → C3 → C5, each measured on 20 public + 10 held-out 
 
 ### git status at handoff
 Clean on `javier` (matches `origin/javier`) except untracked `.DS_Store` files. Don't commit those.
+
+## Handoff · ~14:05 CET (2026-11-28) · haggle test pass 1 in flight
+
+**Goal:** the user asked for a haggling test ("don't give in too cheap, but don't lose the sale"), then step 1 (check the deployed 10% hotfix). Only the deployed `development` agent at 16:00 counts; last deploy 15:55, coach freeze 15:30 (`coach/PLAN.md`).
+
+**Context that changed (read first)**
+- Organizers banned new tools in the agent (`docs/1-KNOWN.md:57`): the `get_company_facts` plan is **dead**. Don't build it.
+- Team decision 13:45 (`coach/PLAN.md`): members stop new ideas; the coach measures dev (step 1), then candidates A (`coach-4-d1-on-offer`) and B. Max 20 runs in flight. The user overrode this for one small haggle test (10 runs per pass).
+- The user runs 2 parallel sessions reading the loss transcripts (one half each).
+
+**Done (verified)**
+- Haggle analysis of 586 collected public runs (`/tmp/haggle.py`, uses `scripts/score.py`): 222 of 253 sales at 0% off, 14 at 5%, 14 at 10%, 3 at 15%. Average discount 7 EUR per sale; a lost sale costs 180-828. 68 lost runs mention price (P-011 19, P-014 11, P-003 9), and those budgets fit a list-price plan, so price losses are plan-fit failures, not too little haggling. The setup waivers (P-003, P-012, P-015) are already assumed in each buyer's best score.
+- Step 1, hotfix smoke runs collected: `runs/javier-hotfix-10pct/01a2222c-9552/` (4) and `.../01a2222c-f341/` (4). No discount above 10; P-020 quoted FIB_600_2 at 49 with 0%. 2 of 8 sold (1 run per buyer, says nothing about EUR).
+- HappyRobot branch **`javier-haggle`** (`01a2223b-00fe-7c90-a75c-c071e94d5533`), forked from `javier-hotfix-10pct` (= deployed text). Commit `01a2223b-0106-7491-9909-92615f529186`, prompt only (`compare_commits`: only Prompt modified). Text appended after "Never offer more than 10%": hold the list price at the first push; 5% on a second push or a named price below list; 10% only if 5% leaves the stated gap; never discount when list fits; setup objection gets the waiver alone; after the closing step, ask for the decision.
+- Journal entry "14:00 · Haggle test" in `team/javier/journal.md` (not pushed yet).
+
+**In progress**
+- Haggle pass 1, launched ~13:59 CET, scenario run ids (first 8): P-001 07e62972, P-003 b91a6084, P-007 2ac1d626, P-008 a9dd539f, P-009 90c1b573, P-011 d0f0a99a, P-012 620203d0, P-014 fcdd8ce5, P-017 b0c93647, P-020 feac1893. Do not edit `javier-haggle` while they run.
+
+**Next steps**
+1. Org check (`get_connection_info` = "Hackathon Nov 28 - Team 07"), start a Classic session.
+2. Collect pass 1 with the `run-collector` agent into `runs/javier-haggle/<commit>/`, selecting by `branch_name == javier-haggle` (brief: no git; the ids above may be scenario or target run ids, match either).
+3. Score: `python3 scripts/score.py runs/javier-haggle/<commit>`. Compare per buyer with the coach's step 1 dev passes (`runs/development-branch/<newest>/`, same text as the hotfix) and the hotfix smoke runs. Check: sales lost vs dev, discount_pct per order, any discount above 10.
+4. If no sale is lost, launch pass 2 (same 10 test ids from `data/buyers.json`), collect, score. Decide before 15:10: open a coach-style PR only if the haggle branch is not worse on close rate and saves discount. Expect the EUR gain to stay inside the noise (~800), so its main value is "holding the price doesn't lose sales". Otherwise drop it and write the result in the journal and `insights/`.
+5. Push repo notes: `scripts/sync.sh "<msg>"` (pushes to the current branch, `javier`).
+
+**Gotchas found**
+- `get_prompt_editing_context` now returns `forbidden: component.view` for this user, so the full prompt can't be read. Edit with `update_prompt` find_replace on a known sentence and verify with `compare_commits`. No local copy of the deployed prompt exists in the repo.
+- Scorer cutover: the platform already priced FIB_600_2 at 49 at 12:41:56Z, but `scripts/score.py` switches at 12:45Z, so a valid 49 order from 12:41-12:45Z is marked `fee_not_catalog`. Affects only that window; fix the cutover if someone edits the scorer.
+- Smoke runs split across two commit ids (9552, f341): the pending-commit quirk again. Select by branch and time.

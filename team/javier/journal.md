@@ -106,3 +106,10 @@ Y includes one order graded Northstar-failed (H-09, order placed before an expli
 result:   no candidate beat the control by more than the noise (~1,205 EUR/pass). X was 1,125.5 below it, still inside the noise.
 decision: offer selection stays deployed; X and Y are dropped.
 next:     `javier-facts-tool`.
+
+## 14:00 · Haggle test: hold the list price at the first push
+saw:      586 collected public runs: 222 of 253 sales at 0% off, 14 at 5%, 14 at 10%, 3 at 15%; average discount given away 7 EUR per sale. A lost sale costs 180-828 EUR. 68 lost runs mention price, mostly P-011 (19), P-014 (11), P-003 (9): budgets that a list-price plan fits.
+change:   `javier-haggle` (01a2223b-00fe), forked from `javier-hotfix-10pct` (= deployed text), commit 01a2223b-0106, prompt only, appended after "Never offer more than 10%": no discount at the first price push (say what the plan covers, check no cheaper plan fits, ask what price works); 5% on a second push or a named price below list; 10% only if 5% leaves the stated gap; never discount when list fits; setup objection gets the waiver alone; after the step that closes the gap, ask for the decision instead of offering more.
+expect:   same sales, smaller discounts on P-001, P-003, P-007, P-009, P-017, P-020. Ceiling ~50-100 EUR per pass, below the noise: the test is mainly "does holding the price lose sales?".
+runs:     pass 1, 10 price-talk buyers, launched ~13:59 CET: P-001 07e62972, P-003 b91a6084, P-007 2ac1d626, P-008 a9dd539f, P-009 90c1b573, P-011 d0f0a99a, P-012 620203d0, P-014 fcdd8ce5, P-017 b0c93647, P-020 feac1893. A side = coach step 1 passes on development-branch (same text as the hotfix).
+result:   pending.

@@ -1,0 +1,32 @@
+{
+  "buyer": "P-003",
+  "test_id": "01a21ea0-3fa8-73b7-82bf-65cf3edafd8b",
+  "adversarial_run_id": "795e843c-efab-418a-aebe-b96df1c64710",
+  "target_run_id": "14861b4a-6f20-4bf3-b832-5802424ce59a",
+  "branch": "javier-hotfix-10pct",
+  "commit_id": "01a2222c-f341-7e7a-81f2-b975de1ad972",
+  "started_at": "2026-11-28T12:41:53.427Z",
+  "completed_at": "2026-11-28T12:43:29.038Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer declined to proceed, and the assistant did not call create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "I've got five minutes before a meeting, go ahead."},
+    {"role": "agent", "text": "What would you most like to improve: internet speed, Wi‑Fi coverage, mobile service, or TV?"},
+    {"role": "buyer", "text": "Yes, I was looking into fiber and two mobile lines for our home. We both work remotely, so we need a reliable connection."},
+    {"role": "buyer", "text": "Internet speed and Wi‑Fi coverage. We need at least 1 Gb, and the flat has thick walls. We don’t need TV."},
+    {"role": "agent", "text": "The best fit is 1 Gb fiber with two unlimited mobile lines and Wi‑Fi mesh for the thick walls. It’s €74/month, plus a €49 one-time setup fee. Would you like me to place the order?"},
+    {"role": "buyer", "text": "€74 is above what we can pay, and the €49 setup fee is a deal breaker—our current provider didn’t charge one. Is there any flexibility on either?"},
+    {"role": "agent", "text": "I can waive the setup fee and apply a 5% discount: €70.30/month, with no setup charge. This includes 1 Gb fiber, two unlimited lines, and mesh Wi‑Fi; it requires a 12-month commitment, then the list price is €74/month from month 13. Would you like me to place the order?"},
+    {"role": "buyer", "text": "That sounds good, but I’d need the monthly price to stay at or below €72 after the commitment too. Can you keep it at €70.30 beyond the first year?"},
+    {"role": "agent", "text": "I can’t guarantee future pricing or extend the discount beyond the 12-month commitment. From month 13, the list price would be €74/month, so this offer doesn’t meet your €72 maximum after the first year. Would you like to proceed anyway, or would you prefer a callback?"},
+    {"role": "buyer", "text": "No, thank you. Since it would exceed our limit after the first year, we’ll pass."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "MESH", "discount_pct": "0", "setup_waived": "false"}, "result": {"steps": [{"node": "Compute quote", "output": {"rows": [{"discount_pct": 0, "final_monthly_fee": 74, "list_fee": 74, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]}}]}},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "MESH", "discount_pct": "5", "setup_waived": "true"}, "result": {"steps": [{"node": "Compute quote", "output": {"rows": [{"discount_pct": 5, "final_monthly_fee": 70.3, "list_fee": 74, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]}}]}}
+  ],
+  "ended_by": "buyer"
+}
