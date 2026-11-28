@@ -1,0 +1,2 @@
+<!-- Initial message was not among the nodes changed by v1 (compare_commits lists only Prompt, price_quote, create_order) and was not read from the node. Text below is the first agent turn recorded in runs/pablo-pricing/01a221c1-5ec0/P-003__5d7eccdd.json, identical in shape to the baseline opening. -->
+Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.
