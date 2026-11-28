@@ -174,3 +174,8 @@ next:     run `pablo-v2` 3× per buyer (one pass at a time) and compare with v1 
 
 ## 13:27 · PR #2 opened: pablo-v2 → development-branch (not measured yet)
 HappyRobot PR #2 (id 01a2221f-ef98), source 01a22209-c6d6, target 01a221fc-5618. Record in `prs/2.md`. Opened on Pablo's request so the team sees it; the description says plainly it is NOT measured and must not be merged until pablo-v2 has 3 runs per buyer vs v1 above noise, a pr-reviewer report and human approval.
+
+## 14:0x · coach redesigned as a 3-stage loop (note for Juan)
+saw:      the coach judged by EUR only, with the "why" scattered in markdown; no per-conversation metrics, no machine-readable memory of what was tried, and member-branch fast-path merges don't count as coach-made changes (README rule 4). Organizers' page and announcement: the coach can be as big as we want, and they reward automatic rollback and our own test customers.
+change:   `coach/CLAUDE.md` rewritten as analyse -> propose/implement -> evaluate. New: `scripts/metrics.py` (loss map in EUR per pass, behaviour metrics, A vs B), `conversation-analyst` (rubric labels per run), `buyer-designer` (own G-xxx test buyers), `coach/LEDGER.md` (every change, mechanism tag, predicted metric, decision; rejected mechanisms blocked), `coach/CHAMPION.md` (benchmark = runs of the deployed text; the winner's runs become the new benchmark), post-deploy check with automatic rollback, structure lint (1 prompt, 3 tools, no extra nodes). `coach/PLAN.md` keeps priority until 15:30, so Juan's plan runs unchanged.
+needs:    Juan to confirm or strike the revert policy line in the root `CLAUDE.md` (pre-approved revert PR to the previous champion).

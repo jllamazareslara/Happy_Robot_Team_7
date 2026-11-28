@@ -54,6 +54,7 @@ There's also a branch `zz-scorer-public-…`. It belongs to the organizers' scor
 | 25% | Demo: the loop working (recording), a live call with Pablo, what the coach learned |
 
 - Gain = our sales − starting agent's sales, in EUR, measured in the same conditions. The best team gets the full 35 (or 15), the others in proportion. A negative gain counts 0.
+- **Organizers' clarification (announcement, 28 Nov):** no new tools in the agent. Pablo keeps one prompt and the three tools `get_catalog`, `price_quote`, `create_order` with the same names and parameters; only the prompt and the tool descriptions change. If the deployed agent has extra tools or nodes, the scorer flags it and the judges decide, so that is a risk to the score. The coach, by contrast, can be as big as we want: many Claude agents, our own test buyers, branches, comparisons, automatic rollbacks. It lives outside Pablo, and it is what the 25% coach-loop score judges.
 - The big-screen leaderboard refreshes about every 15 min with our deployed `development` agent against the public buyers. It's a preview of the 15%, not the score.
 
 ## What counts as a sale and its value [README]

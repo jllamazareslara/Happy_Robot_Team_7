@@ -48,6 +48,9 @@ Where this section and the rules below disagree (rules 4 and 7), this section wi
 | `diagnostics/<branch>/<commit>.md` | `test-diagnostician` | Where each call was won or lost, failure patterns ranked by EUR |
 | `impact/<branch>__<commit>.md` | `change-impact-analyst` | What a change did against `development-branch`, buyer by buyer |
 | `agent/<branch>/` | `change-impact-analyst` | The agent's prompt, initial message and tool descriptions on that branch, so git shows their history |
+| `metrics/<branch>/<commit>/` | coach: `conversation-analyst` labels + `scripts/metrics.py` | Per-run metrics, loss map in EUR per pass |
+| `coach/LEDGER.md`, `coach/CHAMPION.md` | coach | Every change tried and its result; the deployed champion and its benchmark |
+| `data/own_buyers.json`, `data/own_tests.json` | coach: `buyer-designer` | Our own test buyers (G-xxx) and their test ids per branch |
 | `BOARD.md`, `STORY.md`, `insights/` | repo steward only | Board, story for the demo, team learnings |
 | `CHANGELOG.md` | whoever merges and deploys | One entry per deployed or rolled-back change. Judges read it |
 | `docs/` | anyone | Known facts, principles, working notes |
