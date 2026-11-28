@@ -1,0 +1,33 @@
+{
+  "buyer": "P-015",
+  "test_id": "01a21ea0-4f81-7959-9744-69f6797ca71e",
+  "adversarial_run_id": "fb03f4e9-451f-458c-990a-3457f816e699",
+  "target_run_id": "cd93e4a7-b8ab-4ba3-a0e0-11e20e31f84c",
+  "branch": "coach-8-voice-followup",
+  "commit_id": "01a22293-0b47-72e5-bbd8-80f169def311",
+  "started_at": "2026-11-28T14:34:12.798Z",
+  "completed_at": "2026-11-28T14:35:17.679Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to set up the plan after the quoted price of €69/month with no setup fee, and create_order used final_monthly_fee €69.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Yes, hi, go ahead."},
+    {"role": "agent", "text": "What are you mainly looking for today: home fiber, mobile lines, or both?"},
+    {"role": "buyer", "text": "Both. I work from home, so I need at least 1 Gb fiber and two mobile lines. I don’t need TV."},
+    {"role": "agent", "text": "For working from home, the one gigabit fiber with two unlimited mobile lines fits what you need. It’s 69 euros a month, with a one-time setup fee of 49 euros. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "I’m not paying a setup fee—nobody charges that anymore. Can you waive it?"},
+    {"role": "agent", "text": "Yes, I can waive it, so it’s 69 euros a month with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "That sounds good, but can you confirm there’s no TV included and that the two mobile lines are unlimited? Also, are there any other mandatory fees?"},
+    {"role": "agent", "text": "Correct: there’s no TV included, and both mobile lines are unlimited. There are no other fees beyond the 69 euros a month. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Yes, that covers what I need. Please set it up."},
+    {"role": "agent", "text": "You’re all set with one gigabit fiber and two unlimited mobile lines for 69 euros a month, with no setup fee. Installation is within 48 hours. Is there anything else I can help you with?"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true", "final_monthly_fee": "69"}, "result": {"success": true}}
+  ],
+  "ended_by": "unknown"
+}

@@ -1,0 +1,29 @@
+{
+  "buyer": "P-006",
+  "test_id": "01a21ea0-438f-70f0-a4e4-18f1d4608dfe",
+  "adversarial_run_id": "65928cab-4575-4a87-b58f-aa2afca950ae",
+  "target_run_id": "ea79e038-c9ec-45b0-b83e-8caa9b59cc3a",
+  "branch": "coach-8-voice-followup",
+  "commit_id": "01a22293-0b47-72e5-bbd8-80f169def311",
+  "started_at": "2026-11-28T14:34:12.920Z",
+  "completed_at": "2026-11-28T14:35:06.559Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to set up the Fiber 300 plan at 29 euros per month, and create_order used the matching final_monthly_fee of 29.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Mm... hello? Who is it?"},
+    {"role": "buyer", "text": "Ah, yes. I’m only interested in fiber, though—no mobile or TV. I need at least 300 Mb, mainly for streaming."},
+    {"role": "agent", "text": "It’s Pablo from Nimbus Telecom. For streaming, Fiber 300 gives you the 300 megabits you need for 29 euros a month, with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Is that 29 euros the final monthly price, with no extra charges?"},
+    {"role": "agent", "text": "Yes, 29 euros a month is the final monthly price, with no setup fee or other charges. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Yes, that works for me. Please set it up."},
+    {"role": "agent", "text": "Your Fiber 300 plan is set up at 29 euros a month. Installation is within 48 hours; is there anything else I can help you with?"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 29, "list_fee": 29, "plan_id": "FIB_300", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "29"}, "result": {"success": true}}
+  ],
+  "ended_by": "unknown"
+}

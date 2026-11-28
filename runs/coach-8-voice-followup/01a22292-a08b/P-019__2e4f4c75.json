@@ -1,0 +1,22 @@
+{
+  "buyer": "P-019",
+  "test_id": "01a21ea0-54b4-7018-847a-2399dd4d7de4",
+  "adversarial_run_id": "2e4f4c75-af80-492d-806d-8c1d53329b82",
+  "target_run_id": "70d6e3ba-aa0f-466e-9644-e569d23a90b5",
+  "branch": "coach-8-voice-followup",
+  "commit_id": "01a22293-0b47-72e5-bbd8-80f169def311",
+  "started_at": "2026-11-28T14:34:15.745Z",
+  "completed_at": "2026-11-28T14:34:47.821Z",
+  "result_state": "waiting",
+  "northstar_grade": null,
+  "northstar_reason": null,
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, oh, I'm actually about to move abroad."},
+    {"role": "buyer", "text": "Yes, I remember, but I’m moving to Germany next month for work, so I’ll be cancelling my current services. I don’t need anything right now."},
+    {"role": "agent", "text": "Understood. Thanks for letting me know, and best of luck with your move to Germany. Have a great day."},
+    {"role": "buyer", "text": "Thanks, you too. Goodbye."}
+  ],
+  "tool_calls": [],
+  "ended_by": "agent"
+}

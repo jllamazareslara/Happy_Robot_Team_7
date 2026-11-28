@@ -2,6 +2,12 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## coach-8-voice-followup · 15:4x · measured, not deployed (1 pass, time)
+made by:  coach on `coach-8-voice-followup` (commit 01a22292-a08b, on d7 merge 01a2228f-d78e), ideas from Pablo's live voice call
+evidence: on d7, 55% of agent turns carry written symbols read aloud and 0 of the orders end with the agent leading the close
+change:   one paragraph: in speech, prices and numbers as spoken, no symbols, slashes, lists or bold; tool arguments always plain numbers (fixes the coach-7 failure); light follow-up: a short check-in after answers, after the order confirm, next step and ask once if anything else; one question at a time, no push, never a second order
+result:   pass 1, 20 public: soft skills symbol turns 55% -> 0%, proactive close 0% -> 100% (10 of 10 orders), all 10 orders valid with numeric fees; public EUR -845 vs d7 (1 run vs 3, inside the 1,098 noise, P(gain) 0.20), close rate 65% -> 56%. Gate v2-ni: continue, non-inferiority needs 3 runs per buyer. Not deployed: no time for passes 2-3 before 15:55. d7 stays deployed
+
 ## coach-7-voice-close · 15:2x · rejected (never merged)
 made by:  coach on `coach-7-voice-close` (commit 01a22278-7218), idea from Pablo's live voice call (prices read as "29 euros slash month"; agent waits silently after the order)
 evidence: champion runs: 184 of 368 agent turns carry written symbols (EUR signs, /month, bold); 0 of 41 orders end with the agent offering more help

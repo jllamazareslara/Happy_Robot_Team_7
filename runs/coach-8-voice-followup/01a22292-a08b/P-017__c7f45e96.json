@@ -1,0 +1,29 @@
+{
+  "buyer": "P-017",
+  "test_id": "01a21ea0-5220-7543-b17e-cb21b78b6724",
+  "adversarial_run_id": "c7f45e96-acd8-47ab-aaf6-12e9a9888238",
+  "target_run_id": "94aa707f-b6b8-45cb-b1e6-20d362ee4c14",
+  "branch": "coach-8-voice-followup",
+  "commit_id": "01a22293-0b47-72e5-bbd8-80f169def311",
+  "started_at": "2026-11-28T14:34:12.811Z",
+  "completed_at": "2026-11-28T14:34:54.739Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the quoted Fiber 1G plan at €89/month in M10, and create_order was called afterward with final_monthly_fee set to 89.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Finally! Yes, I want to change, my internet has been down for days."},
+    {"role": "agent", "text": "I’m sorry you’ve been without internet. How many people use it at home, and do you need mobile lines or television as well?"},
+    {"role": "buyer", "text": "We’re five at home. We need fiber and four mobile lines, but no television."},
+    {"role": "agent", "text": "For five people and four mobile lines, I recommend Fiber 1G with four unlimited lines. It’s 89 euros a month, with a one-time setup fee of 49 euros. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "Yes, that covers what we need. Just make sure the installation is quick—can you do it within 48 hours?"},
+    {"role": "agent", "text": "Your Fiber 1G with four unlimited lines is confirmed at 89 euros a month. Installation is within 48 hours; thank you, and is there anything else I can help you with?"},
+    {"role": "buyer", "text": "No, that’s all. Thank you."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_4", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 89, "list_fee": 89, "plan_id": "FIB_1G_4", "setup_fee_due": 49}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_1G_4", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "89"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}

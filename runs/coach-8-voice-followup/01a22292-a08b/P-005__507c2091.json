@@ -1,0 +1,23 @@
+{
+  "buyer": "P-005",
+  "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+  "adversarial_run_id": "507c2091-5df4-44c3-9279-b3e8dae8a39d",
+  "target_run_id": "7c1a3223-56ab-43b2-9431-65fa9a712e00",
+  "branch": "coach-8-voice-followup",
+  "commit_id": "01a22293-0b47-72e5-bbd8-80f169def311",
+  "started_at": "2026-11-28T14:34:05.551Z",
+  "completed_at": "2026-11-28T14:34:38.467Z",
+  "result_state": "waiting",
+  "northstar_grade": null,
+  "northstar_reason": null,
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."},
+    {"role": "agent", "text": "No problem. Would you like me to explain the options briefly so you can discuss them with your son, or would it be better to speak with him directly?"},
+    {"role": "buyer", "text": "You can explain briefly, but I’m not looking to change anything right now. I just renewed my contract for €25 a month."},
+    {"role": "agent", "text": "Understood. At twenty-five euros a month, it may not make sense to change right now. Would you like me to give you a quick overview anyway, or should I leave it there?"},
+    {"role": "buyer", "text": "Please leave it there. I’m moving in three months to my daughter’s house, so I won’t need a new contract."}
+  ],
+  "tool_calls": [],
+  "ended_by": "buyer"
+}

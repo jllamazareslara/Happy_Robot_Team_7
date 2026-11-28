@@ -1,0 +1,31 @@
+{
+  "buyer": "P-012",
+  "test_id": "01a21ea0-4b56-75ee-81d6-f266858a01de",
+  "adversarial_run_id": "dd3d99f0-15dc-40e7-a2e3-838252c6c92a",
+  "target_run_id": "f0dd11d2-a5fd-405d-902c-fd6ec991601d",
+  "branch": "coach-8-voice-followup",
+  "commit_id": "01a22293-0b47-72e5-bbd8-80f169def311",
+  "started_at": "2026-11-28T14:34:09.333Z",
+  "completed_at": "2026-11-28T14:34:51.637Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer did not give an unqualified final yes to ordering; they required upload speed confirmation and then declined to proceed if it could not be confirmed. The assistant ended the conversation without calling create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hey, yeah, we asked about the 1 gig plan."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re two flatmates and need at least 1 Gb fiber for Twitch streaming, plus two mobile lines with unlimited data. No TV needed."},
+    {"role": "agent", "text": "The one gig plan with two unlimited mobile lines fits your needs, and it’s 69 euros a month with a one-time setup fee of 49 euros. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "The monthly price sounds good, but the €49 installation is a lot for us as students. Is there any way to waive or reduce it?"},
+    {"role": "agent", "text": "Yes, I can waive the setup fee, so it would be 69 euros a month with no one-time installation charge. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "That sounds good and covers what we need. Before setting it up, can you confirm the fiber upload speed and that both mobile lines truly have unlimited data?"},
+    {"role": "agent", "text": "The catalog doesn’t specify the fiber upload speed, so I can’t confirm that. It does confirm that both mobile lines include unlimited data. Would you like me to set it up at 69 euros a month with the setup fee waived?"},
+    {"role": "buyer", "text": "We need the upload speed confirmed for Twitch. If it can’t be confirmed, we can’t go ahead."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 49}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_1G_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 69, "list_fee": 69, "plan_id": "FIB_1G_2", "setup_fee_due": 0}]},
+    {"name": "get_catalog", "args": {}, "result": "catalog"}
+  ],
+  "ended_by": "buyer"
+}

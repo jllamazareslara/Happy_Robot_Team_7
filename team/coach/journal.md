@@ -129,3 +129,7 @@ why:      d7 (PR #7, merge 01a2228f-d78e) is the new champion and the best so fa
 change:   one paragraph before "You are calling the customer.": spoken prices/numbers in speech only, tool arguments always plain numbers (the coach-7 P-004 fix); light follow-up (one short check-in after answers; after the order confirm, next step, ask once if anything else; one question at a time, no repeats, no push, never a second order). Commit 01a22292-a08b.
 note:     development-branch shows 1 uncommitted change (seen 15:33): must be discarded or committed before the 15:55 merge/deploy.
 runs:     pass 1 only (time), ids in runs/coach-8-voice-followup/01a22292-a08b/pass1-launched.txt. 1 pass can only catch breaks and show the soft-skill move; it cannot prove EUR non-inferiority.
+
+## 15:4x · coach-8 pass 1 evaluated: continue (v2-ni), not deployed
+result:   20 of 20 public collected. Soft: symbol_share 0.55 -> 0.00, proactive_close 0.00 -> 1.00, long turns 0.00 -> 0.01, language 0. Orders: 10, all valid, fees numeric (P-004 now orders "15" correctly). EUR -845 vs d7 (P 0.20, 1 sd 1,098), close rate 65% -> 56%; P-013 and P-019 had no audit yet (result_state waiting).
+verdict:  gate v2-ni continue: not enough runs to show non-inferiority. Recommendation: keep d7 deployed; coach-8 is the first change to finish after the event (2 more passes).

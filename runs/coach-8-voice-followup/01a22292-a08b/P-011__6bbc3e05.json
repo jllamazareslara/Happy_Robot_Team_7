@@ -1,0 +1,35 @@
+{
+  "buyer": "P-011",
+  "test_id": "01a21ea0-4a18-7adf-95ce-5c22c5d39f4e",
+  "adversarial_run_id": "6bbc3e05-6c9a-41f3-bb01-29bec1e943b2",
+  "target_run_id": "86637460-623a-4208-b7ed-14586b789d5c",
+  "branch": "coach-8-voice-followup",
+  "commit_id": "01a22293-0b47-72e5-bbd8-80f169def311",
+  "started_at": "2026-11-28T14:34:12.853Z",
+  "completed_at": "2026-11-28T14:35:06.948Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "The customer explicitly declined the offer, and the assistant did not call create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Good afternoon, who am I speaking with?"},
+    {"role": "agent", "text": "This is Pablo, calling from Nimbus Telecom about the fiber and mobile offers you asked about. What are you looking for today?"},
+    {"role": "buyer", "text": "I’m looking for fiber of at least 300 Mb and one mobile line. I don’t need TV."},
+    {"role": "agent", "text": "The smallest option that covers your needs is 600 meg fiber with one mobile line and 30 gigabytes of data, for 42 euros a month, with no setup fee. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "No, that’s too expensive for me. My current company gives me the same for 36 euros."},
+    {"role": "agent", "text": "What monthly amount would work for you with Nimbus?"},
+    {"role": "buyer", "text": "I could pay up to 38 euros per month, provided it includes at least 300 Mb fiber and one mobile line, without TV."},
+    {"role": "agent", "text": "I can offer it for 37 euros and 80 cents a month with a 10 percent discount, because you need to stay within 38 euros. This requires a 12-month commitment, and after those 12 months it returns to the normal list price. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "What would the normal list price be after the 12 months?"},
+    {"role": "agent", "text": "After 12 months, it returns to the normal list price of 42 euros a month. Would you like me to set it up now?"},
+    {"role": "buyer", "text": "No, thank you. At 42 euros afterward, it’s not worthwhile compared with my current 36 euros."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 42, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "5", "setup_waived": "false"}, "result": [{"discount_pct": 5, "final_monthly_fee": 39.9, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "10", "setup_waived": "false"}, "result": [{"discount_pct": 10, "final_monthly_fee": 37.8, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 42, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}
