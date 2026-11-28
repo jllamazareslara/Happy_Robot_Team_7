@@ -120,3 +120,22 @@ next:     diagnosis + impact running; v2 (`pablo-close`) passes 1–2 running; c
 - Held-out (other pablo session, 12:16): v1 2,553 vs baseline 1,314.
 - Proposed next step for the coach: run `development-branch` 3× per buyer (one pass at a time) to firm up A, then PR v1 into development-branch.
 - Open ladder gap found on held-out H-003: at a big discount ask (30%) v1 jumps to the 15% max instead of the smallest step that fits the stated budget, and ends the call after the second ask. To fix in v3 (my lane), after v2 is measured.
+
+## 12:30 · v2 hypothesis: negotiation is not a no (fix for H-003) + H-008 rewritten
+saw:      H-003 on v1 (`runs/pablo-pricing/01a221c1-5ec0/H-003__fa9090cd.json`, `H-003__2cf1b99b.json`): the customer asks for 30% off. Run 1: agent skips ladder step 1 (never asks what amount works), goes to the 15% maximum at once and the buyer is still not satisfied; run 2: the agent ends the call without answering the 30%. 0 EUR, ceiling ~594.
+change:   Phase 2 only, three small edits to the same prompt on `pablo-pricing`:
+          (1) step 1 of the price ladder is mandatory before any discount, also when the customer names a percentage or a rival's price.
+          (2) step 4: if they ask for more than 15%, say 15% is the most we can give and offer the smallest step that reaches the amount they gave; never go to the maximum by default.
+          (3) the exits (honest exit, "clearly say no") apply only when the customer has said no or no need, never while they are negotiating a price.
+expect:   H-003 0 -> 594 (needs the 10% step). Public buyers who haggle (P-011, P-020) should not lose: the ladder is the same one, tightened. Watch P-005 and P-019 (no need) so the exit rule does not make the agent push.
+test fix: H-008 rewritten on both branches: removed the scripted "I need to think" objection that overrode the yes trigger; the buyer now answers vaguely to open questions and says a clear yes only to a direct question naming plan and exact price.
+result:   pending
+
+## 12:33 · clean v1 diagnosis (`diagnostics/pablo-pricing-v1/01a221d4-99d6.md`)
+- 30/60 runs sold, all 30 orders valid. Mechanics hold in 60/60 (explicit discount_pct, order = last quote, no doubles).
+- Regressions: only P-014 695aa9c5 is caused by v1 text (ladder gave 15% + 12-month commitment when list 15 already fit, budget never asked; buyer refused the commitment). P-003, P-006, P-012 losses are facts / Spanish / upload-speed, not v1.
+- **Biggest loss left: unanswerable question then the agent hands over the exit** ("Please check … before signing up", "or would you prefer not to continue?"): 10 runs, 2,687 EUR/pass. This is exactly v2 (a). 7 of the 15 unknown-fact runs ask things that exist nowhere (TV channels, upload speed: 2,293/pass, only a better close helps, my lane); 8 ask docs facts (1,563/pass, Javier's lane).
+- v2 (b) question-as-yes: 2 runs (P-004), Northstar still passed. (c) discount when list fits: 1 run (P-014) + P-003 unasked mesh forcing a 5% discount. (d) duplicate extra: 1 run (P-008).
+- 12-month disclosure: 2 of 5 discounted quotes walked (269/pass), 1 stalled on cancellation fees; the same P-020 wording also sold once → wording/order issue, not the disclosure itself. Candidate v3: present the commitment as a benefit-for-a-price ("10% off in exchange for staying 12 months") and only after confirming they want the discount.
+- P-008 0/3 (877/pass): agent calls the second line "paying for an extra line"; framing it as included at no extra cost sold it on the baseline repeat. v3 candidate in my lane.
+- Invented facts: P-018 said "12-month commitment" on a list price (false), P-015 invented a 12-month guarantee. Spanish drift in 5/60 (Juan's lane).
