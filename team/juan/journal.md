@@ -61,3 +61,9 @@ expect:   P-008 recovers in some runs (+~300-877), fewer opening/language losses
 ## 12:55 · d1 committed and pass 1 launched
 commit:   01a221ff-65d4 on `juan-discovery` (Phase 1 rewrite, see d1 hypothesis above). Agent snapshot to `agent/juan-discovery/` on collection.
 runs:     pass 1 of 3: 20 public + 8 discriminating held-out (H-001/002/003/004/008/009/010/012) launched 12:55. The loop (`/iterate juan juan-discovery`, `.claude/commands/iterate.md`) collects, launches passes 2 and 3, then decides against v2.
+
+## 13:16 · d1 pass 1 of 3
+result:   7,396 EUR per pass vs v2 6,367 (runs/pablo-pricing-v1/01a221d4-99d6, 3 runs per buyer): +1,029 on 1 run per buyer, 5 up, 4 down, 11 tied. Close rate 50% -> 55%. Held-out (8 discriminating): 3,730 of 5,213. Not a verdict yet: passes 2 and 3 next.
+note:     P-001 placed an order but the Northstar failed it; check in the diagnosis after pass 3.
+bug (team-wide): for shared public test ids, get_adversarial_test_runs with branchId also returns OTHER branches' runs. 6 javier-strategy-test runs landed in my folder (moved to not-ours/). Fixed in .claude/agents/run-collector.md (keep only branch_name == the branch). @all: folders collected before 13:15 may hold other branches' runs; check branch_name.
+next:     pass 2 launched.

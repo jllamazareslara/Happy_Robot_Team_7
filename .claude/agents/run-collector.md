@@ -34,6 +34,7 @@ For each (buyer, branch) you are given:
 ```
 
 Rules:
+- **Keep only runs whose `branch_name` equals the branch you were given.** For the public tests (shared test ids), `get_adversarial_test_runs` with a `branchId` also returns other branches' runs (seen 13:15: javier-strategy-test runs came back for juan-discovery). Never decide by `commit_id` alone: runs carry snapshot ids that can belong to another branch.
 - `turns` holds every spoken message in order, word for word. Never summarise, translate or fix text.
 - `tool_calls` holds every `get_catalog`, `price_quote` and `create_order` call in order with its exact args. For `price_quote` and `create_order`, `result` is the tool's returned row(s) as JSON. For `get_catalog`, set `result` to `"catalog"` (don't copy the catalog).
 - `ended_by`: who said goodbye or triggered the end first.
