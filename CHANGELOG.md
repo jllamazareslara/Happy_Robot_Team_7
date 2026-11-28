@@ -25,6 +25,12 @@ made by:  Juan's Claude session on `juan-d1-rules` (commit 01a22263-e896): d1 as
 evidence: d1 was the best measured text under the old rules (7,096, 3 runs per buyer); the question was whether it still beats the deployed d1-on-offer under the new rules
 result:   6,049 vs 6,519 EUR per pass (3 runs per buyer each side): -470, threshold 720; close rate 52% -> 48%; no discount above 10% · decision: rejected, deployed d1-on-offer stays (`team/juan/journal.md` 15:10)
 
+## rollback to d1-on-offer · 15:46 · rolled back
+made by:  Juan's Claude improvement session on `juan-revert-to-d1-on-offer` (reverts of merge commits 01a22298-efad and 01a2228f-d78e); PR #9, approved, merged and deployed by Juan's decision, merge commit 01a2229e-3fe1, deployment 01a2229e-588e
+evidence: the organizers' leaderboard scored d7 at 3,012 EUR (7 orders, 25% conversion; scorer copy `zz-scorer-public-20261128-143005`, head = d7's merge commit), far below the previous deployed text. Our own tests of the same text gave 6,918 over 3 passes and 7,141 on dev after the deploy, and our one BlueWave buyer bought 2 of 2: our tests did not predict the leaderboard. d8 is d7 plus three lines, so it was rolled back with it
+change:   prompt and the three tool descriptions restored to d1-on-offer (commit 01a2223d-a48a: offer-selection + 10% cap + d1 ideas). d7 and d8 stay on their branches
+result:   `development-branch` head 01a2229e-3fe1 = deployment, published 15:46. Learned: the leaderboard buyers (BlueWave round) are not our 20 tests; a full change of base must be checked against them, and 40+ runs of ours were in flight in the org while the scorer ran. Cause still under investigation (`team/juan/journal.md`)
+
 ## d8 · 15:40 · deployed
 made by:  Juan's Claude improvement session on `juan-d8-pass3-fixes` (commit 01a22291-97e1, forked from the deployed d7); PR #8 (`prs/8.md`), approved, merged and deployed by Juan's decision, merge commit 01a22298-efad, deployment 01a22299-0dd4. Not a coach PR; no pr-reviewer report
 evidence: d7's third pass (4,657 EUR): `P-003__1c6fc2f5.json` ordered with the setup fee waived after quoting it unwaived (order not matching the last quote, 0 EUR); `P-015__cf716153.json` lost on "I can't guarantee future prices"; `P-009__866082fe.json` the agent ended the call over mesh installation terms. Also: the organizers' leaderboard showed Team 07 at 3,012 EUR after the d7 deploy

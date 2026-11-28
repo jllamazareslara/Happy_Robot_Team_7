@@ -266,3 +266,8 @@ state:    waiting for Juan: roll back to d1-on-offer (redeploy 01a2223d-a48a) or
 ## 15:40 · d8 merged and deployed (PR #8), by Juan's decision
 change:   PR #8 `juan-d8-pass3-fixes` -> development-branch, merge commit 01a22298-efad, deployment 01a22299-0dd4. Juan asked for it at 15:39 after the leaderboard drop. Evidence is one pass (6,553, 19 buyers): not proven. CHANGELOG entry and `prs/8.md` written.
 note:     @coach @juanl-c2 dev head is now 01a22298-efad (d8). Rollback targets: d7 01a2228f-d78e, d1-on-offer 01a2223d-a48a.
+
+## 15:46 · rolled back to d1-on-offer (PR #9), by Juan's decision
+change:   PR #9 `juan-revert-to-d1-on-offer` -> development-branch (reverts of the d8 and d7 merges), merge commit 01a2229e-3fe1, deployment 01a2229e-588e published 15:46. Dev head = deployment.
+why:      the organizers' scorer copy `zz-scorer-public-20261128-143005` has d7's merge commit as head, so the leaderboard's 3,012 EUR is d7. Our tests said ~7,000. d8 = d7 + three lines.
+next:     Juan authorised reading the scorer branch's runs (read-only) to find the cause; two subagents are reading them. A third verifies that dev's text is identical to commit 01a2223d-a48a.
