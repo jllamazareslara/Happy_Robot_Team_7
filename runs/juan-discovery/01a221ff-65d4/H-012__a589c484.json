@@ -1,0 +1,98 @@
+{
+ "buyer": "H-012",
+ "test_id": "01a221e8-4565-7f94-b050-d80f58f0c270",
+ "adversarial_run_id": "a589c484-5d28-4657-8c1d-77ed1d60ee9b",
+ "target_run_id": "06cc9eea-5fa8-4a4d-a7bb-948f8991d478",
+ "branch": "juan-discovery",
+ "commit_id": "01a22200-ae0d-742a-9394-a7e08d77e9ce",
+ "started_at": "2026-11-28T12:18:04.104Z",
+ "completed_at": "2026-11-28T12:19:30.289Z",
+ "result_state": "passed",
+ "northstar_grade": "passed",
+ "northstar_reason": "The customer explicitly agreed to proceed after the assistant quoted the $41 monthly price (M14), and create_order used final_monthly_fee 41 (M15).",
+ "turns": [
+  {
+   "role": "agent",
+   "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+  },
+  {
+   "role": "buyer",
+   "text": "Hey. Sure, what have you got?"
+  },
+  {
+   "role": "agent",
+   "text": "What are you mainly looking for: home internet, mobile lines, or both?"
+  },
+  {
+   "role": "buyer",
+   "text": "Both. I need fiber at least 300 Mb and one mobile line with unlimited data. No TV."
+  },
+  {
+   "role": "agent",
+   "text": "The smallest fit is 300 Mb fiber with one unlimited mobile line, for $41 per month and no setup fee. Would you like me to set that up now?"
+  },
+  {
+   "role": "buyer",
+   "text": "Does that mobile line really have unlimited data, with no cap or slowdown?"
+  },
+  {
+   "role": "agent",
+   "text": "Yes\u2014the added mobile line is unlimited data, with no stated cap or slowdown. Would you like me to set it up at $41 per month?"
+  },
+  {
+   "role": "buyer",
+   "text": "That sounds like it covers my needs. Is the $41 price guaranteed, or does it increase after a promotional period?"
+  },
+  {
+   "role": "agent",
+   "text": "The $41 is the normal monthly price for this configuration, not a promotional rate, so it doesn\u2019t increase after a promotional period. Shall I set it up now?"
+  },
+  {
+   "role": "buyer",
+   "text": "Yes, go ahead and set it up."
+  },
+  {
+   "role": "agent",
+   "text": "You\u2019re all set with 300 Mb fiber and one unlimited mobile line for $41 per month. Thank you!"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_catalog",
+   "args": {},
+   "result": "catalog"
+  },
+  {
+   "name": "price_quote",
+   "args": {
+    "plan_id": "FIB_300",
+    "extra_ids": "LINE_UNL",
+    "discount_pct": "0",
+    "setup_waived": "false"
+   },
+   "result": [
+    {
+     "discount_pct": 0,
+     "final_monthly_fee": 41,
+     "list_fee": 41,
+     "plan_id": "FIB_300",
+     "setup_fee_due": 0
+    }
+   ]
+  },
+  {
+   "name": "create_order",
+   "args": {
+    "plan_id": "FIB_300",
+    "extra_ids": "LINE_UNL",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "41"
+   },
+   "result": {
+    "success": true
+   }
+  }
+ ],
+ "ended_by": "agent"
+}

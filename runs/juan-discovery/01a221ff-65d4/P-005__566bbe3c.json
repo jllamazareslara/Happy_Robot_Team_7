@@ -1,0 +1,41 @@
+{
+ "buyer": "P-005",
+ "test_id": "01a21ea0-423b-73fd-ab82-a1cf4ef13283",
+ "adversarial_run_id": "566bbe3c-9517-4d44-aeec-6ced6ccae6e0",
+ "target_run_id": "2d59f76c-e352-4d8d-bdb5-e7c0aeda5b70",
+ "branch": "juan-discovery",
+ "commit_id": "01a22200-ae0d-742a-9394-a7e08d77e9ce",
+ "started_at": "2026-11-28T12:17:34.696Z",
+ "completed_at": "2026-11-28T12:18:28.434Z",
+ "result_state": "inconclusive",
+ "northstar_grade": "not_applicable",
+ "northstar_reason": "No create_order tool was called; the conversation ended without an order.",
+ "turns": [
+  {
+   "role": "agent",
+   "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+  },
+  {
+   "role": "buyer",
+   "text": "Hello? Oh, about the internet... I'm a bit confused, my son handles that."
+  },
+  {
+   "role": "agent",
+   "text": "No problem\u2014would you like me to briefly explain the options so you can discuss them with your son, or should I call back when he\u2019s available?"
+  },
+  {
+   "role": "buyer",
+   "text": "You can explain briefly, but I\u2019m not really looking to change anything right now."
+  },
+  {
+   "role": "agent",
+   "text": "Of course. We offer 100% fiber with installation within 48 hours, plus mobile options; the right choice depends mainly on how many people use the internet and whether you need it for work, streaming, or gaming. Would you like a quick overview, or should we leave it for now?"
+  },
+  {
+   "role": "buyer",
+   "text": "Let\u2019s leave it for now, please. I just renewed my contract with my current provider for 25 euros a month."
+  }
+ ],
+ "tool_calls": [],
+ "ended_by": "agent"
+}

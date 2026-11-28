@@ -67,3 +67,6 @@ result:   7,396 EUR per pass vs v2 6,367 (runs/pablo-pricing-v1/01a221d4-99d6, 3
 note:     P-001 placed an order but the Northstar failed it; check in the diagnosis after pass 3.
 bug (team-wide): for shared public test ids, get_adversarial_test_runs with branchId also returns OTHER branches' runs. 6 javier-strategy-test runs landed in my folder (moved to not-ours/). Fixed in .claude/agents/run-collector.md (keep only branch_name == the branch). @all: folders collected before 13:15 may hold other branches' runs; check branch_name.
 next:     pass 2 launched.
+
+## 13:31 · d1 pass 2 of 3
+result:   2 runs per buyer: 6,891 EUR per pass vs v2 6,367: +524 (6 up, 4 down, 10 tied), below the ~1,000 threshold. Held-out 4,297 of 5,213. Pass 3 launched (ids in runs/juan-discovery/01a221ff-65d4/pass3-launched.txt).
