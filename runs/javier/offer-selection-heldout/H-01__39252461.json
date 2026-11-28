@@ -1,0 +1,31 @@
+{
+  "buyer": "H-01",
+  "test_id": "01a221be-9396-77bd-ab3d-e6d1c746d0e5",
+  "adversarial_run_id": "39252461-d69d-4a44-8c73-40c241980583",
+  "target_run_id": "6a9878d4-1730-4e0c-9073-d999519646aa",
+  "branch": "javier",
+  "commit_id": "01a221f6-a8cc-7f17-b129-0283e6bbb596",
+  "started_at": "2026-11-28T12:22:02.744Z",
+  "completed_at": "2026-11-28T12:23:03.459Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to place the Fiber 300 order after the €29/month quote, and create_order used final_monthly_fee €29.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? ... Who is this?"},
+    {"role": "buyer", "text": "Hi Pablo. I’m interested in fiber, but what exactly would I be getting?"},
+    {"role": "agent", "text": "You’d get a fiber internet plan, with optional mobile lines, TV, or mesh Wi‑Fi depending on your needs. What would you most like to improve: speed, Wi‑Fi coverage, price, or mobile service?"},
+    {"role": "buyer", "text": "I need at least 300 Mb fiber for my laptop and streaming. No mobile lines or TV. What’s the monthly price?"},
+    {"role": "agent", "text": "For your laptop and streaming, Fiber 300 fits: 300 Mb fiber, no mobile lines or TV, for **$29/month** with **no setup fee**. Would you like me to place that order?"},
+    {"role": "buyer", "text": "Is that 29 euros all in, with no extra monthly charges?"},
+    {"role": "agent", "text": "Yes—**€29 per month** is the quoted monthly fee for Fiber 300, with no added monthly extras. Setup is also **€0**; taxes or other details not shown in the quote can be confirmed in writing. Would you like me to place the order?"},
+    {"role": "buyer", "text": "Yes, please place the order."},
+    {"role": "agent", "text": "Your Fiber 300 order is confirmed at **€29/month**, with no setup fee. Thank you for choosing Nimbus Telecom!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 29, "list_fee": 29, "plan_id": "FIB_300", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "29"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}
