@@ -53,7 +53,7 @@ The HappyRobot MCP tools are named `mcp__happyrobot__*` or `mcp__claude_ai_Happy
 - Never mention other private projects or personal data in this repo.
 
 ## Commands
-- `/coach`: one cycle of the orchestrator (intake of every branch, rank, integrate, measure, open PR, merge approved PRs). Loop it in one session: `/loop 20m /coach`.
+- `/coach`: one cycle of the orchestrator (intake of every branch, rank, integrate, measure, open PR, merge approved PRs). Loop it in one session: `/loop 10m /coach`.
 - `/watch <member> <branch>`: collect, score, diagnose and push what's new on a branch. Loop it: `/loop 5m /watch juan juan-discovery`.
 - `/steward`: run the repo steward once, locally.
 - `python3 scripts/score.py runs/<branch>/<commit> [runs/<other>/<commit>] [--write]`: scorecard, or paired comparison.

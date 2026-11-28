@@ -5,7 +5,7 @@ The coach is one Claude Code session that orchestrates everything: it reads the 
 Run it from the repo root, in one session only (two coaches would collide):
 
 ```
-/loop 20m /coach
+/loop 10m /coach
 ```
 
 ## One cycle
