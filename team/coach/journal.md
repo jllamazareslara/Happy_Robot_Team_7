@@ -145,3 +145,7 @@ next:     after the event, port the coach-8 paragraph onto d1-on-offer as coach-
 
 ## 15:5x · correction: development-branch moved again (d10)
 saw:      at 15:49 Juan merged d10 into development-branch (merge 01a222a1-b183, 0 uncommitted): d7 + d8 text restored plus the BlueWave/competitor line from d1-on-offer. The 15:50 entry above ("d1-on-offer stays champion") is out of date: the head is d10. PR #10 stays not merged (Pablo reports it closed; the HappyRobot list still showed it open at 15:5x).
+
+## 15:55 · coach-10 deployed (team decision, unmeasured)
+state:    PR #13 merged and deployed by Pablo: development head 01a222a6-2916 = live deployment 01a222a6-2aa8, 0 uncommitted (checked 15:55). CHANGELOG entry written; CHAMPION.md updated (rollback target d10 01a222a1-b183). PR #12 is redundant: close it in the UI.
+note:     deployed without the gate: the only evidence is coach-8 on d7 (soft skills strongly up, EUR -845 on 1 run, inside noise).

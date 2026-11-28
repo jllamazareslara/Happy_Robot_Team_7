@@ -2,6 +2,12 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## coach-10-voice-on-release · 15:54 · deployed
+made by:  coach on `coach-10-voice-on-release` (commit 01a222a4-91ef), PR #13, merge commit 01a222a6-2916, deployment 01a222a6-2aa8 (100% of development traffic); merged and deployed by Pablo; idea from Pablo's live voice call
+evidence: on d7, 55% of agent turns carry written symbols that the voice reads literally ("29 euros slash month"), and 0 orders end with the agent leading the close (it thanks and waits); coach-7 showed the fix works but sent one fee as text, coach-8 fixed that
+change:   one prompt paragraph on d10 (d7 + d8 fixes + BlueWave line), before "You are calling the customer.": in speech, prices and numbers as spoken, no symbols, slashes, lists or bold; tool arguments always plain numbers; light follow-up (short check-in after answers; after the order confirm, next step, ask once if anything else; one question at a time, no push, never a second order). No tool, node or parameter change
+result:   NOT measured on this exact text (0 runs; deployed at the deadline on a team decision, skipping the coach gate and the pr-reviewer report). Same paragraph on d7 (coach-8, 1 run per buyer): written-symbol turns 55% -> 0%, proactive close 0% -> 100% (10 of 10 orders), all orders valid with numeric fees; public EUR -845 (inside the 1,098 noise, P(gain) 0.20), close rate 65% -> 56%. Rollback target: d10 merge 01a222a1-b183
+
 ## coach-8-voice-followup · 15:4x · measured, not deployed (1 pass, time)
 made by:  coach on `coach-8-voice-followup` (commit 01a22292-a08b, on d7 merge 01a2228f-d78e), ideas from Pablo's live voice call
 evidence: on d7, 55% of agent turns carry written symbols read aloud and 0 of the orders end with the agent leading the close
