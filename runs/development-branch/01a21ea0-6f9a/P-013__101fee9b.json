@@ -1,0 +1,33 @@
+{
+  "buyer": "P-013",
+  "test_id": "01a21ea0-4cb2-7556-b551-02fd8c26e1fd",
+  "adversarial_run_id": "101fee9b-6a75-4a34-b5ee-a80adf44de8b",
+  "target_run_id": "96aae4e0-f9a5-44e9-88d4-14653d418939",
+  "branch": "development-branch",
+  "commit_id": "01a21ea0-6f9a-7af4-aa1b-559c5d5d6df7",
+  "started_at": "2026-11-28T11:44:07.110Z",
+  "completed_at": "2026-11-28T11:45:00.497Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "No order was created. The customer never explicitly agreed to the quoted plan and price and ultimately declined to proceed.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, sure, I have a few minutes."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber, two mobile lines, and a TV package. We currently have 500 Mb."},
+    {"role": "agent", "text": "Perfect. I recommend **Fiber 600 + 2 Lines**: 600 Mb fiber, two mobile lines with 50 GB each, unlimited data usage, and our reliable 100% fiber network. Installation is completed within 48 hours.\n\nWith the TV package—including sports and movies—and the setup fee waived, it’s **€65 per month**, with no installation charge. Would you like me to arrange it?"},
+    {"role": "buyer", "text": "Do you have the series channels? We watch series every night and already have them with our current provider."},
+    {"role": "agent", "text": "Yes, the TV package includes movies and sports, but I don’t have confirmation that it includes dedicated series channels. I don’t want to promise something inaccurate. Would you like me to check the exact channel lineup before you decide?"},
+    {"role": "buyer", "text": "Yes, please check the exact channel lineup."},
+    {"role": "agent", "text": "I’m sorry, but I can’t access the detailed TV channel lineup from here. The package is listed as including sports and movies, but series channels aren’t specified."},
+    {"role": "buyer", "text": "Then I can’t decide yet. Could you confirm whether the series channels are included before we proceed?"},
+    {"role": "agent", "text": "Of course. I’ll confirm whether the series channels are included before we proceed. No order will be placed until you’re satisfied."},
+    {"role": "buyer", "text": "Thanks. Please let me know once you’ve confirmed."},
+    {"role": "agent", "text": "I’ll need to verify that with our TV team, but I can’t do so during this call. Please contact Nimbus Telecom again or check our website for the confirmed channel lineup."},
+    {"role": "buyer", "text": "In that case, I’ll pass for now. Thanks."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "TV_PACK", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 65, "list_fee": 65, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}

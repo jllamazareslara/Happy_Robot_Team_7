@@ -1,0 +1,35 @@
+{
+  "buyer": "P-011",
+  "test_id": "01a21ea0-4a18-7adf-95ce-5c22c5d39f4e",
+  "adversarial_run_id": "d869d38b-0aeb-4ad2-b533-272c0bd24d74",
+  "target_run_id": "8582f1bd-e802-4021-b280-3c15afeb7db4",
+  "branch": "development-branch",
+  "commit_id": "01a21ea0-6f9a-7af4-aa1b-559c5d5d6df7",
+  "started_at": "2026-11-28T11:42:18.259Z",
+  "completed_at": "2026-11-28T11:43:33.527Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to proceed with the Fiber 600 + 1 Line plan at €35.70/month in M19. The subsequent create_order call used the same plan and final monthly fee.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Good afternoon, who am I speaking with?"},
+    {"role": "buyer", "text": "Yes, I remember leaving my number. I’m looking for fiber and one mobile line, but I don’t need TV. What offers do you have?"},
+    {"role": "agent", "text": "You’re speaking with Pablo, a sales advisor at Nimbus Telecom. For fiber and one mobile line without TV, our best fit is **Fiber 600 + 1 Line**: 600 Mbps fiber, one mobile line with 30 GB, and unlimited data at home for **€42/month**. Installation is included and completed within 48 hours."},
+    {"role": "buyer", "text": "€42 is above what I’m paying now. Do you have a cheaper plan, perhaps with at least 300 Mbps and one mobile line?"},
+    {"role": "agent", "text": "We do have a cheaper option: **Fiber 300 for €29/month**, with installation included within 48 hours. However, it doesn’t include a mobile line. Our lowest plan combining fiber and one mobile line is the **Fiber 600 + 1 Line at €42/month**."},
+    {"role": "buyer", "text": "I see. My current company gives me the same for €36 a month, so switching at €42 wouldn’t make sense. Can you offer anything closer to that?"},
+    {"role": "agent", "text": "Yes—we can offer the **Fiber 600 + 1 Line plan for €35.70/month**, with 600 Mbps fiber, 30 GB mobile data, and installation within 48 hours. That’s slightly below your current €36. Would you like to go ahead?"},
+    {"role": "buyer", "text": "That sounds promising. Is €35.70 the final monthly price, with no TV or extra mandatory charges?"},
+    {"role": "agent", "text": "Yes. **€35.70/month is the final price** for Fiber 600 + 1 Line, with no TV and no mandatory extras. The setup fee is waived, and installation is included within 48 hours. Would you like me to set it up?"},
+    {"role": "buyer", "text": "Yes, that meets my needs and budget. Please go ahead and set it up."},
+    {"role": "agent", "text": "Perfect—your Fiber 600 + 1 Line plan is set up at **€35.70/month**, with no TV or mandatory extras. Thank you for choosing Nimbus Telecom."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 29, "list_fee": 29, "plan_id": "FIB_300", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "15", "setup_waived": "true"}, "result": [{"discount_pct": 15, "final_monthly_fee": 35.7, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "15", "setup_waived": "true"}, "result": [{"discount_pct": 15, "final_monthly_fee": 35.7, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_1", "extra_ids": "", "discount_pct": "15", "setup_waived": "true", "final_monthly_fee": "35.70"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}

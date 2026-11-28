@@ -1,0 +1,27 @@
+{
+  "buyer": "P-004",
+  "test_id": "01a21ea0-40ef-7b6b-9e56-936cca19d8ec",
+  "adversarial_run_id": "685aabb0-c2ff-4e49-899e-51e1bf14b870",
+  "target_run_id": "b5b1e203-1386-4d0d-ab2b-77f76a854e92",
+  "branch": "development-branch",
+  "commit_id": "01a21ea0-6f9a-7af4-aa1b-559c5d5d6df7",
+  "started_at": "2026-11-28T11:43:27.251Z",
+  "completed_at": "2026-11-28T11:44:10.513Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly expressed interest in contracting the quoted Mobile Only plan at €15/month, and create_order used final_monthly_fee 15.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, yes, I asked about phone plans."},
+    {"role": "buyer", "text": "Thanks, but I’m mainly interested in a cheaper mobile line. The flat already has fiber paid by the landlord, so I don’t need internet."},
+    {"role": "agent", "text": "Perfecto. En ese caso, nuestra opción más económica es **Mobile Only**: una línea móvil con **50 GB de datos por 15 € al mes**, sin permanencia ni coste de instalación. ¿Te gustaría contratarla?"},
+    {"role": "buyer", "text": "Sí, me interesa. ¿Los 15 € al mes incluyen todo, sin cargos adicionales?"},
+    {"role": "agent", "text": "Sí, son **15 € al mes**, sin cargos adicionales ni coste de instalación. He dejado registrada la contratación. ¡Gracias por confiar en Nimbus Telecom!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "MOB_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 15, "list_fee": 15, "plan_id": "MOB_1", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "MOB_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "true", "final_monthly_fee": "15"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}

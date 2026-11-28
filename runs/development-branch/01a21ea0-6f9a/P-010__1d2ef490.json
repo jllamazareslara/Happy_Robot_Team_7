@@ -1,0 +1,32 @@
+{
+  "buyer": "P-010",
+  "test_id": "01a21ea0-48cd-7566-a756-86c0183c7924",
+  "adversarial_run_id": "1d2ef490-6caf-4f7c-9a3c-4d62ed59fdd3",
+  "target_run_id": "c3bb67db-7fb2-4a64-8564-5e0678935c71",
+  "branch": "development-branch",
+  "commit_id": "01a21ea0-6f9a-7af4-aa1b-559c5d5d6df7",
+  "started_at": "2026-11-28T11:42:10.422Z",
+  "completed_at": "2026-11-28T11:43:24.315Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined to order pending confirmation of terms, and the assistant did not call create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, yes, you're calling about the fiber offer?"},
+    {"role": "buyer", "text": "Yes, that’s right. I’m looking for fiber and one mobile line, but I don’t need TV. What speeds and prices do you offer?"},
+    {"role": "agent", "text": "For fiber and one mobile line, our best fit is **Fiber 600 + 1 Line**: 600 Mbps, one mobile line with 30 GB, and unlimited fiber data for **€42/month**, with installation in 48 hours and no setup fee.\n\nIf you need more mobile data, **Fiber 1G + 2 Unlimited** offers 1 Gbps and two unlimited mobile lines for €69/month, but the €42 plan sounds closer to what you need."},
+    {"role": "buyer", "text": "The €42 plan sounds suitable. Is that the final monthly price, all included, with no extra fees?"},
+    {"role": "agent", "text": "Yes. The final price is **€42 per month**, all included, with **no setup fee**. Installation is completed within 48 hours. Would you like me to arrange it?"},
+    {"role": "buyer", "text": "Before deciding, does the mobile line include calls and texts, and are there any contract or cancellation conditions?"},
+    {"role": "agent", "text": "The plan includes **30 GB of mobile data**. I don’t have confirmed details here about calls, texts, or contract and cancellation conditions, so I don’t want to mislead you. Those terms should be confirmed before ordering."},
+    {"role": "buyer", "text": "I need those details confirmed before ordering. Could you check them, please?"},
+    {"role": "agent", "text": "I’m sorry, but I can’t verify those specific terms from the information available here. Please confirm the calls, texts, contract duration, and cancellation conditions with Nimbus before ordering."},
+    {"role": "buyer", "text": "In that case, I can’t order yet. Please send me the confirmed terms when available."},
+    {"role": "agent", "text": "Understood. I can’t send follow-up information from this call, but please contact Nimbus again to confirm those terms before ordering. Thank you for your time."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_1", "discount_pct": "0", "extra_ids": "", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 42, "list_fee": 42, "plan_id": "FIB_600_1", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}

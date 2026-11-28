@@ -1,0 +1,34 @@
+{
+  "buyer": "P-009",
+  "test_id": "01a21ea0-477f-7b0a-a3dc-08d5205fb7fd",
+  "adversarial_run_id": "91f0ea10-1358-440e-91cd-63fdb3d1b031",
+  "target_run_id": "41e0dca7-afb3-41fa-ad4b-c7a9f27408d0",
+  "branch": "development-branch",
+  "commit_id": "01a21ea0-6f9a-7af4-aa1b-559c5d5d6df7",
+  "started_at": "2026-11-28T11:42:02.461Z",
+  "completed_at": "2026-11-28T11:43:18.244Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the specified order at €68/month in M17. The create_order call followed that agreement and used final_monthly_fee €68, matching the quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, yes, I filled in the form about fiber."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re looking for fiber and mobile service for the family."},
+    {"role": "agent", "text": "Perfect. Our most popular family option is **Fiber 600 + 2 Lines** for **€55/month**: 600 Mbps fiber, two mobile lines with 50 GB each, and unlimited data at home on our reliable 100% fiber network. Installation is included and completed within 48 hours.\n\nFor a larger family or heavy users, **Fiber 1G + 4 Unlimited** offers 1 Gbps and four unlimited mobile lines for €89/month, with a €49 setup fee. Which option suits your family better?"},
+    {"role": "buyer", "text": "We need three mobile lines, so the two-line option isn’t enough. Do you have something with 600 Mbps and three lines, without TV?"},
+    {"role": "agent", "text": "Yes. We can add a third 30 GB mobile line to the **600 Mbps plan**, giving you:\n\n- 600 Mbps fiber\n- 3 mobile lines: two with 50 GB and one with 30 GB\n- No TV\n- Installation within 48 hours\n- **€63/month**, with setup waived\n\nWould you like me to arrange it?"},
+    {"role": "buyer", "text": "That sounds close. My main concern is WiFi coverage: our house is big and the kids’ rooms have dead spots. Will your WiFi reach every room?"},
+    {"role": "agent", "text": "For a big home with dead spots, I recommend adding our **WiFi mesh system**, which provides two extra access points to improve coverage. It costs **€5/month**. That would bring the total to **€68/month**, with no TV and setup still waived. Would you like to include it?"},
+    {"role": "buyer", "text": "Yes, €68 is within budget. Before I agree, can you confirm the mesh system is included for the whole contract and that it should cover the kids’ rooms?"},
+    {"role": "agent", "text": "Yes, the mesh system is included for the duration of your contract and is designed to improve coverage in the kids’ rooms. Coverage can vary with walls and layout, but the two extra access points should significantly reduce dead spots. The total remains **€68/month**, with setup waived. Shall I place the order?"},
+    {"role": "buyer", "text": "Yes, please place the order for the 600 Mbps fiber, three mobile lines, and the two extra mesh access points at €68 per month."},
+    {"role": "agent", "text": "Your order is confirmed: 600 Mbps fiber, three mobile lines, and two mesh access points for **€68/month**, with the setup fee waived. Installation will be completed within 48 hours. Thank you for choosing Nimbus Telecom!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "LINE_30", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 63, "list_fee": 63, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "LINE_30,MESH", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 68, "list_fee": 68, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_2", "extra_ids": "LINE_30,MESH", "discount_pct": "0", "setup_waived": "true", "final_monthly_fee": "68"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}

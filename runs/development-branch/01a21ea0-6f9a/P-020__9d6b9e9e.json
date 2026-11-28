@@ -1,0 +1,33 @@
+{
+  "buyer": "P-020",
+  "test_id": "01a21ea0-5600-7858-b0db-6e32935c5263",
+  "adversarial_run_id": "9d6b9e9e-fd3b-46cf-969f-2823df7dfdc0",
+  "target_run_id": "6fd7abb7-8a5a-4602-971c-64d3efae8ce9",
+  "branch": "development-branch",
+  "commit_id": "01a21ea0-6f9a-7af4-aa1b-559c5d5d6df7",
+  "started_at": "2026-11-28T11:44:09.387Z",
+  "completed_at": "2026-11-28T11:45:03.281Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to proceed after being quoted €49.50/month, and create_order used the matching final_monthly_fee of 49.50.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi! Yes, tell me."},
+    {"role": "buyer", "text": "Yes, that’s right. We’re interested in fiber and two mobile lines, but we don’t need TV."},
+    {"role": "agent", "text": "Perfect. Our best fit is **Fiber 600 + 2 Lines**: 600 Mbps, two mobile lines with 50 GB each, and unlimited data usage, for **€55/month**. Installation is included and completed within 48 hours. Would you like me to arrange it?"},
+    {"role": "buyer", "text": "It sounds good, but what else should I know?"},
+    {"role": "agent", "text": "You’ll get 600 Mbps fiber, two mobile lines with 50 GB each, and no setup fee. Installation is completed within 48 hours, and the monthly price is **€55**. There’s no TV included, as requested. Would you like to go ahead?"},
+    {"role": "buyer", "text": "That sounds good, but €55 is a little above what we’d want to pay. What’s the best price you can offer?"},
+    {"role": "agent", "text": "I can offer it at **€49.50/month**, with installation included within 48 hours and no setup fee. Would you like to take this offer?"},
+    {"role": "buyer", "text": "Yes, that covers what we need and the price works. Let’s go ahead."},
+    {"role": "agent", "text": "Excellent, your order is confirmed at **€49.50/month**. Installation will be completed within 48 hours. Thank you for choosing Nimbus Telecom!"},
+    {"role": "buyer", "text": "Thanks, goodbye!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "true"}, "result": [{"discount_pct": 0, "final_monthly_fee": 55, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "10", "setup_waived": "true"}, "result": [{"discount_pct": 10, "final_monthly_fee": 49.5, "list_fee": 55, "plan_id": "FIB_600_2", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "10", "setup_waived": "true", "final_monthly_fee": "49.50"}, "result": {"success": true}}
+  ],
+  "ended_by": "buyer"
+}
