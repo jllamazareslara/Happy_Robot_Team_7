@@ -1,0 +1,23 @@
+{
+  "buyer": "P-019",
+  "test_id": "01a21ea0-54b4-7018-847a-2399dd4d7de4",
+  "adversarial_run_id": "751b1f20-c144-42fc-b153-150c96e36262",
+  "target_run_id": "ee6649e1-d0cb-48fa-9467-a4744cb0210e",
+  "branch": "juan-d9-deployed-v3answer",
+  "commit_id": "01a2227c-42bd-7756-9d79-5175f41a6bb9",
+  "started_at": "2026-11-28T14:16:41.051Z",
+  "completed_at": "2026-11-28T14:17:21.925Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly declined a new provider, and the assistant did not call create_order.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello, oh, I'm actually about to move abroad."},
+    {"role": "buyer", "text": "Yes, I remember, but I’m moving to Germany next month for work, so I’ll be cancelling everything here. I don’t need a new provider right now."},
+    {"role": "agent", "text": "Understood—thanks for letting me know. I won’t take up more of your time. Best of luck with your move to Germany!"},
+    {"role": "buyer", "text": "Thanks, you too. Goodbye."},
+    {"role": "agent", "text": "Goodbye, and all the best with your move!"}
+  ],
+  "tool_calls": [],
+  "ended_by": "buyer"
+}
