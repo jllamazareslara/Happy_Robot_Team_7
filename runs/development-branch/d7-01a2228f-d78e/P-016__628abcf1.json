@@ -1,0 +1,104 @@
+{
+  "buyer": "P-016",
+  "test_id": "01a21ea0-50d0-7569-936f-d863a3749940",
+  "adversarial_run_id": "628abcf1-68d5-422a-b5c1-8b950af4e859",
+  "target_run_id": "a9e2d542-3d0e-4431-a6c9-2ba6e07f483e",
+  "branch": "development-branch",
+  "commit_id": "01a2228f-d79d-72b2-bad8-4db106ff98e2",
+  "started_at": "2026-11-28T14:31:43.253Z",
+  "completed_at": "2026-11-28T14:32:35.300Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to set up the plan at €49/month, and create_order was called afterward with final_monthly_fee set to 49.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hello, yes, about the internet offer."
+    },
+    {
+      "role": "agent",
+      "text": "Great—what would you mainly use the internet for at home, and how many people would be using it?"
+    },
+    {
+      "role": "buyer",
+      "text": "We’d need at least 600 Mb, mainly for streaming and everyday use. There are two of us, and we’d also need two mobile lines. No TV, please."
+    },
+    {
+      "role": "agent",
+      "text": "The 600 Mb plan with two mobile lines fits your needs, with no TV, for €49 per month and no setup fee. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Before deciding, is €49 the exact final monthly price, including all taxes and both mobile lines? Are there any conditions or price increases later?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes, €49 is the exact quoted monthly price for the 600 Mb fiber plan and both mobile lines, with no additional fees beyond the quoted amount. It has no commitment and I can’t promise future prices; would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "That sounds good. Just to confirm, the final price is €49 per month for everything we discussed, with no extra charges?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes—€49 per month covers the 600 Mb fiber and both mobile lines, with no extra charges or setup fee. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, please set it up."
+    },
+    {
+      "role": "agent",
+      "text": "Your 600 Mb fiber plan with two mobile lines is confirmed at €49 per month. Thank you!"
+    },
+    {
+      "role": "buyer",
+      "text": "Thank you, goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 49,
+          "list_fee": 49,
+          "plan_id": "FIB_600_2",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "49"
+      },
+      "result": [
+        {
+          "success": true
+        }
+      ]
+    }
+  ],
+  "ended_by": "buyer"
+}

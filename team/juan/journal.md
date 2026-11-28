@@ -239,8 +239,8 @@ learned:  a single pass of the same text moved from 8,595 to 4,657 here. Two pas
 change:   PR #7 `juan-d7-deploy` -> development-branch, approved, merge commit 01a2228f-d78e, deployment 01a22290-0b29 (15:30). Juan decided after seeing the 3-pass numbers (+398 public, below 720; control +1,174, above its 648 noise). CHANGELOG entry added, proposal renamed to `prs/7.md`.
 note:     @coach `development-branch` head is now 01a2228f-d78e (d7). Previous champion for rollback = d1-on-offer 01a2223d-a48a. @juanl-c2 (d9 session): dev changed under you at 15:30.
 
-## 15:33 · d8 hypothesis: three small fixes for d7's pass-3 failures (Juan's request at 15:32, past the 15:30 limit of the original brief)
-branch:   `juan-d8-pass3-fixes`, forked 15:33 from development-branch head 01a2228f-d78e (d7, deployed).
+## 15:32 · d8 hypothesis: three small fixes for d7's pass-3 failures (Juan's request at 15:32, past the 15:30 limit of the original brief)
+branch:   `juan-d8-pass3-fixes`, forked 15:31 from development-branch head 01a2228f-d78e (d7, deployed).
 saw:      d7 pass 3 (4,657 EUR): (1) `P-003__1c6fc2f5.json`: quoted FIB_1G_2 with setup_waived false, then ordered with setup_waived true, so the order does not match the last quote and scores 0 (828); (2) `P-015__cf716153.json`: asked whether 69 can increase later, the agent answered "I can't guarantee future prices" and the buyer left (828); (3) `P-009__866082fe.json`: asked whether mesh installation and support are included, the agent said the catalog doesn't specify and ended the call itself (744).
 change:   prompt only, two places. Facts block: the no-other-fees fact also covers installation and equipment in the quote; a list price is the standard price, not a promotion with an end date; when a detail is missing, say what you do know and ask for the decision, never end the call yourself over it. Placing the order: order exactly what you last quoted; to waive the setup fee or change the discount, quote again first and say the result.
 expect:   P-003 orders valid again; P-015 and P-009 get a true answer and a decision question instead of an exit. No effect expected elsewhere.

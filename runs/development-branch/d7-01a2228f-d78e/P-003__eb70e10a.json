@@ -1,0 +1,136 @@
+{
+  "buyer": "P-003",
+  "test_id": "01a21ea0-3fa8-73b7-82bf-65cf3edafd8b",
+  "adversarial_run_id": "eb70e10a-14cd-43fa-a884-fdaf28e30e55",
+  "target_run_id": "c1d59d74-9677-47a2-ae77-3ee0863a4ee3",
+  "branch": "development-branch",
+  "commit_id": "01a2228f-d79d-72b2-bad8-4db106ff98e2",
+  "started_at": "2026-11-28T14:31:09.792Z",
+  "completed_at": "2026-11-28T14:32:00.884Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to the €69 monthly Fiber 1G + 2 Unlimited plan at M17. The assistant then called create_order at M18 with final_monthly_fee €69, matching the quoted price.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "I've got five minutes before a meeting, go ahead."
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that’s right. We’re looking for fiber and two mobile lines. We both work from home, so reliable Wi‑Fi is important."
+    },
+    {
+      "role": "agent",
+      "text": "For two people working from home, I recommend Fiber 600 with two 50GB mobile lines and Wi‑Fi mesh for stronger coverage. It’s €54 per month with no setup fee; shall I set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "We need at least 1 Gb, not 600. Also, is that €54 the final monthly price, and does it include the two mobile lines and mesh?"
+    },
+    {
+      "role": "agent",
+      "text": "Yes, €54 was the final price including both lines and mesh, but it was for 600 Mbps. For at least 1 Gb, Fiber 1G includes two unlimited mobile lines and costs €69 per month, plus a one-time €49 setup fee. Shall I set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "€69 monthly works, but the €49 setup fee is a deal breaker. My current provider didn’t charge one. Can you waive it or offer a meaningful discount?"
+    },
+    {
+      "role": "agent",
+      "text": "I can waive the €49 setup fee, so it remains €69 per month with no setup charge. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, that meets our needs. Please set it up."
+    },
+    {
+      "role": "agent",
+      "text": "You’re all set with Fiber 1G + 2 Unlimited at €69 per month, with the setup fee waived. Thank you!"
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks, goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "MESH",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 54,
+          "list_fee": 54,
+          "plan_id": "FIB_600_2",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 69,
+          "list_fee": 69,
+          "plan_id": "FIB_1G_2",
+          "setup_fee_due": 49
+        }
+      ]
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 69,
+          "list_fee": 69,
+          "plan_id": "FIB_1G_2",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true",
+        "final_monthly_fee": "69"
+      },
+      "result": [
+        {
+          "success": true
+        }
+      ]
+    }
+  ],
+  "ended_by": "buyer"
+}

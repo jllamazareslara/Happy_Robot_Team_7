@@ -1,0 +1,96 @@
+{
+  "buyer": "P-018",
+  "test_id": "01a21ea0-536d-7efe-826c-82364356b393",
+  "adversarial_run_id": "392d1e29-bfe7-4464-80c4-e22c37cb3b71",
+  "target_run_id": "dda3d906-d556-4dbf-b306-d60904fea15f",
+  "branch": "development-branch",
+  "commit_id": "01a2228f-d79d-72b2-bad8-4db106ff98e2",
+  "started_at": "2026-11-28T14:31:49.475Z",
+  "completed_at": "2026-11-28T14:32:30.455Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed to set up the quoted plan and price at M12. The subsequent create_order call used plan FIB_600_1 with final_monthly_fee €42, matching the quoted price.",
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."
+    },
+    {
+      "role": "buyer",
+      "text": "Hi, yes, I was actually going to call you."
+    },
+    {
+      "role": "agent",
+      "text": "Great—what are you mainly looking for today: fiber, mobile, or both?"
+    },
+    {
+      "role": "buyer",
+      "text": "Both: fiber of at least 600 Mb and one mobile line. I don’t need TV."
+    },
+    {
+      "role": "agent",
+      "text": "The smallest plan that fits is 600 Mb fiber with one 30 GB mobile line, for €42 per month and no setup fee. Shall I set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Before deciding, is there any commitment or minimum contract period?"
+    },
+    {
+      "role": "agent",
+      "text": "There’s no commitment with the standard price I quoted. Would you like me to set it up now?"
+    },
+    {
+      "role": "buyer",
+      "text": "Yes, please set it up."
+    },
+    {
+      "role": "agent",
+      "text": "You’re all set with 600 Mb fiber and one mobile line for €42 per month, with no setup fee. Thank you!"
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks, goodbye."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "get_catalog",
+      "args": {},
+      "result": "catalog"
+    },
+    {
+      "name": "price_quote",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      "result": [
+        {
+          "discount_pct": 0,
+          "final_monthly_fee": 42,
+          "list_fee": 42,
+          "plan_id": "FIB_600_1",
+          "setup_fee_due": 0
+        }
+      ]
+    },
+    {
+      "name": "create_order",
+      "args": {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "42"
+      },
+      "result": [
+        {
+          "success": true
+        }
+      ]
+    }
+  ],
+  "ended_by": "buyer"
+}
