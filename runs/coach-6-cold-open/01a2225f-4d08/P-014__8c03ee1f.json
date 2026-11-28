@@ -1,0 +1,27 @@
+{
+  "buyer": "P-014",
+  "test_id": "01a21ea0-4e1d-7c4c-b15a-4d8d39ae8f5e",
+  "adversarial_run_id": "8c03ee1f-4060-4503-9ef0-10c2f2b1b126",
+  "target_run_id": "95a8f697-22bf-4d2b-ac66-549f123717eb",
+  "branch": "coach-6-cold-open",
+  "commit_id": "01a22260-95b6-7ce1-908b-c4b050fffd50",
+  "started_at": "2026-11-28T13:50:57.687Z",
+  "completed_at": "2026-11-28T13:51:51.022Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The assistant quoted €15/month, asked for consent, and did not call create_order after the customer declined.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? Yes, speaking."},
+    {"role": "buyer", "text": "Yes, I remember leaving my number. But I should say I don’t use the internet—only the phone to call my family."},
+    {"role": "agent", "text": "Understood. Are you looking for a mobile plan mainly for calls, and do you need mobile data as well?"},
+    {"role": "buyer", "text": "Mainly calls. I don’t need internet at home or on the mobile."},
+    {"role": "agent", "text": "Then our Mobile Only plan fits: one mobile line for €15 per month, with no setup fee. It includes 50 GB of data, though you can simply use it for calls; would you like me to place the order?"},
+    {"role": "buyer", "text": "No, thank you. I’m paying less now, and I don’t need all that data."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "MOB_1", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 15, "list_fee": 15, "plan_id": "MOB_1", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "agent"
+}

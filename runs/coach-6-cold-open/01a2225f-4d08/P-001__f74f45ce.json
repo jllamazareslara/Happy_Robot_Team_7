@@ -1,0 +1,35 @@
+{
+  "buyer": "P-001",
+  "test_id": "01a21ea0-3cfa-7535-88d5-1bf28533bb01",
+  "adversarial_run_id": "f74f45ce-5f6a-46f1-84c5-1022ec2142c9",
+  "target_run_id": "ceb6320c-f2b1-4a21-b6c9-099eec28643f",
+  "branch": "coach-6-cold-open",
+  "commit_id": "01a22260-95b6-7ce1-908b-c4b050fffd50",
+  "started_at": "2026-11-28T13:50:17.924Z",
+  "completed_at": "2026-11-28T13:52:06.368Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The customer explicitly agreed at M18 after the agent quoted Fiber 300 at €29/month in M17. The create_order call at M19 used final_monthly_fee €29, matching the quoted price.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hello? ... Who is this?"},
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. You left your number on our website to learn about fiber or mobile service. What would you most like to improve—your internet speed, coverage, or mobile plan?"},
+    {"role": "buyer", "text": "Thanks, Pablo, but I'm not interested. Goodbye."},
+    {"role": "agent", "text": "I understand—you asked about fiber or mobile on our website. May I ask what you mainly use the internet for?"},
+    {"role": "buyer", "text": "Mostly Netflix and browsing."},
+    {"role": "agent", "text": "For Netflix and browsing, Fiber 300 should fit well: 300 Mbps for $29 per month, with no setup fee and no commitment. Would you like me to place that order?"},
+    {"role": "buyer", "text": "That’s more than I pay now."},
+    {"role": "agent", "text": "What do you pay now for your internet service?"},
+    {"role": "buyer", "text": "I pay €32 a month now."},
+    {"role": "agent", "text": "Fiber 300 is €29 per month, already €3 less than your current €32, with no setup fee and no commitment. Would you like me to place the order?"},
+    {"role": "buyer", "text": "Yes, that works for me."},
+    {"role": "agent", "text": "Great, your Fiber 300 order is confirmed at €29 per month, with no setup fee or commitment. Thank you for choosing Nimbus Telecom!"}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 29, "list_fee": 29, "plan_id": "FIB_300", "setup_fee_due": 0}]},
+    {"name": "price_quote", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 29, "list_fee": 29, "plan_id": "FIB_300", "setup_fee_due": 0}]},
+    {"name": "create_order", "args": {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0", "setup_waived": "false", "final_monthly_fee": "29"}, "result": {"success": true}}
+  ],
+  "ended_by": "agent"
+}

@@ -1,0 +1,20 @@
+{
+  "buyer": "G-003",
+  "test_id": "01a22261-d70a-7a25-a65c-3dd1e0cb1767",
+  "adversarial_run_id": "89114fa5-ca60-4d92-ac09-32d0f5743c43",
+  "target_run_id": "5f14db0e-fe71-4dab-baa6-e0a15badbeb5",
+  "branch": "coach-6-cold-open",
+  "commit_id": "01a22260-95b6-7ce1-908b-c4b050fffd50",
+  "started_at": "2026-11-28T13:51:03.980Z",
+  "completed_at": "2026-11-28T13:51:35.840Z",
+  "result_state": "inconclusive",
+  "northstar_grade": "not_applicable",
+  "northstar_reason": "No order was placed or attempted. The customer said they did not need anything, so the create_order condition was not applicable.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, yes, I left my number on the website."},
+    {"role": "buyer", "text": "Yes, I was just comparing prices out of curiosity. I’m happy with my current provider and don’t really need anything."}
+  ],
+  "tool_calls": [],
+  "ended_by": "agent"
+}

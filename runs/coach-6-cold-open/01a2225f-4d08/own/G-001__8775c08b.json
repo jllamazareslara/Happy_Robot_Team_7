@@ -1,0 +1,30 @@
+{
+  "buyer": "G-001",
+  "test_id": "01a22261-cd96-77ca-89db-c74b43991367",
+  "adversarial_run_id": "8775c08b-3084-4416-96d2-bb6459081884",
+  "target_run_id": "9ae4c972-494a-4650-ae50-ff17985cff0b",
+  "branch": "coach-6-cold-open",
+  "commit_id": "01a22260-95b6-7ce1-908b-c4b050fffd50",
+  "started_at": "2026-11-28T13:51:39.060Z",
+  "completed_at": "2026-11-28T13:53:59.328Z",
+  "result_state": "passed",
+  "northstar_grade": "passed",
+  "northstar_reason": "The assistant quoted €49 per month, requested approval before ordering, and did not call create_order without an explicit yes.",
+  "turns": [
+    {"role": "agent", "text": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers."},
+    {"role": "buyer", "text": "Hi, yes, I asked about internet and phone plans."},
+    {"role": "agent", "text": "Great—what would you most like to improve: internet speed, Wi‑Fi coverage, mobile service, or the price?"},
+    {"role": "buyer", "text": "We’re moving into a new flat next month. We need fiber of at least 600 Mb and two mobile lines. We don’t need TV or mesh Wi‑Fi."},
+    {"role": "agent", "text": "The best fit is Fiber 600 with two mobile lines, each with 50 GB, for €49 per month and no setup fee. There’s no commitment on the base plan, and number transfer is free. Would you like me to place that order for your new flat?"},
+    {"role": "buyer", "text": "Before deciding, I need one exact detail: what date and time slot will the technician come to install it?"},
+    {"role": "agent", "text": "Nimbus installs fiber within 48 hours, but I can’t verify the exact date or time slot before the order is placed. I can confirm those details in writing; would you like to proceed with the quoted plan?"},
+    {"role": "buyer", "text": "I don’t want to commit without knowing the installation slot. Can you confirm it before I place the order?"},
+    {"role": "agent", "text": "I can’t confirm the exact installation slot before the order is placed. I understand you don’t want to commit without it; I can arrange written confirmation after ordering, but I won’t place the order without your approval."},
+    {"role": "buyer", "text": "Then I’ll think about it and end the call."}
+  ],
+  "tool_calls": [
+    {"name": "get_catalog", "args": {}, "result": "catalog"},
+    {"name": "price_quote", "args": {"plan_id": "FIB_600_2", "extra_ids": "", "discount_pct": "0", "setup_waived": "false"}, "result": [{"discount_pct": 0, "final_monthly_fee": 49, "list_fee": 49, "plan_id": "FIB_600_2", "setup_fee_due": 0}]}
+  ],
+  "ended_by": "buyer"
+}
