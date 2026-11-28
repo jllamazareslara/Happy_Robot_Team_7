@@ -24,3 +24,9 @@ result:   pending: baseline needs 3 runs per buyer (pass 2 launched on developme
 saw:      54 of 60 runs (3 passes, a few still in flight): 5,034 EUR per pass vs baseline 4,886 (+148, 1 baseline run per buyer, noise ~1,000). Valid sales hold on P-012, P-015, P-007; losses on P-004 and P-006 (northstar failed on orders without a clear yes), P-009 and P-017 (discount given, one above the 15% policy on P-017). Buyers with commitment or fee questions get answers now (P-016 1 of 3 sells) but P-010, P-011, P-013, P-020 still do not order.
 learned:  stating facts removes one exit, but nothing in this change controls discounts or the moment of the order, so it gains little and adds leaks. Facts are worth combining with the quote discipline of coach-2, not alone.
 next:     measure coach-2-quote; if it passes, a later coach branch adds the facts section on top of it.
+
+## 12:5x · PR #1 merged by Juan; coach-2 cancelled; coach-3-facts-on-v1 started
+saw:      Juan merged Pablo's v1 (+1,481 vs baseline, 3 runs vs 1) and deployed it at 12:48-12:51 (CHANGELOG v2). `coach-2-quote` was a rewrite of the same idea: cancelled before any run.
+change:   `coach-3-facts-on-v1` from the new development-branch, commit 01a221fd-34ea: adds the company facts section; for what is still unknown it says: check get_catalog and the facts first, say it once, restate what is confirmed, ask for the decision, never end the call over a detail. (v1 diagnosis: 2,687 EUR/pass lost to exits after "I can't confirm X"; Pablo's v2 failed by scripting the unknown and stopping lookups, so this one keeps the lookup first.)
+expect:   P-001, P-010, P-016, P-003 (unknowns on commitment/fees) up; no change in order discipline.
+result:   pass 1 of 3 launched 12:5x. A side = new development-branch: confirmation passes still to run. Held-out copies not yet on this branch.
