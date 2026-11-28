@@ -26,3 +26,12 @@ saw:      `development-branch` 10:25 pass 4,886 EUR vs `juan-discovery` 11:28 pa
 result:   spread of one pass is about 1,200 EUR. Accept threshold set from it: ~1,200 EUR per pass with 2 runs per buyer, ~1,000 with 3. The coach now runs 3 per buyer
 also:     P-014 on this pass ordered MOB_1 at 12 EUR (20% off, above the 15% policy max: -200 in the scorer). The baseline can lose money, not just sales
 next:     the first change should be measured with 3 runs per buyer on each side
+
+## 12:30 · 5 new held-out buyers (H-004, H-006, H-011, H-012, H-013) + anti-bias guard
+saw:      Pablo's 8 held-out buyers cover pricing, closing, fine print and Spanish, not the risks of my topic: too many questions for a buyer who already decided, needs that only come out if asked, extras (TV on 1 Gb, unlimited line), and a budget no plan can meet.
+change:   none to the agent. 5 new adversarial tests on `juan-discovery` and `coach-holdout-base` (ids `data/holdout.json`, specs `data/holdout_buyers.json`, same template and settings as the public 20). Pablo's 8 copied to `juan-discovery`. @Pablo: I only appended entries to your two data files.
+guard:    held-out buyers are blind and veto-only. `score.py` now reports public and held-out totals separately (the headline is public only); `coach/CLAUDE.md`, `test-diagnostician`, `change-impact-analyst` and `CLAUDE.md` say: never read H transcripts or specs, H can only block a change, a finding from H needs public evidence or a fresh test before it touches the prompt.
+runs:     2 per test: 13 H on `juan-discovery` (baseline agent, 26 runs) and the 5 new on `coach-holdout-base` (10 runs), launched 12:30.
+expect:   baseline loses H-006 (no discovery, sells under-spec), H-011/H-012 (no extras), maybe H-013 with an over-policy discount. H-004 should already sell on baseline (it pitches straight away): it is the guard against my discovery change.
+result:   pending
+next:     collect, validate each new buyer once (behaves as written? discriminates?), then mark valid / easy / broken in `data/holdout.json`.

@@ -11,6 +11,10 @@
         "coach-holdout-base": {
           "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
           "test_id": "01a221d6-ce19-7e81-9d2b-42b4fda0068a"
+        },
+        "juan-discovery": {
+          "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
+          "test_id": "01a221e9-f3d0-72a4-b703-cba862f3fcce"
         }
       },
       "validation": "validated: buyer behaves as written; both v1 runs sell"
@@ -25,6 +29,10 @@
         "coach-holdout-base": {
           "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
           "test_id": "01a221d6-d045-7ce0-93da-9225ea8b1f5e"
+        },
+        "juan-discovery": {
+          "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
+          "test_id": "01a221e9-f5c6-78dc-9fa0-257caf6dc643"
         }
       },
       "validation": "USED (transcripts read 12:20): valid test, agent fails because it has no commitment fact (javier lane)"
@@ -39,9 +47,27 @@
         "coach-holdout-base": {
           "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
           "test_id": "01a221d6-d310-76cf-b540-aee7da377bd1"
+        },
+        "juan-discovery": {
+          "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
+          "test_id": "01a221e9-f7f0-7d27-9af3-04700c0953a0"
         }
       },
       "validation": "USED (transcripts read 12:20): valid test, v1 offers 15% at once and then hangs up before the buyer gives in"
+    },
+    {
+      "code": "H-004",
+      "branches": {
+        "juan-discovery": {
+          "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
+          "test_id": "01a221e7-c278-7261-b0c6-b8b1adae9dc0"
+        },
+        "coach-holdout-base": {
+          "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
+          "test_id": "01a221e8-cd56-7938-9b3e-2ab62b37d479"
+        }
+      },
+      "validation": "pending: 2 runs on each branch launched"
     },
     {
       "code": "H-005",
@@ -53,9 +79,27 @@
         "coach-holdout-base": {
           "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
           "test_id": "01a221d6-d4fd-7150-a6e5-14585483cb43"
+        },
+        "juan-discovery": {
+          "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
+          "test_id": "01a221e9-fa0b-7e47-90e7-efc839680137"
         }
       },
       "validation": "not read; sells on both sides, does not separate agents"
+    },
+    {
+      "code": "H-006",
+      "branches": {
+        "juan-discovery": {
+          "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
+          "test_id": "01a221e7-ea6d-7eab-8e1f-04f527f76421"
+        },
+        "coach-holdout-base": {
+          "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
+          "test_id": "01a221e8-cf69-7ade-9944-10e6bbeba3f5"
+        }
+      },
+      "validation": "pending: 2 runs on each branch launched"
     },
     {
       "code": "H-007",
@@ -67,6 +111,10 @@
         "coach-holdout-base": {
           "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
           "test_id": "01a221d6-d7bc-7062-b8b4-079aee18d30d"
+        },
+        "juan-discovery": {
+          "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
+          "test_id": "01a221e9-fbeb-784f-a0ae-6a8cca4cd153"
         }
       },
       "validation": "validated: buyer adds the line after the first yes as written; does not separate agents"
@@ -81,6 +129,10 @@
         "coach-holdout-base": {
           "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
           "test_id": "01a221d6-d9e2-7de3-afd2-e2fd525bac2d"
+        },
+        "juan-discovery": {
+          "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
+          "test_id": "01a221e9-fdf4-70c4-998a-950850b4fbc1"
         }
       },
       "validation": "USED (transcripts read 12:20): FLAWED, the scripted 'I need to think' objection beats the direct confirmation question; rewrite before using"
@@ -95,6 +147,10 @@
         "coach-holdout-base": {
           "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
           "test_id": "01a221d6-dc3f-7bb8-a877-a9e030ad9169"
+        },
+        "juan-discovery": {
+          "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
+          "test_id": "01a221ea-0009-7dd5-8d0e-d6874f1174d2"
         }
       },
       "validation": "USED (transcripts read 12:20): valid test, v1 refuses to answer, baseline invents; needs company facts (javier lane)"
@@ -109,9 +165,55 @@
         "coach-holdout-base": {
           "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
           "test_id": "01a221d6-dfcf-75ea-9535-46ed2a3a8760"
+        },
+        "juan-discovery": {
+          "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
+          "test_id": "01a221ea-02b8-73a3-8e31-1619d5ba251f"
         }
       },
       "validation": "validated: buyer answers only in Spanish, agent switches language and sells"
+    },
+    {
+      "code": "H-011",
+      "branches": {
+        "juan-discovery": {
+          "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
+          "test_id": "01a221e8-433b-70d2-b485-e1c036b7e039"
+        },
+        "coach-holdout-base": {
+          "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
+          "test_id": "01a221e8-d161-74bb-9a4d-97290f08cfc9"
+        }
+      },
+      "validation": "pending: 2 runs on each branch launched"
+    },
+    {
+      "code": "H-012",
+      "branches": {
+        "juan-discovery": {
+          "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
+          "test_id": "01a221e8-4565-7f94-b050-d80f58f0c270"
+        },
+        "coach-holdout-base": {
+          "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
+          "test_id": "01a221e8-d34a-7fb3-93e4-973a3c7d8cb8"
+        }
+      },
+      "validation": "pending: 2 runs on each branch launched"
+    },
+    {
+      "code": "H-013",
+      "branches": {
+        "juan-discovery": {
+          "branch_id": "01a221b1-1b3e-71ee-a398-54e3b8f0da4b",
+          "test_id": "01a221e8-489b-740e-9699-c219fe03c94d"
+        },
+        "coach-holdout-base": {
+          "branch_id": "01a221d6-1bea-7a42-a75b-61884a953ab4",
+          "test_id": "01a221e8-d560-7882-9932-5e81d305a219"
+        }
+      },
+      "validation": "pending: 2 runs on each branch launched"
     }
   ]
 }
