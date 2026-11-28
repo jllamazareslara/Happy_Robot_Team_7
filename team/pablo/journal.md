@@ -139,3 +139,8 @@ result:   pending
 - 12-month disclosure: 2 of 5 discounted quotes walked (269/pass), 1 stalled on cancellation fees; the same P-020 wording also sold once → wording/order issue, not the disclosure itself. Candidate v3: present the commitment as a benefit-for-a-price ("10% off in exchange for staying 12 months") and only after confirming they want the discount.
 - P-008 0/3 (877/pass): agent calls the second line "paying for an extra line"; framing it as included at no extra cost sold it on the baseline repeat. v3 candidate in my lane.
 - Invented facts: P-018 said "12-month commitment" on a list price (false), P-015 invented a 12-month guarantee. Spanish drift in 5/60 (Juan's lane).
+
+## 12:35 · v2 committed and running
+commit:   `01a221c1-5ec0-7698-bf46-a455a5911dac` on `pablo-pricing` (parent = v1 `01a221bf-de54`). Three find/replace edits in Phase 2, nothing else. H-008 persona rewritten on `pablo-pricing` and `coach-holdout-base`.
+warning:  the 40 v1 runs in `runs/pablo-pricing/01a221c1-5ec0/` and the 16 H v1 runs carry that same commit id in their `commit_id` field, although v2 was committed after them (runs started 11:06 UTC, v2 committed 11:29 UTC). The platform seems to stamp runs with the id the next commit will get. To be checked on the new runs; until then the folder `runs/pablo-pricing/01a221c1-5ec0/` mixes v1 and v2 and must be split by `started_at`.
+runs:     H-003 x2, H-008 x2 on pablo-pricing; H-008 x2 on coach-holdout-base; 20 public buyers x2 on pablo-pricing (v2). 46 runs launched 12:33.
